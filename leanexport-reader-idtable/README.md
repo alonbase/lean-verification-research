@@ -13,8 +13,8 @@ The code is also at https://github.com/alonbase/lean4/commit/8308b7ae2c30144fba4
 | `PROVENANCE.md` | the commit chain, what changed after review, which source the measured binaries came from, the build-artifact comparison, and the upstream check |
 | `evidence/MEASUREMENTS.md` | all results, with **definitions of the metrics and units** |
 | `evidence/raw/` | `ladder.jsonl` (80 runs), `ladder-cg.jsonl` (12 runs with cgroup sampling) and `clang.jsonl` (8 runs): one JSON record per run |
-| `evidence/logs/` | the differential test (also rerun from inside this bundle), upstream test runs, tests on both toolchains, mutation check, build-artifact comparison, provenance, upstream check, environment (kernel, compilers, flags), export checksums, and the Clang build and runs |
-| `ws/` | the scripts and fixtures, laid out as the scripts expect: `ws/parser/scripts`, `ws/checker`, `ws/harness` |
+| `evidence/logs/` | the differential test (also rerun from inside this bundle), upstream test runs, tests on both toolchains, mutation check, the parser-level fuzz and mutation test with its provenance, build-artifact comparison, provenance, upstream check, environment (kernel, compilers, flags), export checksums, and the Clang build and runs |
+| `ws/` | the scripts and fixtures, laid out as the scripts expect: `ws/parser/scripts`, `ws/checker`, `ws/harness`; `ws/review` holds the independent reviewer's original fuzz scripts, verbatim |
 | `SCRUB.txt` | the path substitutions applied to this bundle and their verification |
 | `SHA256SUMS` | checksums of every file in the bundle |
 
@@ -43,6 +43,7 @@ export WS=$PWD/ws WS_WIN=$(wslpath -w "$WS" 2>/dev/null)   # WS_WIN is only used
    - `bash ws/parser/scripts/diff_prod.sh`;
    - `bash ws/parser/scripts/tests_both.sh`;
    - `bash ws/parser/scripts/mutant_trunc64.sh`;
+   - `bash ws/parser/scripts/fuzz_diff.sh`: the 40,000-case parser-level fuzz and the mutants M0–M8, a few minutes in total;
    - in the build directory, `ctest -R "lake/tests/check-|lake/tests/comparator-|pkg/leanchecker|elab/leanExportParse"`, with `jq` on `PATH`.
 5. **Clang.** `PATCHED_PARSE=<patched Parse.lean> bash ws/parser/scripts/mk_clang_ab.sh`, then `bash ws/parser/scripts/run_clang.sh`. This needs the `nightly-2026-11-24` toolchain.
 6. **Provenance and upstream.** First run `git fetch patch/leanexport-parser-idtable.gitbundle 'refs/*:refs/*'` in the lean4 worktree. Then run `provenance_check.sh`, `artifact_compare.sh`, `environment.sh`, and `upstream_check.sh` with `PART=git`, then with `PART=gh`.

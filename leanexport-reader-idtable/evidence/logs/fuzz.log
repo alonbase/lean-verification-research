@@ -1,0 +1,47 @@
+old reader: 451d44ed52abdb609c4046cc576182216e422888
+final:      8308b7ae2c30144fba4955ede2da447dc301412f
+toolchains: snap-cur-base (master 451d44ed52), snap-cur-idt (451d44ed52 + the reader patch as measured)
+969f834cd92b5ad15ee7796fced503cc699413582edc70e4f9d6b254d1e52f34  cases.txt
+a99c96cceddc86c631ff7b09f364fe5c6cb3ff1e72944e9820ef68c8864aebdc  cases2.txt
+== differential (cases, ok = same constants, sameErr = same error string, mismatch)
+A old vs patched toolchain (review)    cases.txt  cases=20000 ok=242 sameErr=19758 mismatch=0  (2s)
+A old vs patched toolchain (review)    cases2.txt cases=20000 ok=10614 sameErr=9386 mismatch=0  (6s)
+B old vs final source 8308b7ae2c       cases.txt  cases=20000 ok=242 sameErr=19758 mismatch=0  (3s)
+B old vs final source 8308b7ae2c       cases2.txt cases=20000 ok=10614 sameErr=9386 mismatch=0  (7s)
+S sanity: old with expr 3 pre-bound    cases.txt  cases=20000 ok=186 sameErr=17995 mismatch=1819  (3s)
+    MISMATCH
+    {"in":1,"str":{"pre":0,"str":"n1"}}
+    {"in":2,"str":{"pre":1,"str":"n2"}}
+    {"in":3,"str":{"pre":2,"str":"n3"}}
+    {"il":1,"succ":0}
+    {"il":2,"succ":1}
+    {"il":3,"succ":2}
+    {"ie":0,"sort":0}
+    {"ie":1,"sort":1}
+    {"ie":2,"sort":2}
+    {"ie":5,"app":{"fn":2,"arg":3}}
+    {"thm":{"name":0,"levelParams":[5],"type":3,"value":0,"all":[5]}}
+S sanity: old with expr 3 pre-bound    cases2.txt cases=20000 ok=4758 sameErr=5168 mismatch=10074  (7s)
+    MISMATCH
+    {"in":1180591620717411303424,"num":{"pre":0,"i":0}}
+    {"il":1,"param":0}
+    {"il":2,"param":0}
+    {"il":3,"param":0}
+    {"ie":0,"sort":2}
+    {"ie":1,"sort":2}
+    {"ie":2,"sort":1}
+    {"ie":3,"app":{"fn":0,"arg":1}}
+    {"ie":4,"forallE":{"name":0,"type":2,"body":1,"binderInfo":"implicit"}}
+    {"ie":7,"forallE":{"name":0,"type":4,"body":4,"binderInfo":"implicit"}}
+    {"ie":6,"forallE":{"name":1180591620717411303424,"type":0,"body":4,"binderInfo":"implicit"}}
+== mutants of the final reader, against the final test tests/elab/leanExportParseIndexOrder.lean
+M0_patched               exit=0 errors=0   SURVIVES  
+M0_unpatched             exit=0 errors=0   SURVIVES  
+M1_pureArray             exit=1 errors=12  KILLED    mut_M1_pureArray.lean:599:0: error: Name not found 7 mut_M1_pureArray.lean:598:0: error: ❌️ Docstring on `
+M2_containsNoSparse      exit=1 errors=4   KILLED    mut_M2_containsNoSparse.lean:646:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+M3_getNoSparse           exit=1 errors=8   KILLED    mut_M3_getNoSparse.lean:599:0: error: Name not found 7 mut_M3_getNoSparse.lean:598:0: error: ❌️ Docstring 
+M4_appendAnyIndex        exit=1 errors=15  KILLED    mut_M4_appendAnyIndex.lean:599:0: error: Name not found 7 mut_M4_appendAnyIndex.lean:598:0: error: ❌️ Docs
+M5_containsStrict        exit=1 errors=3   KILLED    mut_M5_containsStrict.lean:652:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:  
+M6_getStrict             exit=1 errors=2   KILLED    mut_M6_getStrict.lean:617:0: error: Expr not found 1 mut_M6_getStrict.lean:616:0: error: ❌️ Docstring on `
+M7_noPrebound0           exit=0 errors=0   SURVIVES  
+M8_mod64                 exit=1 errors=2   KILLED    mut_M8_mod64.lean:634:0: error: Name index 18446744073709551617 bound twice mut_M8_mod64.lean:633:0: error: �

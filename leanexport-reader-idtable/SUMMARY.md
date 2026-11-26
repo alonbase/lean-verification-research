@@ -9,7 +9,7 @@
 
 ## Change
 - A small `IdTable` keeps the dense prefix of each kind in an `Array`. Any other index goes to a `Std.HashMap`, as before.
-- It is designed to accept every index order, gap and size that the current reader accepts, with the same results and errors. This was checked on the 889 exports below, not proven.
+- It is designed to accept every index order, gap and size that the current reader accepts, with the same results and errors. This was checked on the 889 exports and the 40,000 parser cases below, not proven.
 - `parseStream` and `ExportedEnv` are unchanged.
 - con-leche and con-agua use the same structure.
 
@@ -40,8 +40,16 @@
 - **Limitations.** 2 runs per build, on a non-idle WSL2 host, with GCC only. No bound is claimed for other layouts, and no speed claim is made in either direction.
 
 ## Validation
-- **Differential test.** 889 handcrafted, renumbered and random exports give byte-identical output and exit codes from both builds.
-- **The new test** passes on both toolchains. A mutant that truncates indices mod 2^64 fails it.
+- **Checker-level differential test.** 889 handcrafted, renumbered and random exports give byte-identical `leanchecker` output and exit codes from both builds.
+- **Parser-level differential fuzz.**
+  - 40,000 generated cases (two corpora from fixed seeds) were parsed in one process by the old reader and by the final commit's reader.
+  - Every case gives the same constants or the same error string: 0 mismatches.
+  - When the old copy is changed on purpose, the harness reports 1,819 and 10,074 mismatches.
+  - This compares parse results, not checker acceptance. The generators and harness come from an independent AI-agent review, and they reproduce byte for byte.
+- **The new test** passes on both toolchains.
+  - It kills 7 of 8 mutants of the reader, including one that truncates indices mod 2^64.
+  - The survivor pre-binds index 0 in the map instead of the array; it is behaviourally equivalent.
+- **Not a proof.** These tests show no difference on the inputs tried. The argument for equivalence is the invariant in `OBJECTIONS.md` #2.
 - **Upstream tests.** The `lake check`, `lake comparator`, `pkg/leanchecker` and `leanExportParse` tests pass.
 - **Details.** [`evidence/MEASUREMENTS.md`](evidence/MEASUREMENTS.md) (results and method), [`PROVENANCE.md`](PROVENANCE.md) (which commit was measured, and what changed after) and [`OBJECTIONS.md`](OBJECTIONS.md).
 

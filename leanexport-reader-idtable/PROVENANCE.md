@@ -89,3 +89,20 @@ The full diff and both commit messages are in `evidence/logs/provenance.log`.
 
 ## Self-containment check
 `evidence/logs/diff_prod_from_bundle.log` comes from running `ws/parser/scripts/diff_prod.sh` from inside this bundle, with `WS` set to its `ws/`. The log is byte-identical to `evidence/logs/diff_prod.log`, the original run from the working directory.
+
+## Parser-level fuzz and mutation evidence
+- **Origin.** The independent review of `c2f5ecbd64` on 26 Nov 2026 was done by a separate Claude agent that had not seen the earlier reviews.
+  - It wrote `mkdiff.py` and `mkdiff2.py`: two corpus generators with fixed seeds, plus the harness.
+  - It wrote `mkmut.py`: mutants M0–M7, with M8 made by hand.
+  - It ran them against the snapshot built from `c2f5ecbd64` (`snap-cur-idt`) and recorded the result counts in its report. The report is not in this bundle; its counts are reproduced below.
+  - Its three scripts are in `ws/review/`, verbatim (sha256 in `evidence/logs/fuzz_provenance.log`).
+- **Bundled versions.**
+  - `ws/parser/scripts/fuzz_gen.py` holds the generator bodies verbatim, with only the output paths changed.
+  - `fuzz_harness.py` and `fuzz_mutants.py` take the commits as arguments. The reviewer's scripts used the worktree's `HEAD~1` and `HEAD`, which were then `451d44ed52` and `c2f5ecbd64`.
+  - `evidence/logs/fuzz_provenance.log` shows that, for those commits, the bundled scripts regenerate the reviewer's two corpora, harness, sanity harness and ten mutant files byte for byte.
+- **Rerun** (`evidence/logs/fuzz.log`, made with `fuzz_diff.sh`):
+  - Run A, in the reviewer's configuration, gives exactly the recorded counts.
+  - Run B replaces the toolchain's reader with the final commit's `Parse.lean`, inlined from git.
+  - The mutants are mutations of the final commit's reader, run against the final commit's test.
+
+  The evidence therefore applies to the final published implementation directly, not only through the identical generated C noted above.

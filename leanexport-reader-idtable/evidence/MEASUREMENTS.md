@@ -176,3 +176,55 @@ A repeat of the same baseline binary on `Init-gap` differed by 13 % in `leanchec
 
   `check-json` and `comparator-json` first skipped for lack of `jq`. Their rerun with `jq` is appended to the log, followed by a rerun of the two reader tests at the final commit.
 - **Mutation check** (`logs/mutant_trunc64.log`). An `IdTable` that reduces every index mod 2^64 passes the test as it was at `c2f5ecbd64`. The final test fails it with `Name index 18446744073709551617 bound twice`. The unmutated control passes both versions.
+
+## Parser-level differential fuzz and mutation test (`logs/fuzz.log`, `ws/parser/scripts/fuzz_diff.sh`)
+These come from an independent review of the patch: a separate Claude agent that had not seen the earlier reviews, run on 26 Nov 2026. It wrote the generators, the harness and the mutants. The bundled scripts regenerate its files byte for byte (`logs/fuzz_provenance.log`), and its three original scripts are in `ws/review/`. The runs in `logs/fuzz.log` are a rerun with the bundled scripts, which also covers the final commit.
+
+**What is compared.** One Lean process holds both readers:
+- the old one, master `451d44ed52`'s `Parse.lean`, inlined and renamed;
+- the new one.
+
+For every case, both parse the same in-memory input. The harness compares either the full error string, or `constOrder` followed by the kind, name, `levelParams`, type and value of every constant, as printed. This is **parser-level** equivalence, which is different from the 889-export test above:
+- that test runs the whole `leanchecker`, including the kernel;
+- this one stops at `parseStream`'s result.
+
+**Corpora.** Two of 20,000 cases each, generated from fixed seeds by `fuzz_gen.py`. The sha256 of each corpus is in the log.
+
+| Corpus | Seed | Content |
+|---|---|---|
+| `cases.txt` | 12345 | 1–14 random lines per case (names, levels, expressions, axioms, theorems), sometimes after a dense prefix, often shuffled. Indices 0..8, plus 2^32, 2^63, 2^64−1 and 2^64+1 in about 5 % of positions. |
+| `cases2.txt` | 777 | Well-formed DAGs whose names, levels and expressions are numbered densely, permuted, with gaps (including 2^64+1 and 2^70), or with one swapped pair (catch-up). About 20 % of cases have one duplicated or dropped line. |
+
+**Results** (counts: same constants / same error / mismatch):
+
+| Run | New reader | `cases.txt` | `cases2.txt` |
+|---|---|---|---|
+| A | compiled into the patched toolchain, which was built from `c2f5ecbd64`'s `Parse.lean` (the review's configuration) | 242 / 19,758 / **0** | 10,614 / 9,386 / **0** |
+| B | the final commit `8308b7ae2c`'s `Parse.lean`, inlined from git | 242 / 19,758 / **0** | 10,614 / 9,386 / **0** |
+| S (sanity) | as B, but the old copy pre-binds expression 3, a deliberate difference | 186 / 17,995 / 1,819 | 4,758 / 5,168 / 10,074 |
+
+- **Matches the review.** Run A reproduces the review's recorded counts exactly, and run S reproduces its 10,074.
+- **Detection.** The sanity run shows that the harness detects a difference in the reader's state.
+
+**Mutation test.** Each mutant is the final commit's `Parse.lean` with one change, inlined in front of the final commit's `tests/elab/leanExportParseIndexOrder.lean`. A mutant is killed if Lean reports an error.
+
+| Mutant | Change | Result |
+|---|---|---|
+| M0 patched / M0 unpatched | none: the final reader / the master reader | both pass (controls) |
+| M1 | pure `Array`: the sparse map is ignored | killed |
+| M2 | `contains` ignores the sparse map | killed |
+| M3 | `get?` ignores the sparse map | killed |
+| M4 | any index ≥ size is appended to the array | killed |
+| M5 | `contains` checks the sparse map only for indices > size | killed |
+| M6 | `get?` reads the sparse map only for indices > size | killed |
+| M7 | index 0 of names is pre-bound in the sparse map instead of the array | survives: behaviour is the same, and only memory and speed change |
+| M8 | every index reduced mod 2^64 | killed (`Name index 18446744073709551617 bound twice`) |
+
+In the review, M8 survived the test as it was at `c2f5ecbd64`. The test was then strengthened (`PROVENANCE.md`, and `logs/mutant_trunc64.log` for both versions of the test).
+
+**Limitations.**
+- The cases are small: at most a few dozen lines, with small index ranges plus a few huge values.
+- Many cases end in an error: 98.8 % of `cases.txt` and 46.9 % of `cases2.txt`. `cases.txt` therefore mainly exercises error paths and error order. `cases2.txt` contributes the 10,614 cases that parse successfully.
+- Outputs are compared through their printed form, so two results that print the same would not be told apart.
+- No real exports are used, and the kernel does not run. The checker-level evidence is the 889-export test above.
+- Like all testing, this shows no difference on these inputs. It is not a proof of equivalence; the invariant argument is in `OBJECTIONS.md` #2.

@@ -13,8 +13,10 @@ Each objection is followed by the answer and the evidence in this bundle, or by 
 - **Invariant** (stated in the docstring). Every sparse key is at least `dense.size`. `insert` is only reached after `contains` returned false, and only those three functions write the tables. Under the invariant, `get?` and `contains` give the same answers as the previous `HashMap` for every index.
 - **Evidence.**
   - The new test passes on the unpatched and the patched toolchain.
-  - 889 exports, handcrafted, renumbered and random, give byte-identical output and exit codes from both `leanchecker` builds.
-  - An implementation that truncates indices mod 2^64 fails the new test.
+  - 889 exports, handcrafted, renumbered and random, give byte-identical output and exit codes from both `leanchecker` builds (checker level).
+  - 40,000 generated cases give the same `parseStream` result (same constants or same error string) from the old reader and from the final commit's reader, with 0 mismatches. This is parser level, and the harness is shown to detect a deliberate difference (`evidence/MEASUREMENTS.md`, `evidence/logs/fuzz.log`).
+  - The new test kills 7 of 8 mutants of the reader, including one that truncates indices mod 2^64. The survivor is behaviourally equivalent.
+  - None of this is a proof. The invariant above is the argument; the tests show no difference on the inputs tried.
 
 **3. "Inputs that are not dense get worse."**
 - **Measured.** On the layouts measured, memory was unchanged within ±2 %: `Init` renumbered 3i+7, `Init` reversed, and 10 M one-node expressions reversed. By construction, such indices go to the same `HashMap` as before, plus a small fixed overhead per table.
