@@ -1,0 +1,30 @@
+✔ [3/10] Ran ckclang/CkLE:extraDep
+ℹ [4/10] Built CkLE.Parse (1.8s)
+trace: .> LEAN_PATH=/home/user/rhwork/clang-ab/base/.lake/build/lib/lean /home/user/rhwork/nightly-2026-11-24/lean-4.38.0-nightly-2026-11-24-linux/bin/lean /home/user/rhwork/clang-ab/base/CkLE/Parse.lean -o /home/user/rhwork/clang-ab/base/.lake/build/lib/lean/CkLE/Parse.olean -i /home/user/rhwork/clang-ab/base/.lake/build/lib/lean/CkLE/Parse.ilean -c /home/user/rhwork/clang-ab/base/.lake/build/ir/CkLE/Parse.c --setup /home/user/rhwork/clang-ab/base/.lake/build/ir/CkLE/Parse.setup.json --json
+✔ [5/10] Ran CkLE.Parse:irArts
+ℹ [6/10] Built Main (2.4s)
+trace: .> LEAN_PATH=/home/user/rhwork/clang-ab/base/.lake/build/lib/lean /home/user/rhwork/nightly-2026-11-24/lean-4.38.0-nightly-2026-11-24-linux/bin/lean /home/user/rhwork/clang-ab/base/Main.lean -o /home/user/rhwork/clang-ab/base/.lake/build/lib/lean/Main.olean -i /home/user/rhwork/clang-ab/base/.lake/build/lib/lean/Main.ilean -c /home/user/rhwork/clang-ab/base/.lake/build/ir/Main.c --setup /home/user/rhwork/clang-ab/base/.lake/build/ir/Main.setup.json --json
+✔ [7/10] Ran Main:irArts
+ℹ [8/10] Built Main:c.o (with exports) (147ms)
+trace: .> /home/user/rhwork/nightly-2026-11-24/lean-4.38.0-nightly-2026-11-24-linux/bin/clang -c -o /home/user/rhwork/clang-ab/base/.lake/build/ir/Main.c.o.export /home/user/rhwork/clang-ab/base/.lake/build/ir/Main.c -I /home/user/rhwork/nightly-2026-11-24/lean-4.38.0-nightly-2026-11-24-linux/include -fstack-clash-protection -ffp-contract=off -fdata-sections -ffunction-sections -fPIC -fvisibility=hidden -Wno-unused-command-line-argument --sysroot /home/user/rhwork/nightly-2026-11-24/lean-4.38.0-nightly-2026-11-24-linux -nostdinc -isystem /home/user/rhwork/nightly-2026-11-24/lean-4.38.0-nightly-2026-11-24-linux/include/clang -O3 -DNDEBUG -DLEAN_EXPORTING
+ℹ [9/10] Built CkLE.Parse:c.o (with exports) (3.9s)
+trace: .> /home/user/rhwork/nightly-2026-11-24/lean-4.38.0-nightly-2026-11-24-linux/bin/clang -c -o /home/user/rhwork/clang-ab/base/.lake/build/ir/CkLE/Parse.c.o.export /home/user/rhwork/clang-ab/base/.lake/build/ir/CkLE/Parse.c -I /home/user/rhwork/nightly-2026-11-24/lean-4.38.0-nightly-2026-11-24-linux/include -fstack-clash-protection -ffp-contract=off -fdata-sections -ffunction-sections -fPIC -fvisibility=hidden -Wno-unused-command-line-argument --sysroot /home/user/rhwork/nightly-2026-11-24/lean-4.38.0-nightly-2026-11-24-linux -nostdinc -isystem /home/user/rhwork/nightly-2026-11-24/lean-4.38.0-nightly-2026-11-24-linux/include/clang -O3 -DNDEBUG -DLEAN_EXPORTING
+ℹ [10/10] Built leanchecker:exe (2.8s)
+trace: .> /home/user/rhwork/nightly-2026-11-24/lean-4.38.0-nightly-2026-11-24-linux/bin/clang -o /home/user/rhwork/clang-ab/base/.lake/build/bin/leanchecker @/home/user/rhwork/clang-ab/base/.lake/build/bin/leanchecker.rsp
+Build completed successfully (10 jobs).
+base build 8.75 s
+✔ [3/10] Ran ckclang/CkLE:extraDep
+ℹ [4/10] Built CkLE.Parse (1.3s)
+trace: .> LEAN_PATH=/home/user/rhwork/clang-ab/idt/.lake/build/lib/lean /home/user/rhwork/nightly-2026-11-24/lean-4.38.0-nightly-2026-11-24-linux/bin/lean /home/user/rhwork/clang-ab/idt/CkLE/Parse.lean -o /home/user/rhwork/clang-ab/idt/.lake/build/lib/lean/CkLE/Parse.olean -i /home/user/rhwork/clang-ab/idt/.lake/build/lib/lean/CkLE/Parse.ilean -c /home/user/rhwork/clang-ab/idt/.lake/build/ir/CkLE/Parse.c --setup /home/user/rhwork/clang-ab/idt/.lake/build/ir/CkLE/Parse.setup.json --json
+✔ [5/10] Ran CkLE.Parse:irArts
+ℹ [6/10] Built Main (1.7s)
+trace: .> LEAN_PATH=/home/user/rhwork/clang-ab/idt/.lake/build/lib/lean /home/user/rhwork/nightly-2026-11-24/lean-4.38.0-nightly-2026-11-24-linux/bin/lean /home/user/rhwork/clang-ab/idt/Main.lean -o /home/user/rhwork/clang-ab/idt/.lake/build/lib/lean/Main.olean -i /home/user/rhwork/clang-ab/idt/.lake/build/lib/lean/Main.ilean -c /home/user/rhwork/clang-ab/idt/.lake/build/ir/Main.c --setup /home/user/rhwork/clang-ab/idt/.lake/build/ir/Main.setup.json --json
+✔ [7/10] Ran Main:irArts
+ℹ [8/10] Built Main:c.o (with exports) (140ms)
+trace: .> /home/user/rhwork/nightly-2026-11-24/lean-4.38.0-nightly-2026-11-24-linux/bin/clang -c -o /home/user/rhwork/clang-ab/idt/.lake/build/ir/Main.c.o.export /home/user/rhwork/clang-ab/idt/.lake/build/ir/Main.c -I /home/user/rhwork/nightly-2026-11-24/lean-4.38.0-nightly-2026-11-24-linux/include -fstack-clash-protection -ffp-contract=off -fdata-sections -ffunction-sections -fPIC -fvisibility=hidden -Wno-unused-command-line-argument --sysroot /home/user/rhwork/nightly-2026-11-24/lean-4.38.0-nightly-2026-11-24-linux -nostdinc -isystem /home/user/rhwork/nightly-2026-11-24/lean-4.38.0-nightly-2026-11-24-linux/include/clang -O3 -DNDEBUG -DLEAN_EXPORTING
+ℹ [9/10] Built CkLE.Parse:c.o (with exports) (5.4s)
+trace: .> /home/user/rhwork/nightly-2026-11-24/lean-4.38.0-nightly-2026-11-24-linux/bin/clang -c -o /home/user/rhwork/clang-ab/idt/.lake/build/ir/CkLE/Parse.c.o.export /home/user/rhwork/clang-ab/idt/.lake/build/ir/CkLE/Parse.c -I /home/user/rhwork/nightly-2026-11-24/lean-4.38.0-nightly-2026-11-24-linux/include -fstack-clash-protection -ffp-contract=off -fdata-sections -ffunction-sections -fPIC -fvisibility=hidden -Wno-unused-command-line-argument --sysroot /home/user/rhwork/nightly-2026-11-24/lean-4.38.0-nightly-2026-11-24-linux -nostdinc -isystem /home/user/rhwork/nightly-2026-11-24/lean-4.38.0-nightly-2026-11-24-linux/include/clang -O3 -DNDEBUG -DLEAN_EXPORTING
+ℹ [10/10] Built leanchecker:exe (2.2s)
+trace: .> /home/user/rhwork/nightly-2026-11-24/lean-4.38.0-nightly-2026-11-24-linux/bin/clang -o /home/user/rhwork/clang-ab/idt/.lake/build/bin/leanchecker @/home/user/rhwork/clang-ab/idt/.lake/build/bin/leanchecker.rsp
+Build completed successfully (10 jobs).
+idt build 8.39 s

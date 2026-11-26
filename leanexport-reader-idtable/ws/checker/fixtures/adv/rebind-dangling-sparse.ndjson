@@ -1,0 +1,5 @@
+{"meta":{"exporter":{"name":"handcrafted","version":"0.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"0","version":"0"}}}
+{"in":1,"str":{"pre":0,"str":"foo"}}
+{"ie":3,"sort":0}
+{"ie":3,"sort":9}
+{"axiom":{"isUnsafe":false,"levelParams":[],"name":1,"type":3}}

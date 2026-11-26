@@ -1,0 +1,105 @@
+c2f5ecbd64  tree 391143a09c3800a2b856a18eb1cc0732e88e8cfe  author AUTHOR <author@example.invalid>  parent 451d44ed52  subject: perf: store dense export indices in arrays in the LeanExport reader
+5732bc0de1  tree b30b6b6581f34fa4f3b6ce2cbf0cfe5ea2fac37d  author AUTHOR <author@example.invalid>  parent 451d44ed52  subject: perf: reduce memory of the LeanExport reader
+8308b7ae2c  tree b30b6b6581f34fa4f3b6ce2cbf0cfe5ea2fac37d  author AlonM <39011515+alonbase@users.noreply.github.com>  parent 451d44ed52  subject: perf: reduce memory of the LeanExport reader
+=== measured patched snapshot was built from c2f5ecbd64's Parse.lean?
+yes: snap-cur-idt/SOURCE_DIFF.patch == git diff 451d44ed52 c2f5ecbd64 -- src/LeanExport/Parse.lean
+=== files changed c2f5ecbd64 -> 5732bc0de1
+ src/LeanExport/Parse.lean                 |  2 +-
+ tests/elab/leanExportParseIndexOrder.lean | 22 ++++++++++++++--------
+ 2 files changed, 15 insertions(+), 9 deletions(-)
+=== 5732bc0de1 -> final: tree identical? yes (author, committer, date and message differ)
+=== generated C of LeanExport.Parse at c2f5ecbd64 vs 5732bc0de1 (stage1 lean of the patched build)
+identical C (947190 bytes, sha256 d0270f7620dd13eb)
+=== full diff c2f5ecbd64 -> 5732bc0de1
+diff --git a/src/LeanExport/Parse.lean b/src/LeanExport/Parse.lean
+index c1711715fc..efc2b4e531 100644
+--- a/src/LeanExport/Parse.lean
++++ b/src/LeanExport/Parse.lean
+@@ -38,7 +38,7 @@ open Std.Internal.Parsec Std.Internal.Parsec.String Lean
+ The objects of one kind bound so far, by export index. `LeanExport.Basic` numbers each kind densely
+ and in order, so those objects live in an `Array`, without a hash map entry per object. An index
+ that does not extend that dense prefix (a sparse or out-of-order export) goes to the `HashMap`
+-instead, so every index order the reader accepted before is still accepted, with the same results.
++instead, so indices in any order and with gaps are accepted.
+ 
+ Invariant: every key of `sparse` is at least `dense.size`. An index only enters `sparse` when it is
+ neither bound nor equal to `dense.size`, and `dense` only grows by an index that is not in `sparse`,
+diff --git a/tests/elab/leanExportParseIndexOrder.lean b/tests/elab/leanExportParseIndexOrder.lean
+index b887c7bc6f..e0932aa65f 100644
+--- a/tests/elab/leanExportParseIndexOrder.lean
++++ b/tests/elab/leanExportParseIndexOrder.lean
+@@ -2,9 +2,9 @@ import LeanExport.Parse
+ 
+ /-!
+ Tests that the `LeanExport` NDJSON reader accepts the indices of names, levels and expressions in
+-any order and with gaps, not only the dense in-order numbering `LeanExport` writes, and that the
+-errors for indices bound twice or used unbound do not depend on where the index falls relative to
+-the dense prefix.
++any order, with gaps and beyond 2^64, not only the dense in-order numbering `LeanExport` writes,
++and that the errors for indices bound twice or used unbound do not depend on where the index falls
++relative to the dense prefix the reader stores in an array.
+ -/
+ 
+ def parse (lines : List String) : IO Unit := do
+@@ -62,15 +62,21 @@ b : Type -> Type
+   ax 1 0,
+   ax 2 2]
+ 
+--- Indices far beyond any dense prefix
++-- Indices far beyond any dense prefix, next to the small indices they agree with modulo 2^64
+ 
+-/-- info: a : Type -/
++/--
++info: a : Type
++b : Prop
++-/
+ #guard_msgs in
+ #eval parse [
+-  "{\"in\":18446744073709551617,\"str\":{\"pre\":0,\"str\":\"a\"}}",
++  "{\"in\":1,\"str\":{\"pre\":0,\"str\":\"a\"}}",
++  "{\"in\":18446744073709551617,\"str\":{\"pre\":0,\"str\":\"b\"}}",
+   "{\"il\":1,\"succ\":0}",
+-  "{\"ie\":4294967296,\"sort\":1}",
+-  "{\"axiom\":{\"name\":18446744073709551617,\"levelParams\":[],\"type\":4294967296,\"isUnsafe\":false}}"]
++  "{\"ie\":0,\"sort\":1}",
++  "{\"ie\":18446744073709551616,\"sort\":0}",
++  ax 1 0,
++  "{\"axiom\":{\"name\":18446744073709551617,\"levelParams\":[],\"type\":18446744073709551616,\"isUnsafe\":false}}"]
+ 
+ -- Bound twice: ahead of the dense prefix, and at the index the dense prefix has caught up to
+ 
+=== commit message c2f5ecbd64
+perf: store dense export indices in arrays in the LeanExport reader
+
+`LeanExport.Parse` kept every name, level and expression of an export in a
+`Std.HashMap Nat _`, although `LeanExport.Basic` numbers each kind densely
+and in order. The new `IdTable` keeps the dense prefix in an `Array` and
+falls back to the `HashMap` for any index that does not extend it, so every
+index order the reader accepted before is still accepted, with the same
+results and error messages.
+
+Peak memory of `leanchecker --from-export` on an export of `Lean` (824 MB)
+goes from 1367 MB to 784 MB; `lake check --from-export` and
+`lake comparator` drop by about 40 % end to end. Inputs without a dense
+prefix keep the previous memory use.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+=== commit message 5732bc0de1
+perf: reduce memory of the LeanExport reader
+
+This PR reduces the peak memory of `leanchecker --from-export`, `lake check --from-export` and `lake comparator` by about 40 % on large exports by storing the names, levels and expressions of an export in arrays instead of hash maps.
+
+`LeanExport.Basic` numbers each kind densely and in order. The new `IdTable` in `LeanExport.Parse` keeps that dense prefix in an `Array` and falls back to a `Std.HashMap` for any index that does not extend it, so indices in any order, with gaps or beyond 2^64 are accepted with the same results and error messages as before. On an export of `Lean` (824 MB), the peak anonymous memory of `leanchecker --from-export` goes from 1367 MB to 784 MB; inputs without a dense prefix use as much memory as before.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+=== commit message final (8308b7ae2c)
+perf: reduce memory of the LeanExport reader
+
+This PR reduces the memory that `leanchecker --from-export`, `lake check --from-export` and `lake comparator` use to read an export, by storing its names, levels and expressions in arrays instead of hash maps.
+
+`LeanExport.Basic` numbers each kind densely and in order. The new `IdTable` in `LeanExport.Parse` keeps that dense prefix in an `Array` and puts any index that does not extend it into a `Std.HashMap`, so indices in any order, with gaps or beyond 2^64 are accepted with the same results and error messages as before. On an export of `Lean` (823,583,439 bytes), the sampled peak anonymous memory of `leanchecker --from-export` goes from 1364 MiB to 784 MiB. Exports whose indices do not extend the dense prefix keep their previous memory use and took about 4-9 % more CPU time to parse in our measurements.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+

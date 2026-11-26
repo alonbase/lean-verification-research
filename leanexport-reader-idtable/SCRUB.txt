@@ -1,0 +1,30 @@
+Substitutions applied to every text file of this bundle except patch/, in this order:
+  literal  <workspace root, WSL form> -> $WS
+  literal  <workspace root, Windows form> -> ${WS_WIN}
+  literal  <workspace root, other forward-slash forms> -> $WS
+  literal  <home directory> -> /home/user
+  regex    <Windows profile directory> -> C:/Users/<user> (backslashes)
+  regex    <host name, as a word> -> host
+  regex    <login name, as a word> -> user
+Line endings of scripts and documents were normalised to LF.
+
+Files changed (number of substitutions):
+  evidence/logs/artifact_compare.log: 156
+  evidence/logs/clang_build.log: 116
+  evidence/logs/ctest_patched.log: 2
+  evidence/logs/hostile.log: 22
+  evidence/raw/clang.jsonl: 32
+  evidence/raw/ladder-cg.jsonl: 56
+  evidence/raw/ladder.jsonl: 344
+  ws/parser/scripts/diff_prod.sh: 4
+  ws/parser/scripts/run_clang.sh: 3
+  ws/parser/scripts/run_hostile.sh: 4
+  ws/parser/scripts/run_ladder.sh: 3
+
+Verification:
+  digit sequence identical to the source in every scrubbed file: yes
+  evidence/raw/ladder.jsonl: 80 records; all non-string fields identical, string fields equal scrub(source): yes
+  evidence/raw/ladder-cg.jsonl: 12 records; all non-string fields identical, string fields equal scrub(source): yes
+  evidence/raw/clang.jsonl: 8 records; all non-string fields identical, string fields equal scrub(source): yes
+  residual personal or local-path tokens in any file of the bundle (scanned last, including this file
+  and SHA256SUMS; binaries scanned byte-wise): 0

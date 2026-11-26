@@ -1,0 +1,47 @@
+Test project /home/user/rhwork/lean4-cur/build/release/stage1
+      Start   40: tests/lake/tests/check-audit-reject/test.sh
+      Start   41: tests/lake/tests/check-audit/test.sh
+ 1/13 Test   #41: tests/lake/tests/check-audit/test.sh ....................   Passed    2.98 sec
+      Start   42: tests/lake/tests/check-from-export/test.sh
+ 2/13 Test   #42: tests/lake/tests/check-from-export/test.sh ..............   Passed    4.26 sec
+      Start   43: tests/lake/tests/check-inadvisably-no-sandbox/test.sh
+ 3/13 Test   #43: tests/lake/tests/check-inadvisably-no-sandbox/test.sh ...   Passed    2.91 sec
+      Start   44: tests/lake/tests/check-json/test.sh
+ 4/13 Test   #44: tests/lake/tests/check-json/test.sh .....................   Passed    0.01 sec
+      Start   45: tests/lake/tests/check-multi/test.sh
+ 5/13 Test   #45: tests/lake/tests/check-multi/test.sh ....................   Passed    2.49 sec
+      Start   46: tests/lake/tests/check-paranoid/test.sh
+ 6/13 Test   #46: tests/lake/tests/check-paranoid/test.sh .................   Passed   15.31 sec
+      Start   47: tests/lake/tests/check-sorry/test.sh
+ 7/13 Test   #47: tests/lake/tests/check-sorry/test.sh ....................   Passed    2.59 sec
+      Start   49: tests/lake/tests/comparator-from-export/test.sh
+ 8/13 Test   #49: tests/lake/tests/comparator-from-export/test.sh .........   Passed    5.29 sec
+      Start   50: tests/lake/tests/comparator-json/test.sh
+ 9/13 Test   #50: tests/lake/tests/comparator-json/test.sh ................   Passed    0.01 sec
+      Start 3188: elab/leanExportParse.lean
+10/13 Test #3188: elab/leanExportParse.lean ...............................   Passed    0.74 sec
+      Start 3189: elab/leanExportParseIndexOrder.lean
+11/13 Test #3189: elab/leanExportParseIndexOrder.lean .....................   Passed    0.34 sec
+      Start 5048: pkg/leanchecker
+12/13 Test #5048: pkg/leanchecker .........................................   Passed   28.59 sec
+13/13 Test   #40: tests/lake/tests/check-audit-reject/test.sh .............   Passed  154.13 sec
+
+100% tests passed, 0 tests failed out of 13
+
+Total Test time (real) = 154.34 sec
+CTEST-EXIT=0
+    Start 44: tests/lake/tests/check-json/test.sh
+1/2 Test #44: tests/lake/tests/check-json/test.sh ........   Passed    8.38 sec
+    Start 50: tests/lake/tests/comparator-json/test.sh
+2/2 Test #50: tests/lake/tests/comparator-json/test.sh ...   Passed   14.08 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =  22.69 sec
+=== rerun at final commit 223cba5a4e (worktree clean: yes), patched stage1 toolchain
+    Start 3189: elab/leanExportParseIndexOrder.lean
+2/2 Test #3189: elab/leanExportParseIndexOrder.lean ...   Passed    0.47 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   3.62 sec

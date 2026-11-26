@@ -1,0 +1,12 @@
+54a55
+>   let i := i % 18446744073709551616
+58a60
+>   let i := i % 18446744073709551616
+63a66
+>   let i := i % 18446744073709551616
+Control  test@c2f5ecbd64  exit=0 errors=0  PASSES
+Control  test@5732bc0de1  exit=0 errors=0  PASSES
+Mutant   test@c2f5ecbd64  exit=0 errors=0  PASSES
+Mutant   test@5732bc0de1  exit=1 errors=2  FAILS
+run_Mutant_new.lean:72:0: error: Name index 18446744073709551617 bound twice
+run_Mutant_new.lean:71:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:

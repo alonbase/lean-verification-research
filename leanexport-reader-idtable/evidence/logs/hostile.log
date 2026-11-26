@@ -1,0 +1,47 @@
+gap seed=0 names=- levels=- exprs=- max={'in': 0, 'il': 0, 'ie': 0}
+rev seed=0 names=312097 levels=588 exprs=6513033 max={'in': 312097, 'il': 588, 'ie': 6513032}
+total 2970416
+-rw-rw-r-- 1 user user 381194409 Nov 26 12:06 Init-gap.ndjson
+-rw-rw-r-- 1 user user 382389156 Nov 26 12:07 Init-rev.ndjson
+-rw-rw-r-- 1 user user 369175586 Nov 26 02:10 Init.ndjson
+-rw-rw-r-- 1 user user 823583439 Nov 26 02:12 Lean.ndjson
+-rw-rw-r-- 1 user user 607557442 Nov 26 02:11 Std.ndjson
+-rw-rw-r-- 1 user user 238889150 Nov 26 12:07 big-hold.ndjson
+-rw-rw-r-- 1 user user 238889120 Nov 26 12:07 big-rev.ndjson
+73cd760608133e03967cce2014c0e3b3  /home/user/rhwork/prod/exports/Init-gap.ndjson
+c53b1bef84b35eb550ba46609c2c9b6d  /home/user/rhwork/prod/exports/Init-rev.ndjson
+1faa0a2429e05ba80627f409eda3e4a3  /home/user/rhwork/prod/exports/big-rev.ndjson
+8f66ac0a4cb8d4545695c58f1ca2703d  /home/user/rhwork/prod/exports/big-hold.ndjson
+{"label": "base|parseonly|Init-gap|1|host=41", "exit": 0, "wall_s": 15.2, "tree_peak_anon_mb": 658, "peak_anon_mb_by_exe": {"parseonly-base": 658}, "max_child_maxrss_mb": 724}
+{"label": "idt|parseonly|Init-gap|1|host=37", "exit": 0, "wall_s": 16.59, "tree_peak_anon_mb": 652, "peak_anon_mb_by_exe": {"parseonly-idt": 652}, "max_child_maxrss_mb": 717}
+{"label": "idt|parseonly|Init-gap|2|host=47", "exit": 0, "wall_s": 16.02, "tree_peak_anon_mb": 653, "peak_anon_mb_by_exe": {"parseonly-idt": 653}, "max_child_maxrss_mb": 717}
+{"label": "base|parseonly|Init-gap|2|host=37", "exit": 0, "wall_s": 15.58, "tree_peak_anon_mb": 652, "peak_anon_mb_by_exe": {"parseonly-base": 652}, "max_child_maxrss_mb": 714}
+{"label": "base|leanchecker|Init-gap|1|host=37", "exit": 0, "wall_s": 75.74, "tree_peak_anon_mb": 658, "peak_anon_mb_by_exe": {"leanchecker": 658}, "max_child_maxrss_mb": 756}
+{"label": "idt|leanchecker|Init-gap|1|host=38", "exit": 0, "wall_s": 68.78, "tree_peak_anon_mb": 664, "peak_anon_mb_by_exe": {"leanchecker": 664}, "max_child_maxrss_mb": 768}
+{"label": "idt|leanchecker|Init-gap|2|host=31", "exit": 0, "wall_s": 68.5, "tree_peak_anon_mb": 653, "peak_anon_mb_by_exe": {"leanchecker": 653}, "max_child_maxrss_mb": 752}
+{"label": "base|leanchecker|Init-gap|2|host=30", "exit": 0, "wall_s": 66.74, "tree_peak_anon_mb": 666, "peak_anon_mb_by_exe": {"leanchecker": 666}, "max_child_maxrss_mb": 764}
+{"label": "base|parseonly|Init-rev|1|host=31", "exit": 0, "wall_s": 15.15, "tree_peak_anon_mb": 650, "peak_anon_mb_by_exe": {"parseonly-base": 650}, "max_child_maxrss_mb": 708}
+{"label": "idt|parseonly|Init-rev|1|host=29", "exit": 0, "wall_s": 14.5, "tree_peak_anon_mb": 665, "peak_anon_mb_by_exe": {"parseonly-idt": 665}, "max_child_maxrss_mb": 729}
+{"label": "idt|parseonly|Init-rev|2|host=28", "exit": 0, "wall_s": 14.33, "tree_peak_anon_mb": 650, "peak_anon_mb_by_exe": {"parseonly-idt": 650}, "max_child_maxrss_mb": 713}
+{"label": "base|parseonly|Init-rev|2|host=30", "exit": 0, "wall_s": 13.52, "tree_peak_anon_mb": 667, "peak_anon_mb_by_exe": {"parseonly-base": 667}, "max_child_maxrss_mb": 723}
+{"label": "base|leanchecker|Init-rev|1|host=30", "exit": 0, "wall_s": 66.84, "tree_peak_anon_mb": 651, "peak_anon_mb_by_exe": {"leanchecker": 651}, "max_child_maxrss_mb": 753}
+{"label": "idt|leanchecker|Init-rev|1|host=30", "exit": 0, "wall_s": 67.99, "tree_peak_anon_mb": 651, "peak_anon_mb_by_exe": {"leanchecker": 651}, "max_child_maxrss_mb": 753}
+{"label": "idt|leanchecker|Init-rev|2|host=30", "exit": 0, "wall_s": 67.67, "tree_peak_anon_mb": 655, "peak_anon_mb_by_exe": {"leanchecker": 655}, "max_child_maxrss_mb": 759}
+{"label": "base|leanchecker|Init-rev|2|host=30", "exit": 0, "wall_s": 68.28, "tree_peak_anon_mb": 659, "peak_anon_mb_by_exe": {"leanchecker": 659}, "max_child_maxrss_mb": 761}
+{"label": "base|parseonly|big-rev|1|host=30", "exit": 0, "wall_s": 10.87, "tree_peak_anon_mb": 678, "peak_anon_mb_by_exe": {"parseonly-base": 678}, "max_child_maxrss_mb": 736}
+{"label": "idt|parseonly|big-rev|1|host=30", "exit": 0, "wall_s": 11.21, "tree_peak_anon_mb": 678, "peak_anon_mb_by_exe": {"parseonly-idt": 678}, "max_child_maxrss_mb": 742}
+{"label": "idt|parseonly|big-rev|2|host=30", "exit": 0, "wall_s": 11.2, "tree_peak_anon_mb": 678, "peak_anon_mb_by_exe": {"parseonly-idt": 678}, "max_child_maxrss_mb": 742}
+{"label": "base|parseonly|big-rev|2|host=30", "exit": 0, "wall_s": 10.06, "tree_peak_anon_mb": 678, "peak_anon_mb_by_exe": {"parseonly-base": 678}, "max_child_maxrss_mb": 738}
+{"label": "base|leanchecker|big-rev|1|host=30", "exit": 0, "wall_s": 10.69, "tree_peak_anon_mb": 680, "peak_anon_mb_by_exe": {"leanchecker": 680}, "max_child_maxrss_mb": 781}
+{"label": "idt|leanchecker|big-rev|1|host=32", "exit": 0, "wall_s": 11.09, "tree_peak_anon_mb": 680, "peak_anon_mb_by_exe": {"leanchecker": 680}, "max_child_maxrss_mb": 778}
+{"label": "idt|leanchecker|big-rev|2|host=29", "exit": 0, "wall_s": 11.51, "tree_peak_anon_mb": 679, "peak_anon_mb_by_exe": {"leanchecker": 679}, "max_child_maxrss_mb": 778}
+{"label": "base|leanchecker|big-rev|2|host=28", "exit": 0, "wall_s": 10.37, "tree_peak_anon_mb": 680, "peak_anon_mb_by_exe": {"leanchecker": 680}, "max_child_maxrss_mb": 780}
+{"label": "base|parseonly|big-hold|1|host=29", "exit": 0, "wall_s": 11.04, "tree_peak_anon_mb": 678, "peak_anon_mb_by_exe": {"parseonly-base": 678}, "max_child_maxrss_mb": 736}
+{"label": "idt|parseonly|big-hold|1|host=30", "exit": 0, "wall_s": 10.21, "tree_peak_anon_mb": 354, "peak_anon_mb_by_exe": {"parseonly-idt": 354}, "max_child_maxrss_mb": 419}
+{"label": "idt|parseonly|big-hold|2|host=25", "exit": 0, "wall_s": 10.28, "tree_peak_anon_mb": 356, "peak_anon_mb_by_exe": {"parseonly-idt": 356}, "max_child_maxrss_mb": 420}
+{"label": "base|parseonly|big-hold|2|host=29", "exit": 0, "wall_s": 10.22, "tree_peak_anon_mb": 678, "peak_anon_mb_by_exe": {"parseonly-base": 678}, "max_child_maxrss_mb": 738}
+{"label": "base|leanchecker|big-hold|1|host=31", "exit": 0, "wall_s": 10.58, "tree_peak_anon_mb": 680, "peak_anon_mb_by_exe": {"leanchecker": 680}, "max_child_maxrss_mb": 781}
+{"label": "idt|leanchecker|big-hold|1|host=31", "exit": 0, "wall_s": 10.52, "tree_peak_anon_mb": 349, "peak_anon_mb_by_exe": {"leanchecker": 349}, "max_child_maxrss_mb": 450}
+{"label": "idt|leanchecker|big-hold|2|host=27", "exit": 0, "wall_s": 10.37, "tree_peak_anon_mb": 351, "peak_anon_mb_by_exe": {"leanchecker": 351}, "max_child_maxrss_mb": 452}
+{"label": "base|leanchecker|big-hold|2|host=30", "exit": 0, "wall_s": 10.38, "tree_peak_anon_mb": 681, "peak_anon_mb_by_exe": {"leanchecker": 681}, "max_child_maxrss_mb": 782}
+HOSTILE-DONE

@@ -1,0 +1,14 @@
+outcomes(base==idt): exit=0:102 exit=1:787 
+distinct error first-lines:
+    145 uncaught exception: Name not found N
+    123 uncaught exception: Name index N bound twice
+     70 uncaught exception: Level index N bound twice
+     68 uncaught exception: Expr not found N
+     62 uncaught exception: Level not found N
+     39 uncaught exception: Expr index N bound twice
+     31 uncaught exception: Duplicate declaration: nN
+     15 uncaught exception: Duplicate declaration: nN.nN
+      6 uncaught exception: Duplicate declaration: nN.nN.nN
+      2 uncaught exception: Unknown export object with keys [ie, sort]
+      1 uncaught exception: Invalid JSON: offset N: exponent too large
+CASES=889 DIFFERENCES=0

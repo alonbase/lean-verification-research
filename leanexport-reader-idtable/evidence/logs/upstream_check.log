@@ -1,0 +1,53 @@
+date: 2026-11-26T13:11:49Z  part: git
+upstream master: 6c625aaaccea06bc8277ee1747cd582e0477ad27 (2026-11-26T12:39:22+00:00)
+commits since 451d44ed52 touching src/LeanExport, src/LeanChecker.lean, Lake/CLI/Check.lean:
+  (end)
+src/LeanExport/Parse.lean changed since 451d44ed52: no
+patch applies cleanly to upstream master 6c625aaaccea06bc8277ee1747cd582e0477ad27
+patch also applies cleanly on top of #15656 head 752b604108
+  #15656 hunks in Parse.lean: -6,7 +6,6 
+patch also applies cleanly on top of #16595 head cb63311203
+  #16595 hunks in Parse.lean: -364,7 +364,11 -383,7 +387,11 
+this patch's hunks in Parse.lean: -34,11 +34,43 -54,7 +86,7 -65,7 +97,7 -76,7 +108,7 -0,0 +1,132 
+date: 2026-11-26T13:12:08Z  part: gh
+lean4: all 763 open PRs enumerated; files of each checked for src/LeanExport, src/LeanChecker, Lake/CLI/Check:
+  files fetched: 763 ok, 0 failed 
+  #11965 perf: bundle `Init` into a single big .olean file (updated 2026-01-29): src/LeanChecker.lean 
+  #12758 proof of concept: Id defeq abuse linter (updated 2026-03-01): stage0/stdlib/LeanChecker.c 
+  #13020 experiment: store environment extension changes in sparse map (updated 2026-04-14): tests/pkg/leanchecker/LeanCheckerTests/ReplaceAxiom.lean 
+  #13810 perf: `Nat` rep for boxed `UInt64` / `USize` (updated 2026-05-22): stage0/stdlib/LeanChecker.c 
+  #14145 perf: lazy IR loading (updated 2026-06-26): tests/pkg/leanchecker/LeanCheckerTests/ReplaceAxiom.lean 
+  #14160 feat: labeled `return`, `break`, and `continue` in `do` notation (updated 2026-07-23): stage0/stdlib/LeanChecker.c 
+  #14207 perf: compile Bool.not, Bool.xor, and Bool.toNat without branches (updated 2026-08-27): stage0/stdlib/LeanChecker.c 
+  #14737 feat: generalize `LE`, `LT` and the `Std` order-predicate classes to `Sort u` (updated 2026-11-17): stage0/stdlib/Lake/CLI/Check.c stage0/stdlib/LeanChecker.c 
+  #14810 linear probing experiment (updated 2026-08-18): stage0/stdlib/LeanChecker.c 
+  #15132 feat: keep non-standard axioms out of the `lake check` export (updated 2026-09-17): src/LeanExport/Basic.lean src/lake/Lake/CLI/Check.lean 
+  #15540 feat: track visibility of section variables (updated 2026-10-07): stage0/stdlib/Lake/CLI/Check.c stage0/stdlib/LeanChecker.c stage0/stdlib/LeanExport/Basic.c stage0/stdlib/LeanExport/Parse.c 
+  #15557 perf: bytecode interpreter (updated 2026-10-09): stage0/stdlib/Lake/CLI/Check.c stage0/stdlib/LeanChecker.c stage0/stdlib/LeanExport.c stage0/stdlib/LeanExport/Basic.c stage0/stdlib/LeanExport/Json.c stage0/stdlib/LeanExport/Parse.c 
+  #15648 perf: export only native symbols of public and `meta` functions (updated 2026-10-14): stage0/stdlib/LeanExport/Parse.c 
+  #15656 chore: import less (updated 2026-10-13): src/LeanExport/Parse.lean src/lake/Lake/CLI/Check.lean 
+    its Parse.lean diff mentions nameMap/levelMap/exprMap/State: 0 lines
+  #15801 feat: support evaluator-approved conditional comparator matches (updated 2026-10-19): src/lake/Lake/CLI/Check.lean 
+  #16005 fix: do not fail `lake check` and `lake comparator` on non-UTF-8 standard error from the sandbox (updated 2026-10-27): src/lake/Lake/CLI/Check.lean 
+  #16097 [spike] strict instance check (updated 2026-10-29): stage0/stdlib/Lake/CLI/Check.c 
+  #16353 feat: replace the C++ kernel with InLean, a verified Lean port (experiment) (updated 2026-11-13): tests/pkg/leanchecker/LeanCheckerTests/AddFalse.lean.export.out.expected tests/pkg/leanchecker/LeanCheckerTests/AddFalse.lean.out.expected tests/pkg/leanchecker/LeanCheckerTests/ReplaceAxiom.lean.export.out.expected tests/pkg/leanchecker/LeanCheckerTests/ReplaceAxiom.lean.out.expected 
+  #16595 feat: feature flags for inductive declarations (updated 2026-11-26): src/LeanExport/Basic.lean src/LeanExport/Parse.lean 
+    its Parse.lean diff mentions nameMap/levelMap/exprMap/State: 0 lines
+  #16739 feat: sandbox `lake check` and `lake comparator` on macOS with Seatbelt (updated 2026-11-26): src/lake/Lake/CLI/Check.lean 
+  #16740 feat: add `--sandbox` to the Lake commands that load the workspace (updated 2026-11-25): src/lake/Lake/CLI/Check.lean 
+lean4export (standalone; reader in Export/Parse.lean): open PRs and whether they touch it:
+  #63 perf: parallel walk and merge, byte-identical output (stacked on #61): files: Export.lean Export/IndexSet.lean Export/Par.lean Main.lean Test.lean | reader-table lines: 0
+  #61 perf: deduplicate exported objects without a hash map entry per object: files: Export.lean Export/IndexSet.lean Test.lean | reader-table lines: 0
+  #60 Parse huge natVal literals in sub-quadratic time: files: Export/Parse.lean Test.lean | reader-table lines: 0
+  #59 fix: key visited expressions by structural equality: files: Export.lean Test.lean | reader-table lines: 0
+  #52 Print huge natVal literals in sub-quadratic time: files: Export.lean | reader-table lines: 0
+  #9 chore: Use ExceptT for error handling: files: Export.lean Main.lean lean-toolchain | reader-table lines: 0
+  latest lean4export commit: df81913eee 2026-10-14 chore: bump toolchain to v4.36.0-rc1 (#57)
+issues and PRs matching reader-memory terms (lean4):
+  'LeanExport Parse': #16705 open | PRs: #14963 merged
+  'leanchecker memory':  | PRs: 
+  'parseStream': #16705 open | PRs: #14963 merged
+  'IdTable':  | PRs: 
+  'export reader memory':  | PRs: 
+  'from-export memory':  | PRs: 
+  'HashMap Nat Expr':  | PRs: 

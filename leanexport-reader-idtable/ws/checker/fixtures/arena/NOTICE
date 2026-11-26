@@ -1,0 +1,4 @@
+These fixtures are copied unmodified from https://github.com/leanprover/lean-kernel-arena at commit
+cb0665b7b0f34d53fa8d62584535c27c86dfa982 (see SOURCE, list.txt, outcomes.txt), licensed Apache-2.0.
+File names flatten the upstream paths tests/<dir>/<name>.ndjson to <dir>__<name>.ndjson.
+The fixtures in ../adv/ were written for this work.

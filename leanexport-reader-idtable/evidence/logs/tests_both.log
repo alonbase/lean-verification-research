@@ -1,0 +1,5 @@
+tests from commit 8308b7ae2c; toolchains: snap-cur-base (master 451d44ed) and snap-cur-idt (451d44ed + patch)
+base  leanExportParse.lean         exit=0 errors=0
+base  leanExportParseIndexOrder.lean exit=0 errors=0
+idt   leanExportParse.lean         exit=0 errors=0
+idt   leanExportParseIndexOrder.lean exit=0 errors=0

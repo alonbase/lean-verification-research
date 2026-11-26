@@ -1,0 +1,117 @@
+base SOURCE_COMMIT: 451d44ed52abdb609c4046cc576182216e422888
+idt  SOURCE_COMMIT: 451d44ed52abdb609c4046cc576182216e422888
+idt  SOURCE_DIFF.patch sha256: 84aacb594c636c1b908bc73127ad76dda9f118d9e5965a1b4125ec733dd48aed (touches: src/LeanExport/Parse.lean )
+files: base 54308, idt 54308
+Files /home/user/rhwork/snap-cur-base/bin/lake and /home/user/rhwork/snap-cur-idt/bin/lake differ
+Files /home/user/rhwork/snap-cur-base/bin/leanchecker and /home/user/rhwork/snap-cur-idt/bin/leanchecker differ
+Files /home/user/rhwork/snap-cur-base/bin/leanexport and /home/user/rhwork/snap-cur-idt/bin/leanexport differ
+Files /home/user/rhwork/snap-cur-base/lib/lean/Lake/All.trace and /home/user/rhwork/snap-cur-idt/lib/lean/Lake/All.trace differ
+Files /home/user/rhwork/snap-cur-base/lib/lean/Lake/CLI/Check.trace and /home/user/rhwork/snap-cur-idt/lib/lean/Lake/CLI/Check.trace differ
+Files /home/user/rhwork/snap-cur-base/lib/lean/Lake/CLI/Main.trace and /home/user/rhwork/snap-cur-idt/lib/lean/Lake/CLI/Main.trace differ
+Files /home/user/rhwork/snap-cur-base/lib/lean/Lake/CLI.trace and /home/user/rhwork/snap-cur-idt/lib/lean/Lake/CLI.trace differ
+Files /home/user/rhwork/snap-cur-base/lib/lean/Lake/Check/Axioms.trace and /home/user/rhwork/snap-cur-idt/lib/lean/Lake/Check/Axioms.trace differ
+Files /home/user/rhwork/snap-cur-base/lib/lean/Lake/Check/Compare.trace and /home/user/rhwork/snap-cur-idt/lib/lean/Lake/Check/Compare.trace differ
+Files /home/user/rhwork/snap-cur-base/lib/lean/LakeMain.trace and /home/user/rhwork/snap-cur-idt/lib/lean/LakeMain.trace differ
+Files /home/user/rhwork/snap-cur-base/lib/lean/LeanChecker.trace and /home/user/rhwork/snap-cur-idt/lib/lean/LeanChecker.trace differ
+Files /home/user/rhwork/snap-cur-base/lib/lean/LeanExport/Parse.ilean and /home/user/rhwork/snap-cur-idt/lib/lean/LeanExport/Parse.ilean differ
+Files /home/user/rhwork/snap-cur-base/lib/lean/LeanExport/Parse.ilean.hash and /home/user/rhwork/snap-cur-idt/lib/lean/LeanExport/Parse.ilean.hash differ
+Files /home/user/rhwork/snap-cur-base/lib/lean/LeanExport/Parse.ir and /home/user/rhwork/snap-cur-idt/lib/lean/LeanExport/Parse.ir differ
+Files /home/user/rhwork/snap-cur-base/lib/lean/LeanExport/Parse.ir.hash and /home/user/rhwork/snap-cur-idt/lib/lean/LeanExport/Parse.ir.hash differ
+Files /home/user/rhwork/snap-cur-base/lib/lean/LeanExport/Parse.olean and /home/user/rhwork/snap-cur-idt/lib/lean/LeanExport/Parse.olean differ
+Files /home/user/rhwork/snap-cur-base/lib/lean/LeanExport/Parse.olean.hash and /home/user/rhwork/snap-cur-idt/lib/lean/LeanExport/Parse.olean.hash differ
+Files /home/user/rhwork/snap-cur-base/lib/lean/LeanExport/Parse.olean.private and /home/user/rhwork/snap-cur-idt/lib/lean/LeanExport/Parse.olean.private differ
+Files /home/user/rhwork/snap-cur-base/lib/lean/LeanExport/Parse.olean.private.hash and /home/user/rhwork/snap-cur-idt/lib/lean/LeanExport/Parse.olean.private.hash differ
+Files /home/user/rhwork/snap-cur-base/lib/lean/LeanExport/Parse.olean.server and /home/user/rhwork/snap-cur-idt/lib/lean/LeanExport/Parse.olean.server differ
+Files /home/user/rhwork/snap-cur-base/lib/lean/LeanExport/Parse.olean.server.hash and /home/user/rhwork/snap-cur-idt/lib/lean/LeanExport/Parse.olean.server.hash differ
+Files /home/user/rhwork/snap-cur-base/lib/lean/LeanExport/Parse.trace and /home/user/rhwork/snap-cur-idt/lib/lean/LeanExport/Parse.trace differ
+Files /home/user/rhwork/snap-cur-base/lib/lean/LeanExport.trace and /home/user/rhwork/snap-cur-idt/lib/lean/LeanExport.trace differ
+Files /home/user/rhwork/snap-cur-base/lib/lean/libLake_shared.so and /home/user/rhwork/snap-cur-idt/lib/lean/libLake_shared.so differ
+Files /home/user/rhwork/snap-cur-base/lib/lean/libLeanExport.a and /home/user/rhwork/snap-cur-idt/lib/lean/libLeanExport.a differ
+Files /home/user/rhwork/snap-cur-base/lib/lean/libLeanExport.a.export and /home/user/rhwork/snap-cur-idt/lib/lean/libLeanExport.a.export differ
+Files /home/user/rhwork/snap-cur-base/lib/lean/libLeanExport.a.export.hash and /home/user/rhwork/snap-cur-idt/lib/lean/libLeanExport.a.export.hash differ
+Files /home/user/rhwork/snap-cur-base/lib/lean/libLeanExport.a.export.trace and /home/user/rhwork/snap-cur-idt/lib/lean/libLeanExport.a.export.trace differ
+Files /home/user/rhwork/snap-cur-base/lib/lean/libLeanExport.a.hash and /home/user/rhwork/snap-cur-idt/lib/lean/libLeanExport.a.hash differ
+Files /home/user/rhwork/snap-cur-base/lib/lean/libLeanExport.a.trace and /home/user/rhwork/snap-cur-idt/lib/lean/libLeanExport.a.trace differ
+Files /home/user/rhwork/snap-cur-base/lib/lean/libleancpp.a and /home/user/rhwork/snap-cur-idt/lib/lean/libleancpp.a differ
+Files /home/user/rhwork/snap-cur-base/lib/lean/libleanrt.a and /home/user/rhwork/snap-cur-idt/lib/lean/libleanrt.a differ
+Files /home/user/rhwork/snap-cur-base/lib/lean/libleanshared.so and /home/user/rhwork/snap-cur-idt/lib/lean/libleanshared.so differ
+Files /home/user/rhwork/snap-cur-base/lib/temp/LeanExport/Parse.c and /home/user/rhwork/snap-cur-idt/lib/temp/LeanExport/Parse.c differ
+Files /home/user/rhwork/snap-cur-base/lib/temp/LeanExport/Parse.c.hash and /home/user/rhwork/snap-cur-idt/lib/temp/LeanExport/Parse.c.hash differ
+Files /home/user/rhwork/snap-cur-base/lib/temp/LeanExport/Parse.c.o.export and /home/user/rhwork/snap-cur-idt/lib/temp/LeanExport/Parse.c.o.export differ
+Files /home/user/rhwork/snap-cur-base/lib/temp/LeanExport/Parse.c.o.export.hash and /home/user/rhwork/snap-cur-idt/lib/temp/LeanExport/Parse.c.o.export.hash differ
+Files /home/user/rhwork/snap-cur-base/lib/temp/LeanExport/Parse.c.o.export.trace and /home/user/rhwork/snap-cur-idt/lib/temp/LeanExport/Parse.c.o.export.trace differ
+Files /home/user/rhwork/snap-cur-base/lib/temp/libleancpp_1.a and /home/user/rhwork/snap-cur-idt/lib/temp/libleancpp_1.a differ
+=== classification of differing files
+bin/lake                                                     size      17056 ->      17056  differing bytes       91  [same size, 91 bytes differ: see dump below]
+bin/leanchecker                                              size      32976 ->      32976  differing bytes      159  [same size, 159 bytes differ: see dump below]
+bin/leanexport                                               size     719384 ->     741536  differing bytes   458491  [contains or links the changed module]
+lib/lean/Lake/All.trace                                      size       3179 ->       3179  differing bytes       31  [Lake build trace/hash (records a dependency hash)]
+lib/lean/Lake/CLI/Check.trace                                size       3895 ->       3895  differing bytes       48  [Lake build trace/hash (records a dependency hash)]
+lib/lean/Lake/CLI/Main.trace                                 size       5501 ->       5501  differing bytes       29  [Lake build trace/hash (records a dependency hash)]
+lib/lean/Lake/CLI.trace                                      size       3325 ->       3325  differing bytes       30  [Lake build trace/hash (records a dependency hash)]
+lib/lean/Lake/Check/Axioms.trace                             size       2731 ->       2731  differing bytes       32  [Lake build trace/hash (records a dependency hash)]
+lib/lean/Lake/Check/Compare.trace                            size       2462 ->       2462  differing bytes       31  [Lake build trace/hash (records a dependency hash)]
+lib/lean/LakeMain.trace                                      size       2106 ->       2106  differing bytes       30  [Lake build trace/hash (records a dependency hash)]
+lib/lean/LeanChecker.trace                                   size       2097 ->       2097  differing bytes       31  [Lake build trace/hash (records a dependency hash)]
+lib/lean/LeanExport/Parse.ilean                              size      86318 ->      89821  differing bytes    81961  [the changed module]
+lib/lean/LeanExport/Parse.ilean.hash                         size         16 ->         16  differing bytes       15  [the changed module]
+lib/lean/LeanExport/Parse.ir                                 size     730616 ->     787640  differing bytes   399871  [the changed module]
+lib/lean/LeanExport/Parse.ir.hash                            size         16 ->         16  differing bytes       14  [the changed module]
+lib/lean/LeanExport/Parse.olean                              size      45824 ->      49536  differing bytes    28574  [the changed module]
+lib/lean/LeanExport/Parse.olean.hash                         size         16 ->         16  differing bytes       13  [the changed module]
+lib/lean/LeanExport/Parse.olean.private                      size    1475560 ->    1830072  differing bytes   942817  [the changed module]
+lib/lean/LeanExport/Parse.olean.private.hash                 size         16 ->         16  differing bytes       15  [the changed module]
+lib/lean/LeanExport/Parse.olean.server                       size      16688 ->      19088  differing bytes     8033  [the changed module]
+lib/lean/LeanExport/Parse.olean.server.hash                  size         16 ->         16  differing bytes       16  [the changed module]
+lib/lean/LeanExport/Parse.trace                              size       2793 ->       2793  differing bytes      119  [the changed module]
+lib/lean/LeanExport.trace                                    size       2099 ->       2099  differing bytes       31  [Lake build trace/hash (records a dependency hash)]
+lib/lean/libLake_shared.so                                   size   16244112 ->   16303128  differing bytes 14412941  [contains or links the changed module]
+lib/lean/libLeanExport.a                                     size    1165828 ->    1203726  differing bytes   992839  [contains or links the changed module]
+lib/lean/libLeanExport.a.export                              size    1165828 ->    1203726  differing bytes   992839  [contains or links the changed module]
+lib/lean/libLeanExport.a.export.hash                         size         16 ->         16  differing bytes       16  [Lake build trace/hash (records a dependency hash)]
+lib/lean/libLeanExport.a.export.trace                        size        725 ->        725  differing bytes       44  [Lake build trace/hash (records a dependency hash)]
+lib/lean/libLeanExport.a.hash                                size         16 ->         16  differing bytes       16  [Lake build trace/hash (records a dependency hash)]
+lib/lean/libLeanExport.a.trace                               size        711 ->        711  differing bytes       44  [Lake build trace/hash (records a dependency hash)]
+lib/lean/libleancpp.a                                        size    1982666 ->    1982666  differing bytes       39  [same size, 39 bytes differ: see dump below]
+lib/lean/libleanrt.a                                         size    1340208 ->    1340208  differing bytes       39  [same size, 39 bytes differ: see dump below]
+lib/lean/libleanshared.so                                    size  283560400 ->  283560400  differing bytes       98  [same size, 98 bytes differ: see dump below]
+lib/temp/LeanExport/Parse.c                                  size     867026 ->     947190  differing bytes   813836  [the changed module]
+lib/temp/LeanExport/Parse.c.hash                             size         16 ->         16  differing bytes       15  [the changed module]
+lib/temp/LeanExport/Parse.c.o.export                         size     551536 ->     588600  differing bytes   496683  [the changed module]
+lib/temp/LeanExport/Parse.c.o.export.hash                    size         16 ->         16  differing bytes       15  [the changed module]
+lib/temp/LeanExport/Parse.c.o.export.trace                   size       1681 ->       1681  differing bytes       46  [the changed module]
+lib/temp/libleancpp_1.a                                      size    1954954 ->    1954954  differing bytes       39  [same size, 39 bytes differ: see dump below]
+=== dumps of the same-size files (printable bytes around the first and last differing offsets)
+--- bin/lake: differing offsets 889..2133
+  base @889: ...................................GNU........`....K.Rb..K.............GNU......
+  idt  @889: ...................................GNU.o....u!Y..n.H{1o..`~............GNU......
+  base @2133: ake_DSL.runtime_initialize_Lake_CLI_Main.lean_init_task_manager.lean_setup_args.
+  idt  @2133: n.runtime_initialize_Lake_DSL.l_Lake_cli.lean_init_task_manager.lean_setup_args.
+--- bin/leanchecker: differing offsets 889..3253
+  base @889: ...................................GNU.>Q..1..C|qeXq.....rJ............GNU......
+  idt  @889: ...................................GNU.....j..p....}.i;w...............GNU......
+  base @3253: _parseStream.initialize_LeanExport_Parse.l_Std_DHashMap_Internal_Raw_u2080_erase
+  idt  @3253: se_0__LeanExport_Parse_parseItem_spec__1.l_Std_DHashMap_Internal_Raw_u2080_erase
+--- lib/lean/libleancpp.a: differing offsets 1301745..1326054
+  base @1301745: .!...H..$@.........X...H..L..f.o.....H.indexsetH..$.......$h...f.o........$x....
+  idt  @1301745: .!...H..$@.........X...H..L..f.o.....H.6e422888H..$.......$h...f.o........$x....
+  base @1326054: 6979899.ref: refs/heads/perf/leanexport-.........................GCC: (Ubuntu 13
+  idt  @1326054: 6979899.451d44ed52abdb609c4046cc57618221.........................GCC: (Ubuntu 13
+--- lib/lean/libleanrt.a: differing offsets 676653..676692
+  base @676653: .f..D......1..f............H.=.........ref: refs/heads/perf/leanexport-indexset.
+  idt  @676653: .f..D......1..f............H.=.........451d44ed52abdb609c4046cc576182216e422888.
+  base @676692: ref: refs/heads/perf/leanexport-indexset.Release..GCC: (Ubuntu 13.3.0-6ubuntu2~2
+  idt  @676692: 451d44ed52abdb609c4046cc576182216e422888.Release..GCC: (Ubuntu 13.3.0-6ubuntu2~2
+--- lib/lean/libleanshared.so: differing offsets 785..182556576
+  base @785: ...GNU.............................GNU...<..@.."h/SM...C~.......................
+  idt  @785: ...GNU.............................GNU.p;!..v......Ur...).......................
+  base @182556576: 6979899.ref: refs/heads/perf/leanexport-........................S.......u.......
+  idt  @182556576: 6979899.451d44ed52abdb609c4046cc57618221........................S.......u.......
+--- lib/temp/libleancpp_1.a: differing offsets 1301149..1325458
+  base @1301149: .!...H..$@.........X...H..L..f.o.....H.indexsetH..$.......$h...f.o........$x....
+  idt  @1301149: .!...H..$@.........X...H..L..f.o.....H.6e422888H..$.......$h...f.o........$x....
+  base @1325458: 6979899.ref: refs/heads/perf/leanexport-.........................GCC: (Ubuntu 13
+  idt  @1325458: 6979899.451d44ed52abdb609c4046cc57618221.........................GCC: (Ubuntu 13
+=== githash strings embedded (worktree build artefact, not a source difference)
+snap-cur-base: ref: refs/heads/perf/leanexport-indexset
+snap-cur-idt: 451d44ed52abdb609c4046cc576182216e422888
