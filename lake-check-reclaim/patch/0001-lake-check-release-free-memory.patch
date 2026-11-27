@@ -1,0 +1,136 @@
+From baf8dc44642e7e266ccc31214742df5f55f2f260 Mon Sep 17 00:00:00 2001
+From: AlonM <39011515+alonbase@users.noreply.github.com>
+Date: Fri, 27 Nov 2026 02:27:39 +0200
+Subject: [PATCH] perf: let `lake check` and `lake comparator` return the
+ memory of their own export parse
+
+This PR makes `lake check` and `lake comparator` return the memory of their preliminary export parse to the operating system before they run the kernels. Lake's own checks parse the export in its process, and that environment is dead once they finish, but mimalloc keeps freed memory resident until the thread allocates again, which Lake's does not while it waits for the kernels. On an export of `Lean` (823,583,439 bytes), the sampled peak memory of `lake check --from-export` goes from about 2350 MiB to about 1385 MiB, which is the kernel's own peak plus about 20 MiB.
+
+The new `Runtime.releaseFreeMemory : BaseIO Unit` calls `mi_collect(true)`. It is a best-effort hint and a no-op without mimalloc. The test `tests/misc/release_free_memory.sh` checks that memory freed by a program is no longer resident after the call.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ src/Init/System/IO.lean           | 12 +++++++
+ src/lake/Lake/CLI/Check.lean      |  3 ++
+ src/runtime/io.cpp                |  8 +++++
+ tests/misc/release_free_memory.sh | 52 +++++++++++++++++++++++++++++++
+ 4 files changed, 75 insertions(+)
+ create mode 100755 tests/misc/release_free_memory.sh
+
+diff --git a/src/Init/System/IO.lean b/src/Init/System/IO.lean
+index 2d5c74c9ba..ee12d2ce2e 100644
+--- a/src/Init/System/IO.lean
++++ b/src/Init/System/IO.lean
+@@ -2016,6 +2016,18 @@ in the program. At runtime, this will be a no-op as the C compiler will optimize
+ @[extern "lean_runtime_hold"]
+ def Runtime.hold (a : @& α) : BaseIO Unit := return
+ 
++/--
++Asks the allocator to return memory that the program has already freed to the operating system.
++
++The allocator does this by itself only after a delay, and only when it is next called, so a process
++that frees a large structure and then mostly waits, for example for a child process, can keep that
++memory resident for a long time. This is a best-effort hint: it does not guarantee that any
++particular amount of memory is returned. Free memory still cached by other threads may stay
++resident. It is a no-op when Lean is built without mimalloc.
++-/
++@[extern "lean_runtime_release_free_memory"]
++opaque Runtime.releaseFreeMemory : BaseIO Unit
++
+ /-- Copy the entire object graph into new memory.
+ Scalar values, inductives, arrays, strings, and closures can always be copied.
+ External objects and `ST.Ref`s are not supported.
+diff --git a/src/lake/Lake/CLI/Check.lean b/src/lake/Lake/CLI/Check.lean
+index 67b4ec6aa3..10a1017217 100644
+--- a/src/lake/Lake/CLI/Check.lean
++++ b/src/lake/Lake/CLI/Check.lean
+@@ -621,6 +621,9 @@ def runBuiltinKernel (solutionPath : System.FilePath) : M (Option String) := do
+ 
+ /-- Runs every checker the context names over the export, Lean's own kernel last. -/
+ def runKernels (exportPath : System.FilePath) : M Unit := do
++  -- The callers' own checks parsed the export in this process. That memory is free by now, but the
++  -- allocator would keep it while the kernels, which read the export themselves, run.
++  Runtime.releaseFreeMemory
+   let mut result := none
+   for (kernelName, kernelCommand) in ← getExternalKernels do
+     result := result <|> (← runExternalKernel kernelName kernelCommand exportPath)
+diff --git a/src/runtime/io.cpp b/src/runtime/io.cpp
+index 7d0fcd93a4..1974113bc2 100644
+--- a/src/runtime/io.cpp
++++ b/src/runtime/io.cpp
+@@ -1855,6 +1855,14 @@ extern "C" LEAN_EXPORT obj_res lean_runtime_forget(obj_arg o) {
+     return box(0);
+ }
+ 
++/* Runtime.releaseFreeMemory : BaseIO Unit */
++extern "C" LEAN_EXPORT obj_res lean_runtime_release_free_memory() {
++#ifdef LEAN_MIMALLOC
++    mi_collect(true);
++#endif
++    return box(0);
++}
++
+ extern "C" LEAN_EXPORT obj_res lean_option_get_or_block(obj_arg o_opt) {
+     option_ref<object_ref> opt = option_ref<object_ref>(o_opt);
+     if (opt) {
+diff --git a/tests/misc/release_free_memory.sh b/tests/misc/release_free_memory.sh
+new file mode 100755
+index 0000000000..2efe1de7ae
+--- /dev/null
++++ b/tests/misc/release_free_memory.sh
+@@ -0,0 +1,52 @@
++# `Runtime.releaseFreeMemory` must return memory that has been freed but is still held by the
++# allocator. With `MIMALLOC_PURGE_DELAY` set very high, mimalloc keeps freed memory resident unless
++# it is forced to return it, which makes the control below deterministic; `mi_collect(true)` still
++# forces the purge. Only ratios of the process's own `RssAnon` readings are compared.
++
++# `/proc/self/status` is Linux-only; the call is a no-op without mimalloc, and sanitizer builds
++# do not use mimalloc.
++[[ "$OSTYPE" == linux* ]] || exit 0
++[[ "$(leanc --print-cflags)" != *-fsanitize* ]] || exit 0
++grep -q '^#define LEAN_MIMALLOC' "$BUILD_DIR/include/lean/config.h" || exit 0
++
++cat > "$TMP_DIR/main.lean" <<'EOF'
++def rssAnonKiB : IO Nat := do
++  for l in (← IO.FS.readFile "/proc/self/status").splitOn "\n" do
++    if l.startsWith "RssAnon:" then
++      if let some n := ((l.drop 8).trimAscii.toString.takeWhile Char.isDigit).toNat? then
++        return n
++  throw <| .userError "no RssAnon in /proc/self/status"
++
++@[noinline] def build (n : Nat) : IO (Array (List Nat)) := do
++  let mut a := #[]
++  for i in [0:n] do
++    a := a.push (List.replicate 8 i)
++  return a
++
++def main : IO UInt32 := do
++  let base ← rssAnonKiB
++  let a ← build 2000000
++  let alive ← rssAnonKiB
++  if a.size != 2000000 then return 3
++  -- `a` is dead from here on
++  let freed ← rssAnonKiB
++  Runtime.releaseFreeMemory
++  let after ← rssAnonKiB
++  let alloc := alive - base
++  if alloc < 131072 then
++    IO.println s!"allocation too small: {alloc} KiB"; return 1
++  if 2 * (freed - base) < alloc then
++    IO.println s!"control failed: freed memory already returned ({freed - base} of {alloc} KiB)"; return 1
++  if 5 * (after - base) > alloc then
++    IO.println s!"still resident after Runtime.releaseFreeMemory: {after - base} of {alloc} KiB"; return 1
++  IO.println "ok"
++  return 0
++EOF
++
++lean --root="$TMP_DIR" --c="$TMP_DIR/main.c" "$TMP_DIR/main.lean" || fail "Failed to compile main.lean"
++LEANC_SHARED_ARGS=(-leanshared -lleanshared -Wl,-rpath,"$BUILD_DIR/lib/lean")
++leanc ${LEANC_OPTS-} -o "$TMP_DIR/main" "$TMP_DIR/main.c" "${LEANC_SHARED_ARGS[@]}" \
++  || fail "Failed to compile main.c"
++
++out="$(MIMALLOC_PURGE_DELAY=600000 "$TMP_DIR/main" 2>&1)" || fail "$out"
++[[ "$out" == "ok" ]] || fail "unexpected output: $out"
+-- 
+2.43.0
+

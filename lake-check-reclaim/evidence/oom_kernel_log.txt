@@ -1,0 +1,8 @@
+# E6 OOM kills (dmesg), 2026-11-26T21:20:15Z
+[318072.102932] Memory cgroup out of memory: Killed process 1558514 (lake) total-vm:5673584kB, anon-rss:996136kB, file-rss:107716kB, shmem-rss:0kB, UID:1000 pgtables:2508kB oom_score_adj:0
+[318299.936164] Memory cgroup out of memory: Killed process 1558600 (lake) total-vm:4624996kB, anon-rss:567428kB, file-rss:108104kB, shmem-rss:0kB, UID:1000 pgtables:1628kB oom_score_adj:0
+[323147.750785] Memory cgroup out of memory: Killed process 1562774 (leanchecker) total-vm:3510892kB, anon-rss:944320kB, file-rss:92668kB, shmem-rss:0kB, UID:1000 pgtables:2312kB oom_score_adj:0
+[323407.245544] Memory cgroup out of memory: Killed process 1562831 (lake) total-vm:4624996kB, anon-rss:576468kB, file-rss:96728kB, shmem-rss:0kB, UID:1000 pgtables:1628kB oom_score_adj:0
+[323635.858200] Memory cgroup out of memory: Killed process 1562894 (lake) total-vm:5673584kB, anon-rss:1002692kB, file-rss:101256kB, shmem-rss:0kB, UID:1000 pgtables:2604kB oom_score_adj:0
+[323876.182605] Memory cgroup out of memory: Killed process 1562966 (lake) total-vm:4624996kB, anon-rss:564016kB, file-rss:99612kB, shmem-rss:0kB, UID:1000 pgtables:1624kB oom_score_adj:0
+[324107.357367] Memory cgroup out of memory: Killed process 1563026 (lake) total-vm:5673584kB, anon-rss:1032020kB, file-rss:101132kB, shmem-rss:0kB, UID:1000 pgtables:2620kB oom_score_adj:0

@@ -1,0 +1,18 @@
+# provenance: final commit baf8dc44642e7e266ccc31214742df5f55f2f260 vs measured snapshot 57fe785a8f3fec738d0ac4d68ebed954cb2cd4dc
+## source diff between measured and final (excluding the new test)
+ src/Init/System/IO.lean           | 12 +++++----
+ src/lake/Lake/CLI/Check.lean      |  2 +-
+ src/runtime/io.cpp                | 15 +++++------
+ tests/misc/release_free_memory.sh | 52 +++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 68 insertions(+), 13 deletions(-)
+## generated C of the changed Lean modules
+Lake/CLI/Check.c: IDENTICAL (1349065 bytes)
+Init/System/IO.c: IDENTICAL (657589 bytes)
+## runtime symbol
+000000000ac9fbf0 T lean_runtime_release_free_memory
+## upstream test runner
+1/1 Test #4847: misc/release_free_memory.sh ......   Passed    4.25 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   4.48 sec

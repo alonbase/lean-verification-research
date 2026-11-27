@@ -1,0 +1,20 @@
+Mapping of kernel OOM records to runs (master builds; evidence/oom_kernel_log.txt), 27 Nov 2026.
+
+Method: the killed runs left no summary row, so each kernel record (dmesg seconds since boot) is
+matched to its run by the start times of the runs' timeline files (Unix seconds). The gaps between
+consecutive records equal the gaps between consecutive killed runs to within 2 s, and the offset
+from the first group to the second agrees to 1 s (5075 s vs 5074 s).
+
+record (dmesg s)  process      anon-rss   run (timeline start)                        cap
+318072.1          lake          996 MB    e3-base-Lean-cap1800   (1795718982)         1800M  unpatched
+318299.9          lake          567 MB    e3-idt-Lean-cap1100    (1795719210, +228)   1100M  #16784 only
+323147.8          leanchecker   944 MB    e6-cap1800-upstream-r1 (1795724056)         1800M  unpatched
+323407.2          lake          576 MB    e6-cap1100-idt-r1      (1795724317, +261)   1100M  #16784 only
+323635.9          lake         1003 MB    e6-cap1800-upstream-r2 (1795724545, +228)   1800M  unpatched
+323876.2          lake          564 MB    e6-cap1100-idt-r2      (1795724784, +239)   1100M  #16784 only
+324107.4          lake         1032 MB    e6-cap1800-upstream-r3 (1795725017, +233)   1800M  unpatched
+
+Runs with the change at the same caps (e6-cap1800-reclaim-r1..3, e6-cap1100-idtreclaim-r1..3) have
+summary rows with exit 0. e6-cap1100-idt-r3 passed (Lake retained at most 116 MiB while the kernel ran).
+Nightly (official nightly-2026-11-26, unpatched, cap 1800M): see nightly_oom_kernel_log.txt and
+nightly_runs.jsonl; r1 lake killed (anon 938 MB), r2 leanchecker killed (anon 1045 MB), r3 passed.

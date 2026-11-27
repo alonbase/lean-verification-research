@@ -1,0 +1,7 @@
+# misc test, toolchain 57fe785a8f3fec738d0ac4d68ebed954cb2cd4dc
+with call r1: PASS
+with call r2: PASS
+with call r3: PASS
+mutant (no call) r1: FAIL: still resident after Runtime.releaseFreeMemory: 393276 of 393276 KiB
+mutant (no call) r2: FAIL: still resident after Runtime.releaseFreeMemory: 393272 of 393272 KiB
+mutant (no call) r3: FAIL: still resident after Runtime.releaseFreeMemory: 393272 of 393272 KiB

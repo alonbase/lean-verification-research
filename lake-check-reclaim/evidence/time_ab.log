@@ -1,0 +1,18 @@
+{"label": "tab-base-r1", "exit": 0, "wall_s": 211.78, "t_first_kernel_s": 47.09, "lake_pre_peak_anon_mb": 1364, "lake_anon_at_spawn_mb": 988, "lake_cpu_at_spawn_s": 35.27, "lake_during_kernels_anon_mb": {"max": 988, "median": 988, "min": 234}, "lake_lazyfree_mb_last": 0, "kernel_peak_anon_mb": {"leanchecker": 1359}, "cg_peak_anon_mb": 2352, "cg_oom_kill": 0, "cg_pglazyfree": 0, "env_leak_to_kernels": false, "max_child_maxrss_mb": 1465, "user_s": 32.3, "sys_s": 3.4}
+tab-base-r1 exit=0
+{"label": "tab-reclaim-r1", "exit": 0, "wall_s": 187.74, "t_first_kernel_s": 52.85, "lake_pre_peak_anon_mb": 1370, "lake_anon_at_spawn_mb": 21, "lake_cpu_at_spawn_s": 34.36, "lake_during_kernels_anon_mb": {"max": 21, "median": 21, "min": 21}, "lake_lazyfree_mb_last": 0, "kernel_peak_anon_mb": {"leanchecker": 1370}, "cg_peak_anon_mb": 1396, "cg_oom_kill": 0, "cg_pglazyfree": 0, "env_leak_to_kernels": false, "max_child_maxrss_mb": 1474, "user_s": 32.6, "sys_s": 1.9}
+tab-reclaim-r1 exit=0
+{"label": "tab-base-r2", "exit": 0, "wall_s": 182.08, "t_first_kernel_s": 36.71, "lake_pre_peak_anon_mb": 1370, "lake_anon_at_spawn_mb": 933, "lake_cpu_at_spawn_s": 31.55, "lake_during_kernels_anon_mb": {"max": 933, "median": 933, "min": 933}, "lake_lazyfree_mb_last": 0, "kernel_peak_anon_mb": {"leanchecker": 1359}, "cg_peak_anon_mb": 2298, "cg_oom_kill": 0, "cg_pglazyfree": 0, "env_leak_to_kernels": false, "max_child_maxrss_mb": 1474, "user_s": 30.8, "sys_s": 1.6}
+tab-base-r2 exit=0
+{"label": "tab-reclaim-r2", "exit": 0, "wall_s": 189.61, "t_first_kernel_s": 39.34, "lake_pre_peak_anon_mb": 1369, "lake_anon_at_spawn_mb": 23, "lake_cpu_at_spawn_s": 33.03, "lake_during_kernels_anon_mb": {"max": 25, "median": 23, "min": 0}, "lake_lazyfree_mb_last": null, "kernel_peak_anon_mb": {"leanchecker": 1370}, "cg_peak_anon_mb": 1398, "cg_oom_kill": 0, "cg_pglazyfree": 0, "env_leak_to_kernels": false, "max_child_maxrss_mb": 1474, "user_s": 31.9, "sys_s": 1.2}
+tab-reclaim-r2 exit=0
+{"label": "tab-base-r3", "exit": 0, "wall_s": 180.04, "t_first_kernel_s": 35.72, "lake_pre_peak_anon_mb": 1369, "lake_anon_at_spawn_mb": 986, "lake_cpu_at_spawn_s": 32.62, "lake_during_kernels_anon_mb": {"max": 986, "median": 986, "min": 986}, "lake_lazyfree_mb_last": 0, "kernel_peak_anon_mb": {"leanchecker": 1360}, "cg_peak_anon_mb": 2352, "cg_oom_kill": 0, "cg_pglazyfree": 0, "env_leak_to_kernels": false, "max_child_maxrss_mb": 1472, "user_s": 31.4, "sys_s": 1.3}
+tab-base-r3 exit=0
+{"label": "tab-reclaim-r3", "exit": 0, "wall_s": 182.99, "t_first_kernel_s": 38.91, "lake_pre_peak_anon_mb": 1370, "lake_anon_at_spawn_mb": 23, "lake_cpu_at_spawn_s": 33.71, "lake_during_kernels_anon_mb": {"max": 25, "median": 23, "min": 23}, "lake_lazyfree_mb_last": 0, "kernel_peak_anon_mb": {"leanchecker": 1370}, "cg_peak_anon_mb": 1398, "cg_oom_kill": 0, "cg_pglazyfree": 0, "env_leak_to_kernels": false, "max_child_maxrss_mb": 1469, "user_s": 32.8, "sys_s": 1.0}
+tab-reclaim-r3 exit=0
+tab-base-r1 211.78 164.7 47.09 2352 988
+tab-reclaim-r1 187.74 134.9 52.85 1396 21
+tab-base-r2 182.08 145.4 36.71 2298 933
+tab-reclaim-r2 189.61 150.3 39.34 1398 23
+tab-base-r3 180.04 144.3 35.72 2352 986
+tab-reclaim-r3 182.99 144.1 38.91 1398 23

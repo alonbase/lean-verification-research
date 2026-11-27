@@ -1,0 +1,28 @@
+# regression test, toolchain snap-reclaim-base 57fe785a8f3fec738d0ac4d68ebed954cb2cd4dc; T = test as written; Mut = same with the Runtime.releaseFreeMemory call replaced by pure ()
+== run 1
+built 2000000
+base=6520 alive=395988 freed=395988 after=5432 KiB (allocation 389468 KiB)
+OK
+T exit=0
+built 2000000
+base=6520 alive=396044 freed=396044 after=396044 KiB (allocation 389524 KiB)
+FAIL: freed memory still resident after Runtime.releaseFreeMemory
+Mut exit=1
+== run 2
+built 2000000
+base=6520 alive=396044 freed=396044 after=5432 KiB (allocation 389524 KiB)
+OK
+T exit=0
+built 2000000
+base=6520 alive=396048 freed=396048 after=396048 KiB (allocation 389528 KiB)
+FAIL: freed memory still resident after Runtime.releaseFreeMemory
+Mut exit=1
+== run 3
+built 2000000
+base=6520 alive=396048 freed=396048 after=5432 KiB (allocation 389528 KiB)
+OK
+T exit=0
+built 2000000
+base=6520 alive=396040 freed=396040 after=396040 KiB (allocation 389520 KiB)
+FAIL: freed memory still resident after Runtime.releaseFreeMemory
+Mut exit=1
