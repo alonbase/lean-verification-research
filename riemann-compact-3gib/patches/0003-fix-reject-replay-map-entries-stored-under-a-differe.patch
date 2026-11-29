@@ -1,0 +1,129 @@
+From 0c8c43908a7013915c98f350c15ad224fac2109f Mon Sep 17 00:00:00 2001
+From: Joachim Breitner <mail@joachim-breitner.de>
+Date: Sun, 22 Nov 2026 22:29:30 +0000
+Subject: [PATCH 03/10] fix: reject replay map entries stored under a different
+ name (#16677)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+This PR makes `leanchecker` reject `.olean` files whose constant name
+table does not match the names of the stored constants. Previously, a
+recursor, constructor or quotient entry stored under a different key was
+never compared against the kernel-generated declaration.
+
+`Kernel.Environment.replay` now checks that each map key equals the name
+of the `ConstantInfo` stored under it. This covers the plain, `--fresh`
+and `--from-export` paths. `leanchecker` additionally rejects modules
+with duplicate entries in `constNames` or with `constNames` and
+`constants` of different sizes.
+
+Fixes #16675 (and the variants in #15100, #15101).
+
+Built with Claude
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+(cherry picked from commit 4e48c961a315e03d6c0cfdc1114d7c92f555007a)
+---
+ src/Lean/Replay.lean       |  7 +++++-
+ src/LeanChecker.lean       |  7 +++++-
+ tests/elab/issue16675.lean | 44 ++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 56 insertions(+), 2 deletions(-)
+ create mode 100644 tests/elab/issue16675.lean
+
+diff --git a/src/Lean/Replay.lean b/src/Lean/Replay.lean
+index 5011d1b90a..60c26e94bf 100644
+--- a/src/Lean/Replay.lean
++++ b/src/Lean/Replay.lean
+@@ -172,12 +172,17 @@ open Replay
+ "Replay" some constants into a `Kernel.Environment`, sending them to the kernel for checking.
+ 
+ Throws a `IO.userError` if the kernel rejects a constant,
+-or if there are malformed recursors or constructors for inductive types.
++or if there are malformed recursors or constructors for inductive types,
++or if a key of `newConstants` differs from the name of the constant stored under it.
+ -/
+ public def replay (newConstants : Std.HashMap Name ConstantInfo) (env : Kernel.Environment) :
+     IO Kernel.Environment := do
+   let mut remaining : NameSet := ∅
+   for (n, ci) in newConstants.toList do
++    -- Constructors and recursors are checked by their own name after replay, so an entry
++    -- under a different key would otherwise never be checked.
++    unless n == ci.name do
++      throw <| .userError s!"declaration '{ci.name}' is stored under the name '{n}'"
+     -- We skip unsafe constants, and also partial constants.
+     -- Later we may want to handle partial constants.
+     if !ci.isUnsafe && !ci.isPartial then
+diff --git a/src/LeanChecker.lean b/src/LeanChecker.lean
+index aa69c77767..34222ac280 100644
+--- a/src/LeanChecker.lean
++++ b/src/LeanChecker.lean
+@@ -33,7 +33,12 @@ unsafe def replayFromImports (module : Name) : IO Unit := do
+   let env ← finalizeImport s mod.imports {} 0 false false (isModule := true)
+   let mut newConstants := {}
+   -- Collect constants from last ("most private") part, which subsumes all prior ones
+-  for name in parts[parts.size-1].1.constNames, ci in parts[parts.size-1].1.constants do
++  let lastPart := parts[parts.size-1].1
++  unless lastPart.constNames.size == lastPart.constants.size do
++    throw <| IO.userError s!"module {module} has {lastPart.constNames.size} constant names but {lastPart.constants.size} constants"
++  for name in lastPart.constNames, ci in lastPart.constants do
++    if newConstants.contains name then
++      throw <| IO.userError s!"module {module} declares '{name}' more than once"
+     newConstants := newConstants.insert name ci
+   discard <| env.toKernelEnv.replay newConstants
+   env.freeRegions
+diff --git a/tests/elab/issue16675.lean b/tests/elab/issue16675.lean
+new file mode 100644
+index 0000000000..07d256813b
+--- /dev/null
++++ b/tests/elab/issue16675.lean
+@@ -0,0 +1,44 @@
++import Lean
++
++/-!
++Regression test for #16675 (and the related #15100, #15101): `Kernel.Environment.replay` must
++reject a map entry whose key differs from the name of the constant stored under it. Otherwise a
++recursor, constructor or quotient entry stored under a fresh key is never compared against the
++kernel-generated declaration.
++-/
++
++open Lean
++
++inductive T where
++  | mk
++
++def replayWith (extra : Option (Name × ConstantInfo)) : MetaM Unit := do
++  let env ← getEnv
++  let mut consts : Std.HashMap Name ConstantInfo :=
++    env.constants.map₂.foldl (init := ∅) fun consts n info => consts.insert n info
++  if let some (n, ci) := extra then
++    consts := consts.insert n ci
++  let some importEnv := env.importEnv?
++    | unreachable!
++  discard <| importEnv.toKernelEnv.replay consts
++
++-- The unmodified environment replays fine.
++run_meta replayWith none
++
++/-- error: declaration 'T.rec' is stored under the name 'renamed' -/
++#guard_msgs in
++run_meta show MetaM Unit from do
++  let .recInfo rv ← getConstInfo ``T.rec | unreachable!
++  replayWith (some (`renamed, .recInfo { rv with levelParams := [], type := .const ``False [] }))
++
++/-- error: declaration 'T.mk' is stored under the name 'renamed' -/
++#guard_msgs in
++run_meta show MetaM Unit from do
++  let .ctorInfo cv ← getConstInfo ``T.mk | unreachable!
++  replayWith (some (`renamed, .ctorInfo { cv with type := .const ``False [] }))
++
++/-- error: declaration 'Quot.lift' is stored under the name 'renamed' -/
++#guard_msgs in
++run_meta show MetaM Unit from do
++  let .quotInfo qv ← getConstInfo ``Quot.lift | unreachable!
++  replayWith (some (`renamed, .quotInfo { qv with levelParams := [], type := .const ``False [] }))
+-- 
+2.43.0
+

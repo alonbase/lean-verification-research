@@ -1,0 +1,9 @@
+label | stage | config | cap | input | verdict | exit | wall_s | user_s | cg_anon | maxrss | rss_anon | phase1_end_s | anon@phase1 | replay_end_s | p2 | input_ok | read_GB
+lad-p2-3584 | ladder | p2 | 3584 | compact-solution.ndjson | accept | 0 | 2810.45 | 2646.0 | 3012 | 3101 | 3012 | 180.511 | 472 | 2807.809 | streaming | True | 10.34
+lad-p2-3072 | ladder | p2 | 3072 | compact-solution.ndjson | accept | 0 | 3529.72 | 3082.5 | 3005 | 3086 | 3005 | 199.295 | 474 | 3527.01 | streaming | True | 10.34
+lad-p2-2560 | ladder | p2 | 2560 | compact-solution.ndjson | oom | None | 1734.7 | 1630.4 | 2554 | 2646 | 2554 | 181.762 | 476 | None | streaming | True | 8.74
+lad-p2-2800 | ladder | p2 | 2800 | compact-solution.ndjson | oom | None | 1740.56 | 1637.3 | 2790 | 2875 | 2790 | 184.636 | 474 | None | streaming | True | 8.74
+
+medians: stage | input | config | cap | n | wall_s | user_s | cg_anon MiB | maxrss MiB | phase1_end_s
+ladder | compact-solution.ndjson | p2 | 3584 | 1 | 2810.4 | 2646.0 | 3012 | 3101 | 180.51
+ladder | compact-solution.ndjson | p2 | 3072 | 1 | 3529.7 | 3082.5 | 3005 | 3086 | 199.29

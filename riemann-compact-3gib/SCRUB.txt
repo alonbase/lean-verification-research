@@ -1,0 +1,100 @@
+Substitutions applied to every text file of this package except patches/0*.patch, in this order:
+  literal  <workspace root, WSL/Windows/Git-Bash forms, also JSON-escaped> -> $WS
+  literal  <download directory of the input, Windows form, also JSON-escaped> -> $DATA
+  literal  <work directory under the home directory, also as $HOME/... and ~/...> -> $WORK
+  literal  <home directory> -> /home/user
+  regex    <Windows profile directory> -> <WINPROFILE>
+  regex    <login name, as a word> -> user
+Line endings were normalised to LF. The scripts in scripts/ therefore refer to $WORK and $WS;
+set them to your own directories before use.
+
+Files changed (number of substitutions):
+  build/binary-sha256.txt: 5
+  build/env-manifest-rz436-b0.json: 11
+  build/env-manifest-rz436-tip.json: 11
+  input/fetch_compact.json: 1
+  input/identity.json: 3
+  input/prefixes.jsonl: 9
+  results/clean-p2-3072.jsonl: 15
+  results/full-p2-r1-cap4500.jsonl: 15
+  results/ladder-p2.jsonl: 60
+  results/prefix-1024M.jsonl: 60
+  results/prefix-2048M.jsonl: 60
+  results/s2-p2-cap4500.jsonl: 30
+  runs/clean-lad-p2-3072/partial.json: 6
+  runs/full-p2-r1-cap4500/partial.json: 6
+  runs/lad-p2-2560/partial.json: 6
+  runs/lad-p2-2800/partial.json: 6
+  runs/lad-p2-3072-loaded/partial.json: 6
+  runs/lad-p2-3584/partial.json: 6
+  runs/prefix-1024M-p2/partial.json: 6
+  runs/prefix-2048M-base/partial.json: 6
+  runs/prefix-2048M-idt/partial.json: 6
+  runs/prefix-2048M-p1/partial.json: 6
+  runs/prefix-2048M-p2/partial.json: 6
+  runs/s2a-p2-r1-cap4500/partial.json: 6
+  runs/s2b-p2-r1-cap4500/partial.json: 6
+  scripts/common.sh: 11
+  scripts/host_logger.ps1: 1
+  scripts/run_one.sh: 1
+
+Verification:
+  digit sequence identical to the source in every scrubbed file: yes
+  input/prefixes.jsonl: 3 records; all non-string fields identical, string fields equal scrub(source): yes
+  results/clean-p2-3072.jsonl: 1 records; all non-string fields identical, string fields equal scrub(source): yes
+  results/ladder-p2.jsonl: 4 records; all non-string fields identical, string fields equal scrub(source): yes
+  results/full-p2-r1-cap4500.jsonl: 1 records; all non-string fields identical, string fields equal scrub(source): yes
+  results/s2-p2-cap4500.jsonl: 2 records; all non-string fields identical, string fields equal scrub(source): yes
+  results/prefix-1024M.jsonl: 4 records; all non-string fields identical, string fields equal scrub(source): yes
+  results/prefix-2048M.jsonl: 4 records; all non-string fields identical, string fields equal scrub(source): yes
+  runs/clean-lad-p2-3072/timeline.jsonl: 25211 records; all non-string fields identical, string fields equal scrub(source): yes
+  runs/lad-p2-3072-loaded/timeline.jsonl: 34451 records; all non-string fields identical, string fields equal scrub(source): yes
+  runs/lad-p2-3584/timeline.jsonl: 27467 records; all non-string fields identical, string fields equal scrub(source): yes
+  runs/lad-p2-2800/timeline.jsonl: 16996 records; all non-string fields identical, string fields equal scrub(source): yes
+  runs/lad-p2-2560/timeline.jsonl: 16942 records; all non-string fields identical, string fields equal scrub(source): yes
+  runs/full-p2-r1-cap4500/timeline.jsonl: 25897 records; all non-string fields identical, string fields equal scrub(source): yes
+  runs/s2a-p2-r1-cap4500/timeline.jsonl: 27600 records; all non-string fields identical, string fields equal scrub(source): yes
+  runs/s2b-p2-r1-cap4500/timeline.jsonl: 26404 records; all non-string fields identical, string fields equal scrub(source): yes
+  runs/prefix-1024M-p2/timeline.jsonl: 2925 records; all non-string fields identical, string fields equal scrub(source): yes
+  runs/prefix-2048M-p2/timeline.jsonl: 7270 records; all non-string fields identical, string fields equal scrub(source): yes
+  runs/prefix-2048M-base/timeline.jsonl: 6588 records; all non-string fields identical, string fields equal scrub(source): yes
+  runs/prefix-2048M-idt/timeline.jsonl: 5565 records; all non-string fields identical, string fields equal scrub(source): yes
+  runs/prefix-2048M-p1/timeline.jsonl: 6062 records; all non-string fields identical, string fields equal scrub(source): yes
+  logs/job-ledger-clean-p2-3072.jsonl: 1 records; all non-string fields identical, string fields equal scrub(source): yes
+  analysis/peak_timeline.json recomputed from this package equals the result on the unscrubbed data: yes
+  patches/0*.patch: written by git format-patch, not modified; e-mail addresses in them are commit
+  metadata and are allowed only there (listed in patches/SERIES.txt)
+
+Residual scan (last step; every file, including this one and MANIFEST.sha256): 0 hits.
+  Looked for: home, mount, drive and workspace paths, the work directory name, user and personal
+  names, Windows profile paths, chat-log links and their trailers, off-limits locations,
+  owner-only notes, e-mail addresses, and AI-assistant names outside patches/.
+  Allowed inside patches/ only (commit metadata, unchanged):
+    patches/0001-fix-replay-String.ofList-and-Char.ofNat-first-in-Ker.patch: AI-assistant name x5
+    patches/0001-fix-replay-String.ofList-and-Char.ofNat-first-in-Ker.patch: commit e-mail address x2
+    patches/0002-fix-replay-type-dependencies-of-all-mutual-inductive.patch: AI-assistant name x5
+    patches/0002-fix-replay-type-dependencies-of-all-mutual-inductive.patch: commit e-mail address x2
+    patches/0003-fix-reject-replay-map-entries-stored-under-a-differe.patch: AI-assistant name x6
+    patches/0003-fix-reject-replay-map-entries-stored-under-a-differe.patch: commit e-mail address x2
+    patches/0004-backport-LeanChecker.lean-hunk-of-14362-0a33d23a40-c.patch: commit e-mail address x1
+    patches/0005-chore-reduce-leanchecker-to-from-export-16690.patch: AI-assistant name x2
+    patches/0005-chore-reduce-leanchecker-to-from-export-16690.patch: commit e-mail address x2
+    patches/0006-fix-reject-malformed-inductive-entries-in-Kernel.Env.patch: AI-assistant name x5
+    patches/0006-fix-reject-malformed-inductive-entries-in-Kernel.Env.patch: commit e-mail address x2
+    patches/0007-fix-make-theorems-opaque-to-the-kernel-as-well-14896.patch: AI-assistant name x2
+    patches/0007-fix-make-theorems-opaque-to-the-kernel-as-well-14896.patch: commit e-mail address x2
+    patches/0008-perf-reduce-memory-of-the-LeanExport-reader.patch: commit e-mail address x1
+    patches/0008-perf-reduce-memory-of-the-LeanExport-reader.patch: owner GitHub identity x2
+    patches/0009-research-P1-opt-in-release-of-checked-proof-bodies-i.patch: commit e-mail address x1
+    patches/0009-research-P1-opt-in-release-of-checked-proof-bodies-i.patch: owner GitHub identity x2
+    patches/0010-research-P2-opt-in-two-pass-streaming-export-reader-.patch: commit e-mail address x1
+    patches/0010-research-P2-opt-in-two-pass-streaming-export-reader-.patch: owner GitHub identity x2
+    patches/SERIES.txt: AI-assistant name x12
+    patches/SERIES.txt: commit e-mail address x26
+    patches/SERIES.txt: owner GitHub identity x15
+
+Addendum (29 Nov 2026, after the scan above):
+  - README.md now carries the AI-assistance disclosure ("... prepared with AI assistance from Claude (Anthropic)."),
+    the one AI-assistant name outside patches/; added on the owner's instruction.
+  - logs/rebuild-check.log (the clean rebuild from this package) was added later; the home directory is written as ~
+    and the work directory as $WORK. The publishing scan (denylist + e-mail/path allowlist) covered every file again.

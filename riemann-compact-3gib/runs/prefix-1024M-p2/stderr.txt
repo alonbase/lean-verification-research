@@ -1,0 +1,21 @@
+PHASE pass1_end ms=33687
+leanchecker two-pass: streaming (110110 declaration lines, 18938821 expressions, last-use table 75755284 bytes, live-keyed id table)
+PHASE slow_decl ms=771 end_ms=148544 name=(some isPolar_primeError._proof_1_18)
+PHASE slow_decl ms=282 end_ms=213795 name=(some Algebra.IsInvariant.exists_smul_of_under_eq_of_profinite)
+PHASE slow_decl ms=442 end_ms=221990 name=(some QZChar.cyclicClass_spec)
+PHASE slow_decl ms=436 end_ms=235445 name=(some Algebra.instFiniteResidueFieldOfQuasiFiniteAt)
+PHASE slow_decl ms=808 end_ms=262040 name=(some Rep.barResolution.extIso)
+PHASE slow_decl ms=1685 end_ms=263727 name=(some groupCohomologyIsoExt)
+PHASE slow_decl ms=786 end_ms=264514 name=(some groupCohomologyIso)
+PHASE slow_decl ms=380 end_ms=267650 name=(some IsPlaceOver.localArtin_adeleNorm)
+PHASE slow_decl ms=611 end_ms=269308 name=(some cupProduct._proof_10)
+PHASE slow_decl ms=371 end_ms=270067 name=(some IsPlaceOver.localArtin_tame_symbol)
+PHASE slow_decl ms=456 end_ms=287116 name=(some exists_abs_sub_thetaSum_le)
+PHASE slow_decl ms=453 end_ms=289744 name=(some IsHeckeOfType.exists_analyticAt_one_eulerProd)
+PHASE slow_decl ms=448 end_ms=291134 name=(some albert_brauer_hasse_noether)
+PHASE slow_decl ms=252 end_ms=291485 name=(some artin_reciprocity)
+PHASE slow_decl ms=314 end_ms=294201 name=(some exists_eq_principalIdele_mul_norm)
+PHASE replay_end ms=298801
+PHASE release_ms=151 released_theorems=88265
+PHASE p2 step_ms=214514 blocks=110110 decls=110110 exprs=18938821 lastuse_bytes=75755284 table=live peak_live=380338 release_ops=41236669 live_at_end=0
+PHASE postcheck_end ms=299332

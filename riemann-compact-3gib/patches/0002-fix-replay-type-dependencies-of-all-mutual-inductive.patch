@@ -1,0 +1,81 @@
+From ea675e9dca929b5a1be79dedd53be8e74750c986 Mon Sep 17 00:00:00 2001
+From: Joachim Breitner <mail@joachim-breitner.de>
+Date: Sat, 31 Oct 2026 10:02:44 +0000
+Subject: [PATCH 02/10] fix: replay type dependencies of all mutual inductive
+ members in `Kernel.Environment.replay` (#16138)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+This PR makes `Kernel.Environment.replay` add the constants used in the
+types of all members of a mutual inductive block before adding the
+block. Previously only the dependencies of the member through which
+replay reached the block, and those of the constructors, were added, so
+a valid export could be rejected with `unknown constant`, depending on
+hash order.
+
+Fixes #16133
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+(cherry picked from commit 842c518e9fd7b6610a2635ed93326d1a6d0b2490)
+---
+ src/Lean/Replay.lean                                   |  5 +++--
+ .../pkg/leanchecker/LeanCheckerTests/MutualSigDep.lean | 10 ++++++++++
+ .../LeanCheckerTests/MutualSigDep.lean.export          |  1 +
+ .../MutualSigDep.lean.export.out.expected              |  1 +
+ 4 files changed, 15 insertions(+), 2 deletions(-)
+ create mode 100644 tests/pkg/leanchecker/LeanCheckerTests/MutualSigDep.lean
+ create mode 100644 tests/pkg/leanchecker/LeanCheckerTests/MutualSigDep.lean.export
+ create mode 100644 tests/pkg/leanchecker/LeanCheckerTests/MutualSigDep.lean.export.out.expected
+
+diff --git a/src/Lean/Replay.lean b/src/Lean/Replay.lean
+index dd7790e835..5011d1b90a 100644
+--- a/src/Lean/Replay.lean
++++ b/src/Lean/Replay.lean
+@@ -109,8 +109,9 @@ partial def replayConstant (name : Name) : M Unit := do
+           let ctorInfo ← all.mapM fun ci => do
+             pure (ci, ← ci.inductiveVal!.ctors.mapM fun n => do
+               pure ((← read).newConstants[n]!))
+-          -- Make sure we are really finished with the constructors.
+-          for (_, ctors) in ctorInfo do
++          -- Make sure we are really finished with the other types and the constructors.
++          for (ci, ctors) in ctorInfo do
++            replayConstants ci.getUsedConstantsAsSet
+             for ctor in ctors do
+               replayConstants ctor.getUsedConstantsAsSet
+           let types : List InductiveType := ctorInfo.map fun ⟨ci, ctors⟩ =>
+diff --git a/tests/pkg/leanchecker/LeanCheckerTests/MutualSigDep.lean b/tests/pkg/leanchecker/LeanCheckerTests/MutualSigDep.lean
+new file mode 100644
+index 0000000000..de2941ca0e
+--- /dev/null
++++ b/tests/pkg/leanchecker/LeanCheckerTests/MutualSigDep.lean
+@@ -0,0 +1,10 @@
++-- Test: constants used only in the type of a non-first member of a mutual block (#16133)
++--
++-- `Bool` occurs only in the type of `AB`, which has no constructors. When replay reaches the block
++-- through `A`, it must still add `Bool` before adding the block.
++
++mutual
++inductive A : Prop where
++  | mk : A
++inductive AB : Bool → Prop where
++end
+diff --git a/tests/pkg/leanchecker/LeanCheckerTests/MutualSigDep.lean.export b/tests/pkg/leanchecker/LeanCheckerTests/MutualSigDep.lean.export
+new file mode 100644
+index 0000000000..f70f10e4db
+--- /dev/null
++++ b/tests/pkg/leanchecker/LeanCheckerTests/MutualSigDep.lean.export
+@@ -0,0 +1 @@
++A
+diff --git a/tests/pkg/leanchecker/LeanCheckerTests/MutualSigDep.lean.export.out.expected b/tests/pkg/leanchecker/LeanCheckerTests/MutualSigDep.lean.export.out.expected
+new file mode 100644
+index 0000000000..2f573b7a4e
+--- /dev/null
++++ b/tests/pkg/leanchecker/LeanCheckerTests/MutualSigDep.lean.export.out.expected
+@@ -0,0 +1 @@
++Lean default kernel accepts the solution
+-- 
+2.43.0
+

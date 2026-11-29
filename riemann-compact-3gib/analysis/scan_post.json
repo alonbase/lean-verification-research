@@ -1,0 +1,83 @@
+{
+ "peak_decl": "span_range_crysComparison_pull_eq_top",
+ "decl_index": 182698,
+ "decl_lines": 204583,
+ "decl_fraction": 0.893,
+ "line": 65382922,
+ "byte_end": 3565110469,
+ "byte_fraction": 0.6893,
+ "exprs_bound_at_step": 63993073,
+ "expr_fraction_bound": 0.6858,
+ "new_expr_lines_of_this_decl_line": 31852,
+ "live_ids_during_step": 935956,
+ "peak_live": 1337501,
+ "live_table_structure_mib_at_step_est": 44.6,
+ "buckets_at_step_est": 2097152,
+ "lastuse_table_mib": 356.0,
+ "lastuse_prefix_freeable_mib_at_step": 244.1,
+ "lastuse_suffix_needed_mib_at_step": 111.8,
+ "lastuse_in_live_entries_mib_at_step": 3.6,
+ "lastuse_distance_hist": {
+  "0-0": 89268737,
+  "1-1": 176650,
+  "2-15": 443026,
+  "16-255": 524233,
+  "256-65535": 2051710,
+  "65536-inf": 849245
+ },
+ "peak_live_at_decl": 139238,
+ "peak_live_decl_name": "IntegralPlace.exists_isLatticeLevel",
+ "largest_new_expr_lines": [
+  [
+   "Data.hasGap_gridParam._proof_1_6",
+   332836,
+   127686
+  ],
+  [
+   "IntegralPlace.exists_isLatticeLevel",
+   305105,
+   139238
+  ],
+  [
+   "stdExchange_of_periods",
+   268643,
+   195193
+  ],
+  [
+   "Data.exists_isSteep._proof_1_14",
+   261849,
+   135099
+  ],
+  [
+   "Data.gridParam_interlace._proof_1_9",
+   251089,
+   202214
+  ],
+  [
+   "SplitPlaces.card_trivialised_of_isHigmanProjective",
+   213804,
+   200880
+  ],
+  [
+   "Data.cosetKernelSum_eq_fNatural",
+   184827,
+   203345
+  ],
+  [
+   "Data.exists_isTriangle",
+   169992,
+   196410
+  ],
+  [
+   "CMLattice.exists_formal_parameter",
+   167264,
+   149787
+  ],
+  [
+   "tangent_bound",
+   166834,
+   191842
+  ]
+ ],
+ "rank_of_peak_decl_by_new_exprs": 378
+}

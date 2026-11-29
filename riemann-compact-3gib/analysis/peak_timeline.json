@@ -1,0 +1,4604 @@
+[
+ {
+  "label": "full-p2-r1 cap4500",
+  "wall_s": 2633.74,
+  "exit": 0,
+  "signal": null,
+  "cg_peak_anon_mib": 3012,
+  "pass1_end_s": 161.714,
+  "replay_end_s": 2631.766,
+  "postcheck_end_s": 2633.332,
+  "delta_max_s": 0.4079999999999018,
+  "n_slow": 1044,
+  "peak_t": 1674.19,
+  "peak_anon_mib": 3011.8,
+  "last_sample_t": 2633.54,
+  "last_sample_anon": 692.2,
+  "anon_at_pass1_end": 475.8,
+  "min_anon_first30s_pass2": 384.1,
+  "peak_anon_pass1": 623.9,
+  "peak_in_decl": "span_range_crysComparison_pull_eq_top",
+  "top_by_max": [
+   {
+    "name": "span_range_crysComparison_pull_eq_top",
+    "dur_s": 27.025,
+    "end_s": 1677.024,
+    "start_s": 1649.9989999999998,
+    "pre": 1178.6,
+    "max": 3011.8,
+    "rise": 1833.2,
+    "post": 1562.9,
+    "t_of_max": 1674.19
+   },
+   {
+    "name": "hodgeTateMap_galois_twist",
+    "dur_s": 22.973,
+    "end_s": 1958.715,
+    "start_s": 1935.742,
+    "pre": 1366.9,
+    "max": 2324.6,
+    "rise": 957.7,
+    "post": 1087.5,
+    "t_of_max": 1956.47
+   },
+   {
+    "name": "ellAdicCohom.isCrystalline_and_linearFrob_rel",
+    "dur_s": 19.523,
+    "end_s": 1711.66,
+    "start_s": 1692.1370000000002,
+    "pre": 1495.6,
+    "max": 2293.8,
+    "rise": 798.2,
+    "post": 1053.2,
+    "t_of_max": 1709.8
+   },
+   {
+    "name": "CoeffCompBij.periodAlg_of_almostCoeff",
+    "dur_s": 14.852,
+    "end_s": 1633.327,
+    "start_s": 1618.475,
+    "pre": 1110.4,
+    "max": 2222.1,
+    "rise": 1111.7,
+    "post": 1028.4,
+    "t_of_max": 1632.1
+   },
+   {
+    "name": "hodgeTateMap_symbolClass",
+    "dur_s": 16.9,
+    "end_s": 1892.333,
+    "start_s": 1875.433,
+    "pre": 1085.4,
+    "max": 2098.6,
+    "rise": 1013.2,
+    "post": 1102.0,
+    "t_of_max": 1890.77
+   },
+   {
+    "name": "projSpace.exists_hodgeTateMap_pointClass_line",
+    "dur_s": 5.946,
+    "end_s": 1898.473,
+    "start_s": 1892.527,
+    "pre": 2081.5,
+    "max": 2082.6,
+    "rise": 1.1,
+    "post": 1092.1,
+    "t_of_max": 1892.81
+   },
+   {
+    "name": "Comparison.pull_hom_covariant",
+    "dur_s": 11.869,
+    "end_s": 1372.068,
+    "start_s": 1360.199,
+    "pre": 1087.0,
+    "max": 1817.0,
+    "rise": 730.0,
+    "post": 987.1,
+    "t_of_max": 1371.03
+   },
+   {
+    "name": "H.sigma_bijective",
+    "dur_s": 0.529,
+    "end_s": 1372.615,
+    "start_s": 1372.086,
+    "pre": 1817.0,
+    "max": 1780.0,
+    "rise": -37.0,
+    "post": 987.8,
+    "t_of_max": 1372.75
+   },
+   {
+    "name": "Space.isAutomorphic_realConv",
+    "dur_s": 28.334,
+    "end_s": 610.82,
+    "start_s": 582.4860000000001,
+    "pre": 800.9,
+    "max": 1762.2,
+    "rise": 961.3,
+    "post": 789.5,
+    "t_of_max": 609.62
+   },
+   {
+    "name": "IsMatch.swap._proof_1_2",
+    "dur_s": 0.453,
+    "end_s": 611.603,
+    "start_s": 611.15,
+    "pre": 1742.9,
+    "max": 1743.3,
+    "rise": 0.4,
+    "post": 792.6,
+    "t_of_max": 611.44
+   },
+   {
+    "name": "Data.gridParam_interlace._proof_1_9",
+    "dur_s": 8.747,
+    "end_s": 2509.298,
+    "start_s": 2500.551,
+    "pre": 1079.2,
+    "max": 1722.5,
+    "rise": 643.2,
+    "post": 1106.8,
+    "t_of_max": 2508.76
+   },
+   {
+    "name": "Filling.IsFillingLevel.exists_intermediateGroup_lines",
+    "dur_s": 10.6,
+    "end_s": 1085.025,
+    "start_s": 1074.4250000000002,
+    "pre": 921.4,
+    "max": 1717.0,
+    "rise": 795.6,
+    "post": 959.5,
+    "t_of_max": 1083.91
+   }
+  ],
+  "top_by_rise": [
+   {
+    "name": "span_range_crysComparison_pull_eq_top",
+    "dur_s": 27.025,
+    "end_s": 1677.024,
+    "start_s": 1649.9989999999998,
+    "pre": 1178.6,
+    "max": 3011.8,
+    "rise": 1833.2,
+    "post": 1562.9,
+    "t_of_max": 1674.19
+   },
+   {
+    "name": "CoeffCompBij.periodAlg_of_almostCoeff",
+    "dur_s": 14.852,
+    "end_s": 1633.327,
+    "start_s": 1618.475,
+    "pre": 1110.4,
+    "max": 2222.1,
+    "rise": 1111.7,
+    "post": 1028.4,
+    "t_of_max": 1632.1
+   },
+   {
+    "name": "hodgeTateMap_symbolClass",
+    "dur_s": 16.9,
+    "end_s": 1892.333,
+    "start_s": 1875.433,
+    "pre": 1085.4,
+    "max": 2098.6,
+    "rise": 1013.2,
+    "post": 1102.0,
+    "t_of_max": 1890.77
+   },
+   {
+    "name": "Space.isAutomorphic_realConv",
+    "dur_s": 28.334,
+    "end_s": 610.82,
+    "start_s": 582.4860000000001,
+    "pre": 800.9,
+    "max": 1762.2,
+    "rise": 961.3,
+    "post": 789.5,
+    "t_of_max": 609.62
+   },
+   {
+    "name": "hodgeTateMap_galois_twist",
+    "dur_s": 22.973,
+    "end_s": 1958.715,
+    "start_s": 1935.742,
+    "pre": 1366.9,
+    "max": 2324.6,
+    "rise": 957.7,
+    "post": 1087.5,
+    "t_of_max": 1956.47
+   },
+   {
+    "name": "ellAdicCohom.isCrystalline_and_linearFrob_rel",
+    "dur_s": 19.523,
+    "end_s": 1711.66,
+    "start_s": 1692.1370000000002,
+    "pre": 1495.6,
+    "max": 2293.8,
+    "rise": 798.2,
+    "post": 1053.2,
+    "t_of_max": 1709.8
+   },
+   {
+    "name": "Filling.IsFillingLevel.exists_intermediateGroup_lines",
+    "dur_s": 10.6,
+    "end_s": 1085.025,
+    "start_s": 1074.4250000000002,
+    "pre": 921.4,
+    "max": 1717.0,
+    "rise": 795.6,
+    "post": 959.5,
+    "t_of_max": 1083.91
+   },
+   {
+    "name": "Data.le_jetExponent._proof_1_42",
+    "dur_s": 8.761,
+    "end_s": 984.128,
+    "start_s": 975.3670000000001,
+    "pre": 932.5,
+    "max": 1675.0,
+    "rise": 742.5,
+    "post": 899.7,
+    "t_of_max": 983.46
+   },
+   {
+    "name": "Comparison.pull_hom_covariant",
+    "dur_s": 11.869,
+    "end_s": 1372.068,
+    "start_s": 1360.199,
+    "pre": 1087.0,
+    "max": 1817.0,
+    "rise": 730.0,
+    "post": 987.1,
+    "t_of_max": 1371.03
+   },
+   {
+    "name": "Data.gridParam_interlace._proof_1_9",
+    "dur_s": 8.747,
+    "end_s": 2509.298,
+    "start_s": 2500.551,
+    "pre": 1079.2,
+    "max": 1722.5,
+    "rise": 643.2,
+    "post": 1106.8,
+    "t_of_max": 2508.76
+   },
+   {
+    "name": "Data.hasGap_gridParam._proof_1_6",
+    "dur_s": 7.101,
+    "end_s": 541.599,
+    "start_s": 534.498,
+    "pre": 790.6,
+    "max": 1404.0,
+    "rise": 613.4,
+    "post": 830.5,
+    "t_of_max": 541.26
+   },
+   {
+    "name": "hasCrysComparison_of_witt",
+    "dur_s": 7.816,
+    "end_s": 1646.049,
+    "start_s": 1638.233,
+    "pre": 1010.4,
+    "max": 1605.3,
+    "rise": 595.0,
+    "post": 1006.3,
+    "t_of_max": 1645.55
+   }
+  ],
+  "floor_60s": [
+   [
+    192,
+    475.7
+   ],
+   [
+    252,
+    570.3
+   ],
+   [
+    312,
+    627.0
+   ],
+   [
+    372,
+    675.9
+   ],
+   [
+    432,
+    716.0
+   ],
+   [
+    492,
+    751.3
+   ],
+   [
+    552,
+    789.2
+   ],
+   [
+    612,
+    789.5
+   ],
+   [
+    672,
+    807.5
+   ],
+   [
+    732,
+    822.5
+   ],
+   [
+    792,
+    845.5
+   ],
+   [
+    852,
+    865.1
+   ],
+   [
+    912,
+    875.5
+   ],
+   [
+    972,
+    886.5
+   ],
+   [
+    1032,
+    887.2
+   ],
+   [
+    1092,
+    898.9
+   ],
+   [
+    1152,
+    903.2
+   ],
+   [
+    1212,
+    930.1
+   ],
+   [
+    1272,
+    946.0
+   ],
+   [
+    1332,
+    973.0
+   ],
+   [
+    1392,
+    974.9
+   ],
+   [
+    1452,
+    985.0
+   ],
+   [
+    1512,
+    990.5
+   ],
+   [
+    1572,
+    995.0
+   ],
+   [
+    1632,
+    1003.4
+   ],
+   [
+    1692,
+    1005.7
+   ],
+   [
+    1752,
+    1006.3
+   ],
+   [
+    1812,
+    1026.6
+   ],
+   [
+    1872,
+    1024.7
+   ],
+   [
+    1932,
+    1025.2
+   ],
+   [
+    1992,
+    1031.6
+   ],
+   [
+    2052,
+    1036.3
+   ],
+   [
+    2112,
+    1041.9
+   ],
+   [
+    2172,
+    1047.9
+   ],
+   [
+    2232,
+    1052.9
+   ],
+   [
+    2292,
+    1064.7
+   ],
+   [
+    2352,
+    1066.5
+   ],
+   [
+    2412,
+    1070.8
+   ],
+   [
+    2472,
+    1074.6
+   ],
+   [
+    2532,
+    1077.4
+   ],
+   [
+    2592,
+    692.2
+   ]
+  ],
+  "floor_before_peak_decl": 991.4,
+  "anon_at_peak_decl_start": 1178.6,
+  "peak_decl": {
+   "name": "span_range_crysComparison_pull_eq_top",
+   "dur_s": 27.025,
+   "end_s": 1677.024,
+   "start_s": 1649.9989999999998
+  }
+ },
+ {
+  "label": "s2a-p2 cap4500",
+  "wall_s": 2820.37,
+  "exit": 0,
+  "signal": null,
+  "cg_peak_anon_mib": 3012,
+  "pass1_end_s": 166.623,
+  "replay_end_s": 2807.412,
+  "postcheck_end_s": 2816.791,
+  "delta_max_s": 3.5789999999997235,
+  "n_slow": 1140,
+  "peak_t": 1707.81,
+  "peak_anon_mib": 3012.0,
+  "last_sample_t": 2820.07,
+  "last_sample_anon": 0.1,
+  "anon_at_pass1_end": 475.8,
+  "min_anon_first30s_pass2": 383.8,
+  "peak_anon_pass1": 624.0,
+  "peak_in_decl": "span_range_crysComparison_pull_eq_top",
+  "top_by_max": [
+   {
+    "name": "span_range_crysComparison_pull_eq_top",
+    "dur_s": 29.248,
+    "end_s": 1711.432,
+    "start_s": 1682.184,
+    "pre": 1140.9,
+    "max": 3012.0,
+    "rise": 1871.1,
+    "post": 1231.9,
+    "t_of_max": 1707.81
+   },
+   {
+    "name": "hodgeTateMap_galois_twist",
+    "dur_s": 25.544,
+    "end_s": 2000.15,
+    "start_s": 1974.606,
+    "pre": 1098.1,
+    "max": 2325.8,
+    "rise": 1227.8,
+    "post": 1196.4,
+    "t_of_max": 1997.89
+   },
+   {
+    "name": "ellAdicCohom.isCrystalline_and_linearFrob_rel",
+    "dur_s": 17.735,
+    "end_s": 1743.672,
+    "start_s": 1725.9370000000001,
+    "pre": 1137.7,
+    "max": 2294.3,
+    "rise": 1156.6,
+    "post": 1114.8,
+    "t_of_max": 1742.06
+   },
+   {
+    "name": "CoeffCompBij.periodAlg_of_almostCoeff",
+    "dur_s": 15.482,
+    "end_s": 1666.363,
+    "start_s": 1650.881,
+    "pre": 1180.3,
+    "max": 2224.0,
+    "rise": 1043.7,
+    "post": 1126.7,
+    "t_of_max": 1665.1
+   },
+   {
+    "name": "hodgeTateMap_symbolClass",
+    "dur_s": 18.728,
+    "end_s": 1925.884,
+    "start_s": 1907.156,
+    "pre": 1145.1,
+    "max": 2100.2,
+    "rise": 955.2,
+    "post": 1225.1,
+    "t_of_max": 1924.46
+   },
+   {
+    "name": "Comparison.pull_hom_covariant",
+    "dur_s": 11.998,
+    "end_s": 1409.439,
+    "start_s": 1397.441,
+    "pre": 1095.6,
+    "max": 1817.5,
+    "rise": 721.9,
+    "post": 1017.7,
+    "t_of_max": 1408.51
+   },
+   {
+    "name": "Space.isAutomorphic_realConv",
+    "dur_s": 28.948,
+    "end_s": 631.155,
+    "start_s": 602.207,
+    "pre": 844.8,
+    "max": 1765.8,
+    "rise": 921.0,
+    "post": 804.5,
+    "t_of_max": 629.93
+   },
+   {
+    "name": "Data.gridParam_interlace._proof_1_9",
+    "dur_s": 10.514,
+    "end_s": 2639.016,
+    "start_s": 2628.502,
+    "pre": 1173.5,
+    "max": 1723.4,
+    "rise": 550.0,
+    "post": 1120.0,
+    "t_of_max": 2638.32
+   },
+   {
+    "name": "Filling.IsFillingLevel.exists_intermediateGroup_lines",
+    "dur_s": 8.084,
+    "end_s": 1120.953,
+    "start_s": 1112.869,
+    "pre": 1064.0,
+    "max": 1717.3,
+    "rise": 653.3,
+    "post": 921.5,
+    "t_of_max": 1120.36
+   },
+   {
+    "name": "ThetaObject.IsRigid.eq_of_hom",
+    "dur_s": 7.82,
+    "end_s": 2046.833,
+    "start_s": 2039.0130000000001,
+    "pre": 1184.5,
+    "max": 1687.6,
+    "rise": 503.1,
+    "post": 1040.9,
+    "t_of_max": 2047.17
+   },
+   {
+    "name": "Data.le_jetExponent._proof_1_42",
+    "dur_s": 9.663,
+    "end_s": 1022.463,
+    "start_s": 1012.8,
+    "pre": 1046.4,
+    "max": 1677.2,
+    "rise": 630.8,
+    "post": 890.7,
+    "t_of_max": 1021.59
+   },
+   {
+    "name": "exists_thetaFamily_of_points",
+    "dur_s": 6.684,
+    "end_s": 2172.001,
+    "start_s": 2165.317,
+    "pre": 1197.9,
+    "max": 1609.2,
+    "rise": 411.3,
+    "post": 1044.4,
+    "t_of_max": 2171.56
+   }
+  ],
+  "top_by_rise": [
+   {
+    "name": "span_range_crysComparison_pull_eq_top",
+    "dur_s": 29.248,
+    "end_s": 1711.432,
+    "start_s": 1682.184,
+    "pre": 1140.9,
+    "max": 3012.0,
+    "rise": 1871.1,
+    "post": 1231.9,
+    "t_of_max": 1707.81
+   },
+   {
+    "name": "hodgeTateMap_galois_twist",
+    "dur_s": 25.544,
+    "end_s": 2000.15,
+    "start_s": 1974.606,
+    "pre": 1098.1,
+    "max": 2325.8,
+    "rise": 1227.8,
+    "post": 1196.4,
+    "t_of_max": 1997.89
+   },
+   {
+    "name": "ellAdicCohom.isCrystalline_and_linearFrob_rel",
+    "dur_s": 17.735,
+    "end_s": 1743.672,
+    "start_s": 1725.9370000000001,
+    "pre": 1137.7,
+    "max": 2294.3,
+    "rise": 1156.6,
+    "post": 1114.8,
+    "t_of_max": 1742.06
+   },
+   {
+    "name": "CoeffCompBij.periodAlg_of_almostCoeff",
+    "dur_s": 15.482,
+    "end_s": 1666.363,
+    "start_s": 1650.881,
+    "pre": 1180.3,
+    "max": 2224.0,
+    "rise": 1043.7,
+    "post": 1126.7,
+    "t_of_max": 1665.1
+   },
+   {
+    "name": "hodgeTateMap_symbolClass",
+    "dur_s": 18.728,
+    "end_s": 1925.884,
+    "start_s": 1907.156,
+    "pre": 1145.1,
+    "max": 2100.2,
+    "rise": 955.2,
+    "post": 1225.1,
+    "t_of_max": 1924.46
+   },
+   {
+    "name": "Space.isAutomorphic_realConv",
+    "dur_s": 28.948,
+    "end_s": 631.155,
+    "start_s": 602.207,
+    "pre": 844.8,
+    "max": 1765.8,
+    "rise": 921.0,
+    "post": 804.5,
+    "t_of_max": 629.93
+   },
+   {
+    "name": "Comparison.pull_hom_covariant",
+    "dur_s": 11.998,
+    "end_s": 1409.439,
+    "start_s": 1397.441,
+    "pre": 1095.6,
+    "max": 1817.5,
+    "rise": 721.9,
+    "post": 1017.7,
+    "t_of_max": 1408.51
+   },
+   {
+    "name": "Filling.IsFillingLevel.exists_intermediateGroup_lines",
+    "dur_s": 8.084,
+    "end_s": 1120.953,
+    "start_s": 1112.869,
+    "pre": 1064.0,
+    "max": 1717.3,
+    "rise": 653.3,
+    "post": 921.5,
+    "t_of_max": 1120.36
+   },
+   {
+    "name": "Data.le_jetExponent._proof_1_42",
+    "dur_s": 9.663,
+    "end_s": 1022.463,
+    "start_s": 1012.8,
+    "pre": 1046.4,
+    "max": 1677.2,
+    "rise": 630.8,
+    "post": 890.7,
+    "t_of_max": 1021.59
+   },
+   {
+    "name": "Data.gridParam_interlace._proof_1_9",
+    "dur_s": 10.514,
+    "end_s": 2639.016,
+    "start_s": 2628.502,
+    "pre": 1173.5,
+    "max": 1723.4,
+    "rise": 550.0,
+    "post": 1120.0,
+    "t_of_max": 2638.32
+   },
+   {
+    "name": "IdealFamily.exists_move_kernel",
+    "dur_s": 10.523,
+    "end_s": 1614.939,
+    "start_s": 1604.4160000000002,
+    "pre": 1096.9,
+    "max": 1600.1,
+    "rise": 503.2,
+    "post": 1144.3,
+    "t_of_max": 1614.45
+   },
+   {
+    "name": "ThetaObject.IsRigid.eq_of_hom",
+    "dur_s": 7.82,
+    "end_s": 2046.833,
+    "start_s": 2039.0130000000001,
+    "pre": 1184.5,
+    "max": 1687.6,
+    "rise": 503.1,
+    "post": 1040.9,
+    "t_of_max": 2047.17
+   }
+  ],
+  "floor_60s": [
+   [
+    197,
+    472.7
+   ],
+   [
+    257,
+    563.4
+   ],
+   [
+    317,
+    616.6
+   ],
+   [
+    377,
+    669.4
+   ],
+   [
+    437,
+    713.0
+   ],
+   [
+    497,
+    738.1
+   ],
+   [
+    557,
+    792.8
+   ],
+   [
+    617,
+    793.8
+   ],
+   [
+    677,
+    807.0
+   ],
+   [
+    737,
+    824.5
+   ],
+   [
+    797,
+    848.0
+   ],
+   [
+    857,
+    852.3
+   ],
+   [
+    917,
+    872.9
+   ],
+   [
+    977,
+    879.5
+   ],
+   [
+    1037,
+    890.6
+   ],
+   [
+    1097,
+    898.9
+   ],
+   [
+    1157,
+    899.9
+   ],
+   [
+    1217,
+    916.1
+   ],
+   [
+    1277,
+    937.1
+   ],
+   [
+    1337,
+    948.0
+   ],
+   [
+    1397,
+    975.4
+   ],
+   [
+    1457,
+    980.2
+   ],
+   [
+    1517,
+    988.3
+   ],
+   [
+    1577,
+    996.3
+   ],
+   [
+    1637,
+    997.6
+   ],
+   [
+    1697,
+    1005.6
+   ],
+   [
+    1757,
+    1006.8
+   ],
+   [
+    1817,
+    1010.2
+   ],
+   [
+    1877,
+    1026.2
+   ],
+   [
+    1937,
+    1026.7
+   ],
+   [
+    1997,
+    1026.1
+   ],
+   [
+    2057,
+    1032.4
+   ],
+   [
+    2117,
+    1038.9
+   ],
+   [
+    2177,
+    1044.7
+   ],
+   [
+    2237,
+    1049.8
+   ],
+   [
+    2297,
+    1055.5
+   ],
+   [
+    2357,
+    1065.9
+   ],
+   [
+    2417,
+    1067.4
+   ],
+   [
+    2477,
+    1071.3
+   ],
+   [
+    2537,
+    1075.0
+   ],
+   [
+    2597,
+    1076.0
+   ],
+   [
+    2657,
+    1077.8
+   ],
+   [
+    2717,
+    1080.3
+   ],
+   [
+    2777,
+    0.1
+   ]
+  ],
+  "floor_before_peak_decl": 992.8,
+  "anon_at_peak_decl_start": 1140.9,
+  "peak_decl": {
+   "name": "span_range_crysComparison_pull_eq_top",
+   "dur_s": 29.248,
+   "end_s": 1711.432,
+   "start_s": 1682.184
+  }
+ },
+ {
+  "label": "s2b-p2 cap4500",
+  "wall_s": 2701.26,
+  "exit": 0,
+  "signal": null,
+  "cg_peak_anon_mib": 3011,
+  "pass1_end_s": 198.586,
+  "replay_end_s": 2699.394,
+  "postcheck_end_s": 2700.881,
+  "delta_max_s": 0.37900000000036016,
+  "n_slow": 1070,
+  "peak_t": 1777.82,
+  "peak_anon_mib": 3010.6,
+  "last_sample_t": 2701.05,
+  "last_sample_anon": 696.2,
+  "anon_at_pass1_end": 621.6,
+  "min_anon_first30s_pass2": 384.2,
+  "peak_anon_pass1": 623.3,
+  "peak_in_decl": "span_range_crysComparison_pull_eq_top",
+  "top_by_max": [
+   {
+    "name": "span_range_crysComparison_pull_eq_top",
+    "dur_s": 30.246,
+    "end_s": 1780.963,
+    "start_s": 1750.7169999999999,
+    "pre": 1173.1,
+    "max": 3010.6,
+    "rise": 1837.5,
+    "post": 1090.2,
+    "t_of_max": 1777.82
+   },
+   {
+    "name": "exists_primitive_period_comparison",
+    "dur_s": 6.218,
+    "end_s": 1787.362,
+    "start_s": 1781.144,
+    "pre": 2825.8,
+    "max": 2829.4,
+    "rise": 3.6,
+    "post": 1061.7,
+    "t_of_max": 1781.92
+   },
+   {
+    "name": "hodgeTateMap_galois_twist",
+    "dur_s": 22.077,
+    "end_s": 2047.455,
+    "start_s": 2025.378,
+    "pre": 1372.4,
+    "max": 2323.3,
+    "rise": 950.8,
+    "post": 1094.3,
+    "t_of_max": 2045.36
+   },
+   {
+    "name": "ellAdicCohom.isCrystalline_and_linearFrob_rel",
+    "dur_s": 17.822,
+    "end_s": 1812.696,
+    "start_s": 1794.874,
+    "pre": 1496.9,
+    "max": 2295.0,
+    "rise": 798.1,
+    "post": 1036.8,
+    "t_of_max": 1810.95
+   },
+   {
+    "name": "CoeffCompBij.periodAlg_of_almostCoeff",
+    "dur_s": 15.447,
+    "end_s": 1734.223,
+    "start_s": 1718.776,
+    "pre": 998.8,
+    "max": 2218.0,
+    "rise": 1219.2,
+    "post": 1027.8,
+    "t_of_max": 1732.91
+   },
+   {
+    "name": "periodicSeq.koszulExact_shift",
+    "dur_s": 0.282,
+    "end_s": 1734.786,
+    "start_s": 1734.5040000000001,
+    "pre": 2200.6,
+    "max": 2201.9,
+    "rise": 1.4,
+    "post": 1057.4,
+    "t_of_max": 1734.75
+   },
+   {
+    "name": "hodgeTateMap_symbolClass",
+    "dur_s": 16.63,
+    "end_s": 1984.054,
+    "start_s": 1967.424,
+    "pre": 1085.6,
+    "max": 2097.8,
+    "rise": 1012.2,
+    "post": 1104.6,
+    "t_of_max": 1982.45
+   },
+   {
+    "name": "projSpace.exists_hodgeTateMap_pointClass_line",
+    "dur_s": 5.371,
+    "end_s": 1989.619,
+    "start_s": 1984.2479999999998,
+    "pre": 2080.0,
+    "max": 2081.3,
+    "rise": 1.3,
+    "post": 1403.4,
+    "t_of_max": 1984.5
+   },
+   {
+    "name": "Comparison.pull_hom_covariant",
+    "dur_s": 12.76,
+    "end_s": 1470.486,
+    "start_s": 1457.726,
+    "pre": 1080.3,
+    "max": 1815.4,
+    "rise": 735.1,
+    "post": 1027.6,
+    "t_of_max": 1469.24
+   },
+   {
+    "name": "H.sigma_bijective",
+    "dur_s": 0.544,
+    "end_s": 1471.051,
+    "start_s": 1470.5069999999998,
+    "pre": 1801.7,
+    "max": 1803.7,
+    "rise": 2.0,
+    "post": 1028.6,
+    "t_of_max": 1471.18
+   },
+   {
+    "name": "Space.isAutomorphic_realConv",
+    "dur_s": 29.601,
+    "end_s": 658.102,
+    "start_s": 628.501,
+    "pre": 790.0,
+    "max": 1754.3,
+    "rise": 964.3,
+    "post": 786.2,
+    "t_of_max": 656.79
+   },
+   {
+    "name": "IsMatch.swap._proof_1_2",
+    "dur_s": 0.48,
+    "end_s": 658.931,
+    "start_s": 658.451,
+    "pre": 1735.1,
+    "max": 1736.2,
+    "rise": 1.1,
+    "post": 789.7,
+    "t_of_max": 658.84
+   }
+  ],
+  "top_by_rise": [
+   {
+    "name": "span_range_crysComparison_pull_eq_top",
+    "dur_s": 30.246,
+    "end_s": 1780.963,
+    "start_s": 1750.7169999999999,
+    "pre": 1173.1,
+    "max": 3010.6,
+    "rise": 1837.5,
+    "post": 1090.2,
+    "t_of_max": 1777.82
+   },
+   {
+    "name": "CoeffCompBij.periodAlg_of_almostCoeff",
+    "dur_s": 15.447,
+    "end_s": 1734.223,
+    "start_s": 1718.776,
+    "pre": 998.8,
+    "max": 2218.0,
+    "rise": 1219.2,
+    "post": 1027.8,
+    "t_of_max": 1732.91
+   },
+   {
+    "name": "hodgeTateMap_symbolClass",
+    "dur_s": 16.63,
+    "end_s": 1984.054,
+    "start_s": 1967.424,
+    "pre": 1085.6,
+    "max": 2097.8,
+    "rise": 1012.2,
+    "post": 1104.6,
+    "t_of_max": 1982.45
+   },
+   {
+    "name": "Space.isAutomorphic_realConv",
+    "dur_s": 29.601,
+    "end_s": 658.102,
+    "start_s": 628.501,
+    "pre": 790.0,
+    "max": 1754.3,
+    "rise": 964.3,
+    "post": 786.2,
+    "t_of_max": 656.79
+   },
+   {
+    "name": "hodgeTateMap_galois_twist",
+    "dur_s": 22.077,
+    "end_s": 2047.455,
+    "start_s": 2025.378,
+    "pre": 1372.4,
+    "max": 2323.3,
+    "rise": 950.8,
+    "post": 1094.3,
+    "t_of_max": 2045.36
+   },
+   {
+    "name": "ellAdicCohom.isCrystalline_and_linearFrob_rel",
+    "dur_s": 17.822,
+    "end_s": 1812.696,
+    "start_s": 1794.874,
+    "pre": 1496.9,
+    "max": 2295.0,
+    "rise": 798.1,
+    "post": 1036.8,
+    "t_of_max": 1810.95
+   },
+   {
+    "name": "Filling.IsFillingLevel.exists_intermediateGroup_lines",
+    "dur_s": 8.465,
+    "end_s": 1178.414,
+    "start_s": 1169.949,
+    "pre": 916.2,
+    "max": 1713.7,
+    "rise": 797.5,
+    "post": 915.8,
+    "t_of_max": 1177.53
+   },
+   {
+    "name": "Comparison.pull_hom_covariant",
+    "dur_s": 12.76,
+    "end_s": 1470.486,
+    "start_s": 1457.726,
+    "pre": 1080.3,
+    "max": 1815.4,
+    "rise": 735.1,
+    "post": 1027.6,
+    "t_of_max": 1469.24
+   },
+   {
+    "name": "Data.le_jetExponent._proof_1_42",
+    "dur_s": 11.28,
+    "end_s": 1071.059,
+    "start_s": 1059.779,
+    "pre": 983.4,
+    "max": 1670.9,
+    "rise": 687.4,
+    "post": 882.7,
+    "t_of_max": 1070.17
+   },
+   {
+    "name": "Data.gridParam_interlace._proof_1_9",
+    "dur_s": 7.828,
+    "end_s": 2585.406,
+    "start_s": 2577.578,
+    "pre": 1122.4,
+    "max": 1723.8,
+    "rise": 601.4,
+    "post": 1088.9,
+    "t_of_max": 2584.82
+   },
+   {
+    "name": "Data.hasGap_gridParam._proof_1_6",
+    "dur_s": 7.524,
+    "end_s": 587.146,
+    "start_s": 579.622,
+    "pre": 804.1,
+    "max": 1404.3,
+    "rise": 600.1,
+    "post": 816.2,
+    "t_of_max": 586.72
+   },
+   {
+    "name": "hasCrysComparison_of_witt",
+    "dur_s": 7.546,
+    "end_s": 1746.681,
+    "start_s": 1739.135,
+    "pre": 1005.7,
+    "max": 1598.1,
+    "rise": 592.4,
+    "post": 1081.4,
+    "t_of_max": 1746.21
+   }
+  ],
+  "floor_60s": [
+   [
+    229,
+    474.3
+   ],
+   [
+    289,
+    571.0
+   ],
+   [
+    349,
+    621.1
+   ],
+   [
+    409,
+    673.0
+   ],
+   [
+    469,
+    716.9
+   ],
+   [
+    529,
+    739.3
+   ],
+   [
+    589,
+    786.5
+   ],
+   [
+    649,
+    786.2
+   ],
+   [
+    709,
+    802.7
+   ],
+   [
+    769,
+    818.3
+   ],
+   [
+    829,
+    841.5
+   ],
+   [
+    889,
+    850.3
+   ],
+   [
+    949,
+    866.1
+   ],
+   [
+    1009,
+    873.6
+   ],
+   [
+    1069,
+    881.4
+   ],
+   [
+    1129,
+    886.0
+   ],
+   [
+    1189,
+    896.3
+   ],
+   [
+    1249,
+    908.6
+   ],
+   [
+    1309,
+    924.9
+   ],
+   [
+    1369,
+    939.8
+   ],
+   [
+    1429,
+    968.6
+   ],
+   [
+    1489,
+    974.5
+   ],
+   [
+    1549,
+    979.4
+   ],
+   [
+    1609,
+    987.4
+   ],
+   [
+    1669,
+    994.6
+   ],
+   [
+    1729,
+    1000.7
+   ],
+   [
+    1789,
+    1007.2
+   ],
+   [
+    1849,
+    1006.7
+   ],
+   [
+    1909,
+    1022.0
+   ],
+   [
+    1969,
+    1024.6
+   ],
+   [
+    2029,
+    1023.0
+   ],
+   [
+    2089,
+    1030.5
+   ],
+   [
+    2149,
+    1035.4
+   ],
+   [
+    2209,
+    1041.9
+   ],
+   [
+    2269,
+    1047.4
+   ],
+   [
+    2329,
+    1055.6
+   ],
+   [
+    2389,
+    1065.8
+   ],
+   [
+    2449,
+    1068.0
+   ],
+   [
+    2509,
+    1071.7
+   ],
+   [
+    2569,
+    1078.0
+   ],
+   [
+    2629,
+    1078.7
+   ],
+   [
+    2689,
+    696.2
+   ]
+  ],
+  "floor_before_peak_decl": 987.4,
+  "anon_at_peak_decl_start": 1173.1,
+  "peak_decl": {
+   "name": "span_range_crysComparison_pull_eq_top",
+   "dur_s": 30.246,
+   "end_s": 1780.963,
+   "start_s": 1750.7169999999999
+  }
+ },
+ {
+  "label": "lad-p2 cap3584",
+  "wall_s": 2810.45,
+  "exit": 0,
+  "signal": null,
+  "cg_peak_anon_mib": 3012,
+  "pass1_end_s": 180.511,
+  "replay_end_s": 2807.809,
+  "postcheck_end_s": 2809.779,
+  "delta_max_s": 0.6709999999998217,
+  "n_slow": 1102,
+  "peak_t": 1836.78,
+  "peak_anon_mib": 3012.0,
+  "last_sample_t": 2810.24,
+  "last_sample_anon": 699.0,
+  "anon_at_pass1_end": 472.4,
+  "min_anon_first30s_pass2": 382.4,
+  "peak_anon_pass1": 622.1,
+  "peak_in_decl": "span_range_crysComparison_pull_eq_top",
+  "top_by_max": [
+   {
+    "name": "span_range_crysComparison_pull_eq_top",
+    "dur_s": 30.186,
+    "end_s": 1839.404,
+    "start_s": 1809.218,
+    "pre": 1176.0,
+    "max": 3012.0,
+    "rise": 1836.0,
+    "post": 1725.3,
+    "t_of_max": 1836.78
+   },
+   {
+    "name": "hodgeTateMap_galois_twist",
+    "dur_s": 20.65,
+    "end_s": 2114.717,
+    "start_s": 2094.067,
+    "pre": 1371.2,
+    "max": 2322.6,
+    "rise": 951.3,
+    "post": 1072.9,
+    "t_of_max": 2113.01
+   },
+   {
+    "name": "ellAdicCohom.isCrystalline_and_linearFrob_rel",
+    "dur_s": 18.559,
+    "end_s": 1872.026,
+    "start_s": 1853.467,
+    "pre": 1496.6,
+    "max": 2292.2,
+    "rise": 795.6,
+    "post": 1026.8,
+    "t_of_max": 1870.5
+   },
+   {
+    "name": "isCohomEquiv_generic_fibre.match_1_5",
+    "dur_s": 0.257,
+    "end_s": 1872.377,
+    "start_s": 1872.12,
+    "pre": 2274.6,
+    "max": 2274.7,
+    "rise": 0.1,
+    "post": 1050.8,
+    "t_of_max": 1872.66
+   },
+   {
+    "name": "CoeffCompBij.periodAlg_of_almostCoeff",
+    "dur_s": 15.846,
+    "end_s": 1792.724,
+    "start_s": 1776.878,
+    "pre": 1114.5,
+    "max": 2221.3,
+    "rise": 1106.8,
+    "post": 1019.9,
+    "t_of_max": 1791.57
+   },
+   {
+    "name": "exists_hasHodgeTateWeight",
+    "dur_s": 7.367,
+    "end_s": 2122.308,
+    "start_s": 2114.941,
+    "pre": 2303.4,
+    "max": 2216.2,
+    "rise": -87.3,
+    "post": 1059.4,
+    "t_of_max": 2115.36
+   },
+   {
+    "name": "hodgeTateMap_symbolClass",
+    "dur_s": 16.224,
+    "end_s": 2050.255,
+    "start_s": 2034.0310000000002,
+    "pre": 1069.7,
+    "max": 2096.2,
+    "rise": 1026.5,
+    "post": 1066.1,
+    "t_of_max": 2048.6
+   },
+   {
+    "name": "projSpace.exists_hodgeTateMap_pointClass_line",
+    "dur_s": 5.707,
+    "end_s": 2056.186,
+    "start_s": 2050.4790000000003,
+    "pre": 2079.2,
+    "max": 2080.3,
+    "rise": 1.1,
+    "post": 1403.5,
+    "t_of_max": 2051.06
+   },
+   {
+    "name": "Comparison.pull_hom_covariant",
+    "dur_s": 13.534,
+    "end_s": 1523.654,
+    "start_s": 1510.12,
+    "pre": 1070.7,
+    "max": 1814.7,
+    "rise": 744.0,
+    "post": 1026.9,
+    "t_of_max": 1522.7
+   },
+   {
+    "name": "H.sigma_bijective",
+    "dur_s": 0.587,
+    "end_s": 1524.267,
+    "start_s": 1523.68,
+    "pre": 1800.9,
+    "max": 1802.3,
+    "rise": 1.3,
+    "post": 1028.1,
+    "t_of_max": 1524.44
+   },
+   {
+    "name": "Space.isAutomorphic_realConv",
+    "dur_s": 31.95,
+    "end_s": 700.869,
+    "start_s": 668.919,
+    "pre": 787.9,
+    "max": 1755.8,
+    "rise": 967.8,
+    "post": 1738.8,
+    "t_of_max": 699.82
+   },
+   {
+    "name": "IsMatch.swap._proof_1_2",
+    "dur_s": 0.492,
+    "end_s": 701.701,
+    "start_s": 701.2090000000001,
+    "pre": 1735.5,
+    "max": 1738.8,
+    "rise": 3.3,
+    "post": 789.1,
+    "t_of_max": 701.98
+   }
+  ],
+  "top_by_rise": [
+   {
+    "name": "span_range_crysComparison_pull_eq_top",
+    "dur_s": 30.186,
+    "end_s": 1839.404,
+    "start_s": 1809.218,
+    "pre": 1176.0,
+    "max": 3012.0,
+    "rise": 1836.0,
+    "post": 1725.3,
+    "t_of_max": 1836.78
+   },
+   {
+    "name": "CoeffCompBij.periodAlg_of_almostCoeff",
+    "dur_s": 15.846,
+    "end_s": 1792.724,
+    "start_s": 1776.878,
+    "pre": 1114.5,
+    "max": 2221.3,
+    "rise": 1106.8,
+    "post": 1019.9,
+    "t_of_max": 1791.57
+   },
+   {
+    "name": "hodgeTateMap_symbolClass",
+    "dur_s": 16.224,
+    "end_s": 2050.255,
+    "start_s": 2034.0310000000002,
+    "pre": 1069.7,
+    "max": 2096.2,
+    "rise": 1026.5,
+    "post": 1066.1,
+    "t_of_max": 2048.6
+   },
+   {
+    "name": "Space.isAutomorphic_realConv",
+    "dur_s": 31.95,
+    "end_s": 700.869,
+    "start_s": 668.919,
+    "pre": 787.9,
+    "max": 1755.8,
+    "rise": 967.8,
+    "post": 1738.8,
+    "t_of_max": 699.82
+   },
+   {
+    "name": "hodgeTateMap_galois_twist",
+    "dur_s": 20.65,
+    "end_s": 2114.717,
+    "start_s": 2094.067,
+    "pre": 1371.2,
+    "max": 2322.6,
+    "rise": 951.3,
+    "post": 1072.9,
+    "t_of_max": 2113.01
+   },
+   {
+    "name": "Filling.IsFillingLevel.exists_intermediateGroup_lines",
+    "dur_s": 8.613,
+    "end_s": 1225.95,
+    "start_s": 1217.337,
+    "pre": 902.5,
+    "max": 1714.4,
+    "rise": 811.8,
+    "post": 1181.0,
+    "t_of_max": 1225.49
+   },
+   {
+    "name": "ellAdicCohom.isCrystalline_and_linearFrob_rel",
+    "dur_s": 18.559,
+    "end_s": 1872.026,
+    "start_s": 1853.467,
+    "pre": 1496.6,
+    "max": 2292.2,
+    "rise": 795.6,
+    "post": 1026.8,
+    "t_of_max": 1870.5
+   },
+   {
+    "name": "Comparison.pull_hom_covariant",
+    "dur_s": 13.534,
+    "end_s": 1523.654,
+    "start_s": 1510.12,
+    "pre": 1070.7,
+    "max": 1814.7,
+    "rise": 744.0,
+    "post": 1026.9,
+    "t_of_max": 1522.7
+   },
+   {
+    "name": "Data.le_jetExponent._proof_1_42",
+    "dur_s": 9.704,
+    "end_s": 1127.454,
+    "start_s": 1117.75,
+    "pre": 1030.7,
+    "max": 1671.6,
+    "rise": 640.9,
+    "post": 1578.0,
+    "t_of_max": 1127.02
+   },
+   {
+    "name": "Data.hasGap_gridParam._proof_1_6",
+    "dur_s": 8.621,
+    "end_s": 622.269,
+    "start_s": 613.648,
+    "pre": 778.1,
+    "max": 1399.0,
+    "rise": 620.9,
+    "post": 1382.1,
+    "t_of_max": 622.11
+   },
+   {
+    "name": "Data.gridParam_interlace._proof_1_9",
+    "dur_s": 8.28,
+    "end_s": 2687.128,
+    "start_s": 2678.848,
+    "pre": 1122.1,
+    "max": 1726.8,
+    "rise": 604.7,
+    "post": 1709.6,
+    "t_of_max": 2686.89
+   },
+   {
+    "name": "IdealFamily.exists_move_kernel",
+    "dur_s": 10.854,
+    "end_s": 1738.983,
+    "start_s": 1728.129,
+    "pre": 1020.3,
+    "max": 1597.7,
+    "rise": 577.4,
+    "post": 1050.4,
+    "t_of_max": 1738.66
+   }
+  ],
+  "floor_60s": [
+   [
+    211,
+    469.2
+   ],
+   [
+    271,
+    553.8
+   ],
+   [
+    331,
+    607.0
+   ],
+   [
+    391,
+    661.8
+   ],
+   [
+    451,
+    699.9
+   ],
+   [
+    511,
+    725.1
+   ],
+   [
+    571,
+    745.1
+   ],
+   [
+    631,
+    785.2
+   ],
+   [
+    691,
+    786.2
+   ],
+   [
+    751,
+    799.8
+   ],
+   [
+    811,
+    818.0
+   ],
+   [
+    871,
+    829.3
+   ],
+   [
+    931,
+    842.6
+   ],
+   [
+    991,
+    863.2
+   ],
+   [
+    1051,
+    873.1
+   ],
+   [
+    1111,
+    881.7
+   ],
+   [
+    1171,
+    887.2
+   ],
+   [
+    1231,
+    894.9
+   ],
+   [
+    1291,
+    901.5
+   ],
+   [
+    1351,
+    924.1
+   ],
+   [
+    1411,
+    938.6
+   ],
+   [
+    1471,
+    960.5
+   ],
+   [
+    1531,
+    973.6
+   ],
+   [
+    1591,
+    982.1
+   ],
+   [
+    1651,
+    984.7
+   ],
+   [
+    1711,
+    992.8
+   ],
+   [
+    1771,
+    1005.0
+   ],
+   [
+    1831,
+    1003.3
+   ],
+   [
+    1891,
+    1003.9
+   ],
+   [
+    1951,
+    1008.8
+   ],
+   [
+    2011,
+    1022.3
+   ],
+   [
+    2071,
+    1022.1
+   ],
+   [
+    2131,
+    1022.7
+   ],
+   [
+    2191,
+    1030.1
+   ],
+   [
+    2251,
+    1038.3
+   ],
+   [
+    2311,
+    1045.0
+   ],
+   [
+    2371,
+    1047.1
+   ],
+   [
+    2431,
+    1061.5
+   ],
+   [
+    2491,
+    1063.4
+   ],
+   [
+    2551,
+    1068.3
+   ],
+   [
+    2611,
+    1069.2
+   ],
+   [
+    2671,
+    1076.1
+   ],
+   [
+    2731,
+    1077.1
+   ],
+   [
+    2791,
+    699.0
+   ]
+  ],
+  "floor_before_peak_decl": 984.7,
+  "anon_at_peak_decl_start": 1176.0,
+  "peak_decl": {
+   "name": "span_range_crysComparison_pull_eq_top",
+   "dur_s": 30.186,
+   "end_s": 1839.404,
+   "start_s": 1809.218
+  }
+ },
+ {
+  "label": "lad-p2 cap3072 (host loaded)",
+  "wall_s": 3529.72,
+  "exit": 0,
+  "signal": null,
+  "cg_peak_anon_mib": 3005,
+  "pass1_end_s": 199.295,
+  "replay_end_s": 3527.01,
+  "postcheck_end_s": 3528.641,
+  "delta_max_s": 1.0789999999997235,
+  "n_slow": 1277,
+  "peak_t": 2486.19,
+  "peak_anon_mib": 3005.4,
+  "last_sample_t": 3529.5,
+  "last_sample_anon": 683.5,
+  "anon_at_pass1_end": 474.0,
+  "min_anon_first30s_pass2": 380.9,
+  "peak_anon_pass1": 618.4,
+  "peak_in_decl": "span_range_crysComparison_pull_eq_top",
+  "top_by_max": [
+   {
+    "name": "span_range_crysComparison_pull_eq_top",
+    "dur_s": 59.549,
+    "end_s": 2488.906,
+    "start_s": 2429.357,
+    "pre": 999.4,
+    "max": 3005.4,
+    "rise": 2006.0,
+    "post": 2758.0,
+    "t_of_max": 2486.19
+   },
+   {
+    "name": "exists_primitive_period_comparison",
+    "dur_s": 6.459,
+    "end_s": 2495.618,
+    "start_s": 2489.159,
+    "pre": 2752.9,
+    "max": 2758.0,
+    "rise": 5.1,
+    "post": 1039.2,
+    "t_of_max": 2490.36
+   },
+   {
+    "name": "hodgeTateMap_galois_twist",
+    "dur_s": 23.558,
+    "end_s": 2794.747,
+    "start_s": 2771.189,
+    "pre": 1366.2,
+    "max": 2319.8,
+    "rise": 953.5,
+    "post": 1060.1,
+    "t_of_max": 2792.94
+   },
+   {
+    "name": "ellAdicCohom.isCrystalline_and_linearFrob_rel",
+    "dur_s": 20.254,
+    "end_s": 2524.519,
+    "start_s": 2504.265,
+    "pre": 1491.6,
+    "max": 2289.2,
+    "rise": 797.7,
+    "post": 1016.9,
+    "t_of_max": 2523.12
+   },
+   {
+    "name": "isCohomEquiv_generic_fibre.match_1_5",
+    "dur_s": 0.3,
+    "end_s": 2524.987,
+    "start_s": 2524.687,
+    "pre": 2271.6,
+    "max": 2271.6,
+    "rise": 0.0,
+    "post": 1046.7,
+    "t_of_max": 2525.26
+   },
+   {
+    "name": "CoeffCompBij.periodAlg_of_almostCoeff",
+    "dur_s": 26.344,
+    "end_s": 2408.921,
+    "start_s": 2382.5769999999998,
+    "pre": 1027.7,
+    "max": 2213.8,
+    "rise": 1186.1,
+    "post": 1011.9,
+    "t_of_max": 2407.95
+   },
+   {
+    "name": "hodgeTateMap_symbolClass",
+    "dur_s": 16.766,
+    "end_s": 2722.826,
+    "start_s": 2706.06,
+    "pre": 1080.7,
+    "max": 2094.7,
+    "rise": 1014.0,
+    "post": 1058.4,
+    "t_of_max": 2721.55
+   },
+   {
+    "name": "projSpace.exists_hodgeTateMap_pointClass_line",
+    "dur_s": 6.075,
+    "end_s": 2729.304,
+    "start_s": 2723.2290000000003,
+    "pre": 2077.0,
+    "max": 2077.1,
+    "rise": 0.1,
+    "post": 1208.8,
+    "t_of_max": 2723.8
+   },
+   {
+    "name": "Comparison.pull_hom_covariant",
+    "dur_s": 22.01,
+    "end_s": 2114.719,
+    "start_s": 2092.709,
+    "pre": 1074.1,
+    "max": 1819.5,
+    "rise": 745.4,
+    "post": 992.9,
+    "t_of_max": 2114.18
+   },
+   {
+    "name": "H.sigma_bijective",
+    "dur_s": 0.543,
+    "end_s": 2115.3,
+    "start_s": 2114.757,
+    "pre": 1805.7,
+    "max": 1808.1,
+    "rise": 2.5,
+    "post": 987.4,
+    "t_of_max": 2115.82
+   },
+   {
+    "name": "Space.isAutomorphic_realConv",
+    "dur_s": 41.46,
+    "end_s": 734.465,
+    "start_s": 693.005,
+    "pre": 792.2,
+    "max": 1755.2,
+    "rise": 963.0,
+    "post": 786.7,
+    "t_of_max": 733.1
+   },
+   {
+    "name": "Data.gridParam_interlace._proof_1_9",
+    "dur_s": 8.696,
+    "end_s": 3396.263,
+    "start_s": 3387.567,
+    "pre": 1117.6,
+    "max": 1718.3,
+    "rise": 600.7,
+    "post": 1082.6,
+    "t_of_max": 3396.07
+   }
+  ],
+  "top_by_rise": [
+   {
+    "name": "span_range_crysComparison_pull_eq_top",
+    "dur_s": 59.549,
+    "end_s": 2488.906,
+    "start_s": 2429.357,
+    "pre": 999.4,
+    "max": 3005.4,
+    "rise": 2006.0,
+    "post": 2758.0,
+    "t_of_max": 2486.19
+   },
+   {
+    "name": "CoeffCompBij.periodAlg_of_almostCoeff",
+    "dur_s": 26.344,
+    "end_s": 2408.921,
+    "start_s": 2382.5769999999998,
+    "pre": 1027.7,
+    "max": 2213.8,
+    "rise": 1186.1,
+    "post": 1011.9,
+    "t_of_max": 2407.95
+   },
+   {
+    "name": "hodgeTateMap_symbolClass",
+    "dur_s": 16.766,
+    "end_s": 2722.826,
+    "start_s": 2706.06,
+    "pre": 1080.7,
+    "max": 2094.7,
+    "rise": 1014.0,
+    "post": 1058.4,
+    "t_of_max": 2721.55
+   },
+   {
+    "name": "Space.isAutomorphic_realConv",
+    "dur_s": 41.46,
+    "end_s": 734.465,
+    "start_s": 693.005,
+    "pre": 792.2,
+    "max": 1755.2,
+    "rise": 963.0,
+    "post": 786.7,
+    "t_of_max": 733.1
+   },
+   {
+    "name": "hodgeTateMap_galois_twist",
+    "dur_s": 23.558,
+    "end_s": 2794.747,
+    "start_s": 2771.189,
+    "pre": 1366.2,
+    "max": 2319.8,
+    "rise": 953.5,
+    "post": 1060.1,
+    "t_of_max": 2792.94
+   },
+   {
+    "name": "Filling.IsFillingLevel.exists_intermediateGroup_lines",
+    "dur_s": 12.027,
+    "end_s": 1805.92,
+    "start_s": 1793.893,
+    "pre": 907.0,
+    "max": 1715.5,
+    "rise": 808.5,
+    "post": 950.9,
+    "t_of_max": 1805.67
+   },
+   {
+    "name": "ellAdicCohom.isCrystalline_and_linearFrob_rel",
+    "dur_s": 20.254,
+    "end_s": 2524.519,
+    "start_s": 2504.265,
+    "pre": 1491.6,
+    "max": 2289.2,
+    "rise": 797.7,
+    "post": 1016.9,
+    "t_of_max": 2523.12
+   },
+   {
+    "name": "Comparison.pull_hom_covariant",
+    "dur_s": 22.01,
+    "end_s": 2114.719,
+    "start_s": 2092.709,
+    "pre": 1074.1,
+    "max": 1819.5,
+    "rise": 745.4,
+    "post": 992.9,
+    "t_of_max": 2114.18
+   },
+   {
+    "name": "Data.le_jetExponent._proof_1_42",
+    "dur_s": 31.925,
+    "end_s": 1693.13,
+    "start_s": 1661.2050000000002,
+    "pre": 1030.3,
+    "max": 1674.4,
+    "rise": 644.1,
+    "post": 941.6,
+    "t_of_max": 1692.81
+   },
+   {
+    "name": "Data.hasGap_gridParam._proof_1_6",
+    "dur_s": 8.685,
+    "end_s": 645.664,
+    "start_s": 636.979,
+    "pre": 778.5,
+    "max": 1398.9,
+    "rise": 620.5,
+    "post": 1381.4,
+    "t_of_max": 645.66
+   },
+   {
+    "name": "Data.gridParam_interlace._proof_1_9",
+    "dur_s": 8.696,
+    "end_s": 3396.263,
+    "start_s": 3387.567,
+    "pre": 1117.6,
+    "max": 1718.3,
+    "rise": 600.7,
+    "post": 1082.6,
+    "t_of_max": 3396.07
+   },
+   {
+    "name": "hasCrysComparison_of_witt",
+    "dur_s": 8.607,
+    "end_s": 2424.107,
+    "start_s": 2415.5,
+    "pre": 1008.5,
+    "max": 1602.7,
+    "rise": 594.2,
+    "post": 1049.6,
+    "t_of_max": 2423.84
+   }
+  ],
+  "floor_60s": [
+   [
+    229,
+    459.4
+   ],
+   [
+    289,
+    550.7
+   ],
+   [
+    349,
+    609.7
+   ],
+   [
+    409,
+    665.3
+   ],
+   [
+    469,
+    698.9
+   ],
+   [
+    529,
+    725.0
+   ],
+   [
+    589,
+    751.8
+   ],
+   [
+    649,
+    784.3
+   ],
+   [
+    709,
+    786.7
+   ],
+   [
+    769,
+    791.8
+   ],
+   [
+    829,
+    801.2
+   ],
+   [
+    889,
+    817.6
+   ],
+   [
+    949,
+    818.4
+   ],
+   [
+    1009,
+    824.6
+   ],
+   [
+    1069,
+    840.2
+   ],
+   [
+    1129,
+    843.2
+   ],
+   [
+    1189,
+    845.3
+   ],
+   [
+    1249,
+    847.7
+   ],
+   [
+    1309,
+    858.8
+   ],
+   [
+    1369,
+    864.8
+   ],
+   [
+    1429,
+    868.5
+   ],
+   [
+    1489,
+    874.1
+   ],
+   [
+    1549,
+    887.3
+   ],
+   [
+    1609,
+    876.7
+   ],
+   [
+    1669,
+    886.4
+   ],
+   [
+    1729,
+    888.5
+   ],
+   [
+    1789,
+    897.2
+   ],
+   [
+    1849,
+    898.1
+   ],
+   [
+    1909,
+    919.5
+   ],
+   [
+    1969,
+    934.1
+   ],
+   [
+    2029,
+    946.0
+   ],
+   [
+    2089,
+    974.1
+   ],
+   [
+    2149,
+    980.3
+   ],
+   [
+    2209,
+    983.4
+   ],
+   [
+    2269,
+    990.7
+   ],
+   [
+    2329,
+    995.7
+   ],
+   [
+    2389,
+    995.4
+   ],
+   [
+    2449,
+    1002.4
+   ],
+   [
+    2509,
+    1001.3
+   ],
+   [
+    2569,
+    1001.5
+   ],
+   [
+    2629,
+    1014.5
+   ],
+   [
+    2689,
+    1020.4
+   ],
+   [
+    2749,
+    1019.8
+   ],
+   [
+    2809,
+    1019.8
+   ],
+   [
+    2869,
+    1027.4
+   ],
+   [
+    2929,
+    1035.2
+   ],
+   [
+    2989,
+    1038.8
+   ],
+   [
+    3049,
+    1043.7
+   ],
+   [
+    3109,
+    1049.2
+   ],
+   [
+    3169,
+    1060.1
+   ],
+   [
+    3229,
+    1061.9
+   ],
+   [
+    3289,
+    1065.9
+   ],
+   [
+    3349,
+    1070.2
+   ],
+   [
+    3409,
+    1073.2
+   ],
+   [
+    3469,
+    685.5
+   ],
+   [
+    3529,
+    683.5
+   ]
+  ],
+  "floor_before_peak_decl": 994.8,
+  "anon_at_peak_decl_start": 999.4,
+  "peak_decl": {
+   "name": "span_range_crysComparison_pull_eq_top",
+   "dur_s": 59.549,
+   "end_s": 2488.906,
+   "start_s": 2429.357
+  }
+ },
+ {
+  "label": "clean-p2 cap3072",
+  "wall_s": 2585.29,
+  "exit": 0,
+  "signal": null,
+  "cg_peak_anon_mib": 3010,
+  "pass1_end_s": 194.567,
+  "replay_end_s": 2583.348,
+  "postcheck_end_s": 2584.78,
+  "delta_max_s": 0.5099999999997635,
+  "n_slow": 1015,
+  "peak_t": 1690.33,
+  "peak_anon_mib": 3010.5,
+  "last_sample_t": 2585.09,
+  "last_sample_anon": 692.0,
+  "anon_at_pass1_end": 475.8,
+  "min_anon_first30s_pass2": 383.5,
+  "peak_anon_pass1": 623.0,
+  "peak_in_decl": "span_range_crysComparison_pull_eq_top",
+  "top_by_max": [
+   {
+    "name": "span_range_crysComparison_pull_eq_top",
+    "dur_s": 25.372,
+    "end_s": 1692.704,
+    "start_s": 1667.3319999999999,
+    "pre": 1175.2,
+    "max": 3010.5,
+    "rise": 1835.3,
+    "post": 1065.5,
+    "t_of_max": 1690.33
+   },
+   {
+    "name": "hodgeTateMap_galois_twist",
+    "dur_s": 20.243,
+    "end_s": 1950.363,
+    "start_s": 1930.1200000000001,
+    "pre": 1371.2,
+    "max": 2323.5,
+    "rise": 952.3,
+    "post": 1079.6,
+    "t_of_max": 1948.73
+   },
+   {
+    "name": "exists_hasHodgeTateWeight",
+    "dur_s": 6.841,
+    "end_s": 1957.375,
+    "start_s": 1950.534,
+    "pre": 2304.4,
+    "max": 2304.8,
+    "rise": 0.5,
+    "post": 1062.5,
+    "t_of_max": 1950.89
+   },
+   {
+    "name": "ellAdicCohom.isCrystalline_and_linearFrob_rel",
+    "dur_s": 16.945,
+    "end_s": 1723.492,
+    "start_s": 1706.547,
+    "pre": 1476.0,
+    "max": 2291.4,
+    "rise": 815.4,
+    "post": 1038.8,
+    "t_of_max": 1722.16
+   },
+   {
+    "name": "CoeffCompBij.periodAlg_of_almostCoeff",
+    "dur_s": 13.818,
+    "end_s": 1651.36,
+    "start_s": 1637.542,
+    "pre": 1115.1,
+    "max": 2217.0,
+    "rise": 1101.9,
+    "post": 996.9,
+    "t_of_max": 1650.27
+   },
+   {
+    "name": "hodgeTateMap_symbolClass",
+    "dur_s": 15.373,
+    "end_s": 1889.599,
+    "start_s": 1874.2259999999999,
+    "pre": 1080.4,
+    "max": 2099.4,
+    "rise": 1018.9,
+    "post": 1096.8,
+    "t_of_max": 1888.37
+   },
+   {
+    "name": "projSpace.exists_hodgeTateMap_pointClass_line",
+    "dur_s": 5.462,
+    "end_s": 1895.245,
+    "start_s": 1889.783,
+    "pre": 2081.3,
+    "max": 2081.8,
+    "rise": 0.5,
+    "post": 1404.8,
+    "t_of_max": 1890.21
+   },
+   {
+    "name": "Comparison.pull_hom_covariant",
+    "dur_s": 11.637,
+    "end_s": 1401.176,
+    "start_s": 1389.539,
+    "pre": 1077.7,
+    "max": 1817.7,
+    "rise": 740.0,
+    "post": 992.1,
+    "t_of_max": 1400.35
+   },
+   {
+    "name": "H.sigma_bijective",
+    "dur_s": 0.501,
+    "end_s": 1401.694,
+    "start_s": 1401.193,
+    "pre": 1812.2,
+    "max": 1808.4,
+    "rise": -3.8,
+    "post": 986.6,
+    "t_of_max": 1401.89
+   },
+   {
+    "name": "Space.isAutomorphic_realConv",
+    "dur_s": 29.137,
+    "end_s": 653.092,
+    "start_s": 623.9549999999999,
+    "pre": 793.7,
+    "max": 1757.3,
+    "rise": 963.5,
+    "post": 1737.6,
+    "t_of_max": 652.01
+   },
+   {
+    "name": "IsMatch.swap._proof_1_2",
+    "dur_s": 0.552,
+    "end_s": 653.993,
+    "start_s": 653.441,
+    "pre": 1737.1,
+    "max": 1737.6,
+    "rise": 0.5,
+    "post": 840.0,
+    "t_of_max": 653.96
+   },
+   {
+    "name": "Data.gridParam_interlace._proof_1_9",
+    "dur_s": 7.878,
+    "end_s": 2468.692,
+    "start_s": 2460.814,
+    "pre": 1077.0,
+    "max": 1720.1,
+    "rise": 643.1,
+    "post": 1707.1,
+    "t_of_max": 2468.38
+   }
+  ],
+  "top_by_rise": [
+   {
+    "name": "span_range_crysComparison_pull_eq_top",
+    "dur_s": 25.372,
+    "end_s": 1692.704,
+    "start_s": 1667.3319999999999,
+    "pre": 1175.2,
+    "max": 3010.5,
+    "rise": 1835.3,
+    "post": 1065.5,
+    "t_of_max": 1690.33
+   },
+   {
+    "name": "CoeffCompBij.periodAlg_of_almostCoeff",
+    "dur_s": 13.818,
+    "end_s": 1651.36,
+    "start_s": 1637.542,
+    "pre": 1115.1,
+    "max": 2217.0,
+    "rise": 1101.9,
+    "post": 996.9,
+    "t_of_max": 1650.27
+   },
+   {
+    "name": "hodgeTateMap_symbolClass",
+    "dur_s": 15.373,
+    "end_s": 1889.599,
+    "start_s": 1874.2259999999999,
+    "pre": 1080.4,
+    "max": 2099.4,
+    "rise": 1018.9,
+    "post": 1096.8,
+    "t_of_max": 1888.37
+   },
+   {
+    "name": "Space.isAutomorphic_realConv",
+    "dur_s": 29.137,
+    "end_s": 653.092,
+    "start_s": 623.9549999999999,
+    "pre": 793.7,
+    "max": 1757.3,
+    "rise": 963.5,
+    "post": 1737.6,
+    "t_of_max": 652.01
+   },
+   {
+    "name": "hodgeTateMap_galois_twist",
+    "dur_s": 20.243,
+    "end_s": 1950.363,
+    "start_s": 1930.1200000000001,
+    "pre": 1371.2,
+    "max": 2323.5,
+    "rise": 952.3,
+    "post": 1079.6,
+    "t_of_max": 1948.73
+   },
+   {
+    "name": "ellAdicCohom.isCrystalline_and_linearFrob_rel",
+    "dur_s": 16.945,
+    "end_s": 1723.492,
+    "start_s": 1706.547,
+    "pre": 1476.0,
+    "max": 2291.4,
+    "rise": 815.4,
+    "post": 1038.8,
+    "t_of_max": 1722.16
+   },
+   {
+    "name": "Filling.IsFillingLevel.exists_intermediateGroup_lines",
+    "dur_s": 7.591,
+    "end_s": 1127.732,
+    "start_s": 1120.141,
+    "pre": 905.0,
+    "max": 1714.7,
+    "rise": 809.8,
+    "post": 1681.7,
+    "t_of_max": 1127.19
+   },
+   {
+    "name": "Comparison.pull_hom_covariant",
+    "dur_s": 11.637,
+    "end_s": 1401.176,
+    "start_s": 1389.539,
+    "pre": 1077.7,
+    "max": 1817.7,
+    "rise": 740.0,
+    "post": 992.1,
+    "t_of_max": 1400.35
+   },
+   {
+    "name": "Data.le_jetExponent._proof_1_42",
+    "dur_s": 9.031,
+    "end_s": 1035.343,
+    "start_s": 1026.3120000000001,
+    "pre": 1026.2,
+    "max": 1670.7,
+    "rise": 644.5,
+    "post": 1611.2,
+    "t_of_max": 1034.81
+   },
+   {
+    "name": "Data.gridParam_interlace._proof_1_9",
+    "dur_s": 7.878,
+    "end_s": 2468.692,
+    "start_s": 2460.814,
+    "pre": 1077.0,
+    "max": 1720.1,
+    "rise": 643.1,
+    "post": 1707.1,
+    "t_of_max": 2468.38
+   },
+   {
+    "name": "Data.hasGap_gridParam._proof_1_6",
+    "dur_s": 6.92,
+    "end_s": 582.067,
+    "start_s": 575.147,
+    "pre": 774.5,
+    "max": 1397.0,
+    "rise": 622.6,
+    "post": 941.6,
+    "t_of_max": 581.8
+   },
+   {
+    "name": "hasCrysComparison_of_witt",
+    "dur_s": 7.544,
+    "end_s": 1663.405,
+    "start_s": 1655.8609999999999,
+    "pre": 1004.7,
+    "max": 1602.9,
+    "rise": 598.1,
+    "post": 1083.0,
+    "t_of_max": 1663.05
+   }
+  ],
+  "floor_60s": [
+   [
+    225,
+    474.7
+   ],
+   [
+    285,
+    567.8
+   ],
+   [
+    345,
+    624.2
+   ],
+   [
+    405,
+    673.3
+   ],
+   [
+    465,
+    714.9
+   ],
+   [
+    525,
+    741.1
+   ],
+   [
+    585,
+    781.4
+   ],
+   [
+    645,
+    785.0
+   ],
+   [
+    705,
+    800.4
+   ],
+   [
+    765,
+    816.6
+   ],
+   [
+    825,
+    840.1
+   ],
+   [
+    885,
+    855.7
+   ],
+   [
+    945,
+    864.3
+   ],
+   [
+    1005,
+    872.2
+   ],
+   [
+    1065,
+    886.3
+   ],
+   [
+    1125,
+    897.1
+   ],
+   [
+    1185,
+    900.5
+   ],
+   [
+    1245,
+    925.3
+   ],
+   [
+    1305,
+    942.8
+   ],
+   [
+    1365,
+    973.3
+   ],
+   [
+    1425,
+    978.8
+   ],
+   [
+    1485,
+    990.7
+   ],
+   [
+    1545,
+    987.7
+   ],
+   [
+    1605,
+    994.3
+   ],
+   [
+    1665,
+    998.7
+   ],
+   [
+    1725,
+    1004.4
+   ],
+   [
+    1785,
+    1009.0
+   ],
+   [
+    1845,
+    1025.8
+   ],
+   [
+    1905,
+    1022.3
+   ],
+   [
+    1965,
+    1022.5
+   ],
+   [
+    2025,
+    1029.2
+   ],
+   [
+    2085,
+    1038.3
+   ],
+   [
+    2145,
+    1045.2
+   ],
+   [
+    2205,
+    1051.0
+   ],
+   [
+    2265,
+    1061.5
+   ],
+   [
+    2325,
+    1063.9
+   ],
+   [
+    2385,
+    1068.1
+   ],
+   [
+    2445,
+    1072.1
+   ],
+   [
+    2505,
+    1074.9
+   ],
+   [
+    2565,
+    692.0
+   ]
+  ],
+  "floor_before_peak_decl": 987.7,
+  "anon_at_peak_decl_start": 1175.2,
+  "peak_decl": {
+   "name": "span_range_crysComparison_pull_eq_top",
+   "dur_s": 25.372,
+   "end_s": 1692.704,
+   "start_s": 1667.3319999999999
+  }
+ },
+ {
+  "label": "lad-p2 cap2800 OOM",
+  "wall_s": 1740.56,
+  "exit": null,
+  "signal": 9,
+  "cg_peak_anon_mib": 2790,
+  "pass1_end_s": 184.636,
+  "replay_end_s": null,
+  "postcheck_end_s": null,
+  "delta_max_s": null,
+  "n_slow": 539,
+  "peak_t": 1740.35,
+  "peak_anon_mib": 2790.4,
+  "last_sample_t": 1740.35,
+  "last_sample_anon": 2790.4,
+  "anon_at_pass1_end": 474.0,
+  "min_anon_first30s_pass2": 382.9,
+  "peak_anon_pass1": 607.7,
+  "peak_in_decl": null,
+  "top_by_max": [
+   {
+    "name": "CoeffCompBij.periodAlg_of_almostCoeff",
+    "dur_s": 14.365,
+    "end_s": 1704.657,
+    "start_s": 1690.292,
+    "pre": 1093.9,
+    "max": 2218.9,
+    "rise": 1125.0,
+    "post": 1787.8,
+    "t_of_max": 1703.88
+   },
+   {
+    "name": "Comparison.pull_hom_covariant",
+    "dur_s": 11.982,
+    "end_s": 1454.531,
+    "start_s": 1442.549,
+    "pre": 1054.6,
+    "max": 1816.8,
+    "rise": 762.2,
+    "post": 1808.7,
+    "t_of_max": 1453.84
+   },
+   {
+    "name": "H.sigma_bijective",
+    "dur_s": 0.52,
+    "end_s": 1455.068,
+    "start_s": 1454.548,
+    "pre": 1816.8,
+    "max": 1805.8,
+    "rise": -10.9,
+    "post": 991.4,
+    "t_of_max": 1454.86
+   },
+   {
+    "name": "Space.isAutomorphic_realConv",
+    "dur_s": 31.619,
+    "end_s": 667.936,
+    "start_s": 636.317,
+    "pre": 798.8,
+    "max": 1764.6,
+    "rise": 965.8,
+    "post": 1745.9,
+    "t_of_max": 667.11
+   },
+   {
+    "name": "IsMatch.swap._proof_1_2",
+    "dur_s": 0.544,
+    "end_s": 668.932,
+    "start_s": 668.388,
+    "pre": 1764.6,
+    "max": 1745.9,
+    "rise": -18.7,
+    "post": 849.2,
+    "t_of_max": 669.16
+   },
+   {
+    "name": "Filling.IsFillingLevel.exists_intermediateGroup_lines",
+    "dur_s": 7.838,
+    "end_s": 1171.44,
+    "start_s": 1163.602,
+    "pre": 905.1,
+    "max": 1717.2,
+    "rise": 812.1,
+    "post": 1688.4,
+    "t_of_max": 1171.2
+   },
+   {
+    "name": "Filling.IsFillingLevel.exists_finite_sieveSystem",
+    "dur_s": 0.601,
+    "end_s": 1172.174,
+    "start_s": 1171.5729999999999,
+    "pre": 1717.2,
+    "max": 1717.2,
+    "rise": 0.0,
+    "post": 939.6,
+    "t_of_max": 1171.92
+   },
+   {
+    "name": "Filling.IsFillingLevel.sum_blocks_le_topKernel._proof_1_3",
+    "dur_s": 0.43,
+    "end_s": 1172.624,
+    "start_s": 1172.194,
+    "pre": 1684.6,
+    "max": 1688.8,
+    "rise": 4.2,
+    "post": 950.3,
+    "t_of_max": 1172.84
+   },
+   {
+    "name": "Data.le_jetExponent._proof_1_42",
+    "dur_s": 9.36,
+    "end_s": 1072.647,
+    "start_s": 1063.287,
+    "pre": 1032.5,
+    "max": 1681.2,
+    "rise": 648.7,
+    "post": 1633.8,
+    "t_of_max": 1072.41
+   },
+   {
+    "name": "hasCrysComparison_of_etale",
+    "dur_s": 0.671,
+    "end_s": 1716.997,
+    "start_s": 1716.326,
+    "pre": 1599.8,
+    "max": 1599.9,
+    "rise": 0.1,
+    "post": 1037.8,
+    "t_of_max": 1716.98
+   },
+   {
+    "name": "hasCrysComparison_of_witt",
+    "dur_s": 7.122,
+    "end_s": 1716.197,
+    "start_s": 1709.0749999999998,
+    "pre": 1004.4,
+    "max": 1599.8,
+    "rise": 595.3,
+    "post": 1052.7,
+    "t_of_max": 1716.26
+   },
+   {
+    "name": "IdealFamily.exists_move_kernel",
+    "dur_s": 9.791,
+    "end_s": 1656.229,
+    "start_s": 1646.438,
+    "pre": 1000.3,
+    "max": 1599.6,
+    "rise": 599.3,
+    "post": 1598.4,
+    "t_of_max": 1656.13
+   }
+  ],
+  "top_by_rise": [
+   {
+    "name": "CoeffCompBij.periodAlg_of_almostCoeff",
+    "dur_s": 14.365,
+    "end_s": 1704.657,
+    "start_s": 1690.292,
+    "pre": 1093.9,
+    "max": 2218.9,
+    "rise": 1125.0,
+    "post": 1787.8,
+    "t_of_max": 1703.88
+   },
+   {
+    "name": "Space.isAutomorphic_realConv",
+    "dur_s": 31.619,
+    "end_s": 667.936,
+    "start_s": 636.317,
+    "pre": 798.8,
+    "max": 1764.6,
+    "rise": 965.8,
+    "post": 1745.9,
+    "t_of_max": 667.11
+   },
+   {
+    "name": "Filling.IsFillingLevel.exists_intermediateGroup_lines",
+    "dur_s": 7.838,
+    "end_s": 1171.44,
+    "start_s": 1163.602,
+    "pre": 905.1,
+    "max": 1717.2,
+    "rise": 812.1,
+    "post": 1688.4,
+    "t_of_max": 1171.2
+   },
+   {
+    "name": "Comparison.pull_hom_covariant",
+    "dur_s": 11.982,
+    "end_s": 1454.531,
+    "start_s": 1442.549,
+    "pre": 1054.6,
+    "max": 1816.8,
+    "rise": 762.2,
+    "post": 1808.7,
+    "t_of_max": 1453.84
+   },
+   {
+    "name": "Data.le_jetExponent._proof_1_42",
+    "dur_s": 9.36,
+    "end_s": 1072.647,
+    "start_s": 1063.287,
+    "pre": 1032.5,
+    "max": 1681.2,
+    "rise": 648.7,
+    "post": 1633.8,
+    "t_of_max": 1072.41
+   },
+   {
+    "name": "Data.hasGap_gridParam._proof_1_6",
+    "dur_s": 7.49,
+    "end_s": 590.983,
+    "start_s": 583.4929999999999,
+    "pre": 780.6,
+    "max": 1405.7,
+    "rise": 625.1,
+    "post": 1219.0,
+    "t_of_max": 591.06
+   },
+   {
+    "name": "IdealFamily.exists_move_kernel",
+    "dur_s": 9.791,
+    "end_s": 1656.229,
+    "start_s": 1646.438,
+    "pre": 1000.3,
+    "max": 1599.6,
+    "rise": 599.3,
+    "post": 1598.4,
+    "t_of_max": 1656.13
+   },
+   {
+    "name": "hasCrysComparison_of_witt",
+    "dur_s": 7.122,
+    "end_s": 1716.197,
+    "start_s": 1709.0749999999998,
+    "pre": 1004.4,
+    "max": 1599.8,
+    "rise": 595.3,
+    "post": 1052.7,
+    "t_of_max": 1716.26
+   },
+   {
+    "name": "continuousUpTo_locConstCoeff",
+    "dur_s": 8.498,
+    "end_s": 1498.035,
+    "start_s": 1489.537,
+    "pre": 1050.9,
+    "max": 1591.9,
+    "rise": 541.1,
+    "post": 1570.2,
+    "t_of_max": 1497.8
+   },
+   {
+    "name": "exists_tensor_class",
+    "dur_s": 7.189,
+    "end_s": 1523.321,
+    "start_s": 1516.1319999999998,
+    "pre": 1024.2,
+    "max": 1489.5,
+    "rise": 465.2,
+    "post": 1479.8,
+    "t_of_max": 1523.32
+   },
+   {
+    "name": "exists_mul_mem_integralAbove",
+    "dur_s": 28.622,
+    "end_s": 1040.23,
+    "start_s": 1011.6080000000001,
+    "pre": 882.3,
+    "max": 1336.4,
+    "rise": 454.1,
+    "post": 1237.5,
+    "t_of_max": 1040.08
+   },
+   {
+    "name": "Data.exists_isSteep._proof_1_14",
+    "dur_s": 5.401,
+    "end_s": 743.825,
+    "start_s": 738.4240000000001,
+    "pre": 833.2,
+    "max": 1282.1,
+    "rise": 448.9,
+    "post": 1122.9,
+    "t_of_max": 744.03
+   }
+  ],
+  "floor_60s": [
+   [
+    215,
+    469.7
+   ],
+   [
+    275,
+    560.7
+   ],
+   [
+    335,
+    617.0
+   ],
+   [
+    395,
+    671.8
+   ],
+   [
+    455,
+    710.7
+   ],
+   [
+    515,
+    736.0
+   ],
+   [
+    575,
+    769.6
+   ],
+   [
+    635,
+    793.2
+   ],
+   [
+    695,
+    799.7
+   ],
+   [
+    755,
+    822.8
+   ],
+   [
+    815,
+    826.9
+   ],
+   [
+    875,
+    848.6
+   ],
+   [
+    935,
+    866.1
+   ],
+   [
+    995,
+    876.8
+   ],
+   [
+    1055,
+    888.7
+   ],
+   [
+    1115,
+    892.1
+   ],
+   [
+    1175,
+    899.0
+   ],
+   [
+    1235,
+    904.0
+   ],
+   [
+    1295,
+    928.8
+   ],
+   [
+    1355,
+    946.1
+   ],
+   [
+    1415,
+    973.9
+   ],
+   [
+    1475,
+    979.8
+   ],
+   [
+    1535,
+    983.2
+   ],
+   [
+    1595,
+    993.3
+   ],
+   [
+    1655,
+    996.6
+   ],
+   [
+    1715,
+    1009.9
+   ]
+  ],
+  "last_completed_slow_decl": {
+   "name": "hasCrysComparison_chart",
+   "dur_s": 2.278,
+   "end_s": 1719.473,
+   "start_s": 1717.195
+  },
+  "seconds_from_last_slow_end_to_kill": 20.88,
+  "anon_slope_last5s_mib_per_s": 72.1,
+  "anon_at_last_slow_end": 1160.0,
+  "file_at_kill_mib": 0.0,
+  "next_slow_decl_in_passing_runs": {
+   "full-p2-r1 cap4500": {
+    "name": "span_range_crysComparison_pull_eq_top",
+    "dur_s": 27.025,
+    "gap_from_prev_end_s": 27.612
+   },
+   "s2a-p2 cap4500": {
+    "name": "span_range_crysComparison_pull_eq_top",
+    "dur_s": 29.248,
+    "gap_from_prev_end_s": 29.794
+   },
+   "s2b-p2 cap4500": {
+    "name": "span_range_crysComparison_pull_eq_top",
+    "dur_s": 30.246,
+    "gap_from_prev_end_s": 30.906
+   },
+   "lad-p2 cap3584": {
+    "name": "span_range_crysComparison_pull_eq_top",
+    "dur_s": 30.186,
+    "gap_from_prev_end_s": 30.752
+   },
+   "lad-p2 cap3072 (host loaded)": {
+    "name": "span_range_crysComparison_pull_eq_top",
+    "dur_s": 59.549,
+    "gap_from_prev_end_s": 60.578
+   },
+   "clean-p2 cap3072": {
+    "name": "span_range_crysComparison_pull_eq_top",
+    "dur_s": 25.372,
+    "gap_from_prev_end_s": 25.957
+   }
+  }
+ },
+ {
+  "label": "lad-p2 cap2560 OOM",
+  "wall_s": 1734.7,
+  "exit": null,
+  "signal": 9,
+  "cg_peak_anon_mib": 2554,
+  "pass1_end_s": 181.762,
+  "replay_end_s": null,
+  "postcheck_end_s": null,
+  "delta_max_s": null,
+  "n_slow": 540,
+  "peak_t": 1734.5,
+  "peak_anon_mib": 2553.7,
+  "last_sample_t": 1734.5,
+  "last_sample_anon": 2553.7,
+  "anon_at_pass1_end": 476.0,
+  "min_anon_first30s_pass2": 384.3,
+  "peak_anon_pass1": 624.1,
+  "peak_in_decl": null,
+  "top_by_max": [
+   {
+    "name": "CoeffCompBij.periodAlg_of_almostCoeff",
+    "dur_s": 14.287,
+    "end_s": 1700.143,
+    "start_s": 1685.856,
+    "pre": 1107.6,
+    "max": 2220.6,
+    "rise": 1113.0,
+    "post": 1027.5,
+    "t_of_max": 1699.39
+   },
+   {
+    "name": "Comparison.pull_hom_covariant",
+    "dur_s": 11.804,
+    "end_s": 1441.684,
+    "start_s": 1429.8799999999999,
+    "pre": 1062.9,
+    "max": 1820.4,
+    "rise": 757.5,
+    "post": 1808.5,
+    "t_of_max": 1441.16
+   },
+   {
+    "name": "H.sigma_bijective",
+    "dur_s": 0.512,
+    "end_s": 1442.215,
+    "start_s": 1441.703,
+    "pre": 1820.4,
+    "max": 1807.0,
+    "rise": -13.3,
+    "post": 989.0,
+    "t_of_max": 1442.49
+   },
+   {
+    "name": "Space.isAutomorphic_realConv",
+    "dur_s": 30.396,
+    "end_s": 655.712,
+    "start_s": 625.316,
+    "pre": 825.5,
+    "max": 1764.0,
+    "rise": 938.5,
+    "post": 1748.1,
+    "t_of_max": 654.84
+   },
+   {
+    "name": "IsMatch.swap._proof_1_2",
+    "dur_s": 0.493,
+    "end_s": 656.556,
+    "start_s": 656.063,
+    "pre": 1764.0,
+    "max": 1745.6,
+    "rise": -18.3,
+    "post": 796.7,
+    "t_of_max": 656.79
+   },
+   {
+    "name": "Filling.IsFillingLevel.exists_intermediateGroup_lines",
+    "dur_s": 7.996,
+    "end_s": 1149.027,
+    "start_s": 1141.031,
+    "pre": 912.5,
+    "max": 1719.2,
+    "rise": 806.6,
+    "post": 1708.9,
+    "t_of_max": 1148.89
+   },
+   {
+    "name": "Filling.IsFillingLevel.exists_finite_sieveSystem",
+    "dur_s": 0.613,
+    "end_s": 1149.733,
+    "start_s": 1149.12,
+    "pre": 1719.2,
+    "max": 1710.7,
+    "rise": -8.5,
+    "post": 944.0,
+    "t_of_max": 1149.5
+   },
+   {
+    "name": "Filling.IsFillingLevel.sum_blocks_le_topKernel._proof_1_3",
+    "dur_s": 0.436,
+    "end_s": 1150.187,
+    "start_s": 1149.751,
+    "pre": 1704.3,
+    "max": 1709.2,
+    "rise": 4.9,
+    "post": 954.6,
+    "t_of_max": 1150.42
+   },
+   {
+    "name": "Data.le_jetExponent._proof_1_42",
+    "dur_s": 9.345,
+    "end_s": 1052.212,
+    "start_s": 1042.867,
+    "pre": 1028.5,
+    "max": 1680.4,
+    "rise": 651.9,
+    "post": 1581.4,
+    "t_of_max": 1051.99
+   },
+   {
+    "name": "hasCrysComparison_of_witt",
+    "dur_s": 7.345,
+    "end_s": 1712.303,
+    "start_s": 1704.958,
+    "pre": 1156.4,
+    "max": 1601.8,
+    "rise": 445.4,
+    "post": 1595.0,
+    "t_of_max": 1712.26
+   },
+   {
+    "name": "IdealFamily.exists_move_kernel",
+    "dur_s": 10.39,
+    "end_s": 1649.763,
+    "start_s": 1639.3729999999998,
+    "pre": 1098.6,
+    "max": 1600.7,
+    "rise": 502.1,
+    "post": 1041.2,
+    "t_of_max": 1649.73
+   },
+   {
+    "name": "ComparedTheory.isGood_of_integrate_params",
+    "dur_s": 2.013,
+    "end_s": 1651.867,
+    "start_s": 1649.854,
+    "pre": 1600.7,
+    "max": 1599.1,
+    "rise": -1.7,
+    "post": 1040.8,
+    "t_of_max": 1650.96
+   }
+  ],
+  "top_by_rise": [
+   {
+    "name": "CoeffCompBij.periodAlg_of_almostCoeff",
+    "dur_s": 14.287,
+    "end_s": 1700.143,
+    "start_s": 1685.856,
+    "pre": 1107.6,
+    "max": 2220.6,
+    "rise": 1113.0,
+    "post": 1027.5,
+    "t_of_max": 1699.39
+   },
+   {
+    "name": "Space.isAutomorphic_realConv",
+    "dur_s": 30.396,
+    "end_s": 655.712,
+    "start_s": 625.316,
+    "pre": 825.5,
+    "max": 1764.0,
+    "rise": 938.5,
+    "post": 1748.1,
+    "t_of_max": 654.84
+   },
+   {
+    "name": "Filling.IsFillingLevel.exists_intermediateGroup_lines",
+    "dur_s": 7.996,
+    "end_s": 1149.027,
+    "start_s": 1141.031,
+    "pre": 912.5,
+    "max": 1719.2,
+    "rise": 806.6,
+    "post": 1708.9,
+    "t_of_max": 1148.89
+   },
+   {
+    "name": "Comparison.pull_hom_covariant",
+    "dur_s": 11.804,
+    "end_s": 1441.684,
+    "start_s": 1429.8799999999999,
+    "pre": 1062.9,
+    "max": 1820.4,
+    "rise": 757.5,
+    "post": 1808.5,
+    "t_of_max": 1441.16
+   },
+   {
+    "name": "Data.le_jetExponent._proof_1_42",
+    "dur_s": 9.345,
+    "end_s": 1052.212,
+    "start_s": 1042.867,
+    "pre": 1028.5,
+    "max": 1680.4,
+    "rise": 651.9,
+    "post": 1581.4,
+    "t_of_max": 1051.99
+   },
+   {
+    "name": "Data.hasGap_gridParam._proof_1_6",
+    "dur_s": 7.408,
+    "end_s": 581.814,
+    "start_s": 574.406,
+    "pre": 814.9,
+    "max": 1406.8,
+    "rise": 591.9,
+    "post": 1389.2,
+    "t_of_max": 581.83
+   },
+   {
+    "name": "continuousUpTo_locConstCoeff",
+    "dur_s": 8.375,
+    "end_s": 1485.905,
+    "start_s": 1477.53,
+    "pre": 1057.1,
+    "max": 1592.6,
+    "rise": 535.6,
+    "post": 1585.8,
+    "t_of_max": 1485.73
+   },
+   {
+    "name": "IdealFamily.exists_move_kernel",
+    "dur_s": 10.39,
+    "end_s": 1649.763,
+    "start_s": 1639.3729999999998,
+    "pre": 1098.6,
+    "max": 1600.7,
+    "rise": 502.1,
+    "post": 1041.2,
+    "t_of_max": 1649.73
+   },
+   {
+    "name": "Comparison.pull_id_eq_push",
+    "dur_s": 6.586,
+    "end_s": 1450.197,
+    "start_s": 1443.6109999999999,
+    "pre": 989.6,
+    "max": 1439.8,
+    "rise": 450.2,
+    "post": 1431.1,
+    "t_of_max": 1450.27
+   },
+   {
+    "name": "exists_mul_mem_integralAbove",
+    "dur_s": 28.418,
+    "end_s": 1019.917,
+    "start_s": 991.499,
+    "pre": 887.6,
+    "max": 1337.5,
+    "rise": 449.9,
+    "post": 1239.1,
+    "t_of_max": 1019.84
+   },
+   {
+    "name": "Data.exists_isSteep._proof_1_14",
+    "dur_s": 5.434,
+    "end_s": 730.102,
+    "start_s": 724.668,
+    "pre": 833.6,
+    "max": 1282.0,
+    "rise": 448.4,
+    "post": 1124.4,
+    "t_of_max": 730.39
+   },
+   {
+    "name": "hasCrysComparison_of_witt",
+    "dur_s": 7.345,
+    "end_s": 1712.303,
+    "start_s": 1704.958,
+    "pre": 1156.4,
+    "max": 1601.8,
+    "rise": 445.4,
+    "post": 1595.0,
+    "t_of_max": 1712.26
+   }
+  ],
+  "floor_60s": [
+   [
+    212,
+    473.6
+   ],
+   [
+    272,
+    570.7
+   ],
+   [
+    332,
+    617.3
+   ],
+   [
+    392,
+    673.5
+   ],
+   [
+    452,
+    711.3
+   ],
+   [
+    512,
+    739.6
+   ],
+   [
+    572,
+    790.7
+   ],
+   [
+    632,
+    795.0
+   ],
+   [
+    692,
+    807.1
+   ],
+   [
+    752,
+    825.9
+   ],
+   [
+    812,
+    832.6
+   ],
+   [
+    872,
+    849.6
+   ],
+   [
+    932,
+    872.1
+   ],
+   [
+    992,
+    880.4
+   ],
+   [
+    1052,
+    889.8
+   ],
+   [
+    1112,
+    893.9
+   ],
+   [
+    1172,
+    899.8
+   ],
+   [
+    1232,
+    916.8
+   ],
+   [
+    1292,
+    934.4
+   ],
+   [
+    1352,
+    948.3
+   ],
+   [
+    1412,
+    972.8
+   ],
+   [
+    1472,
+    979.1
+   ],
+   [
+    1532,
+    984.5
+   ],
+   [
+    1592,
+    992.6
+   ],
+   [
+    1652,
+    999.9
+   ],
+   [
+    1712,
+    1011.2
+   ]
+  ],
+  "last_completed_slow_decl": {
+   "name": "hasCrysComparison_chart",
+   "dur_s": 2.433,
+   "end_s": 1715.757,
+   "start_s": 1713.324
+  },
+  "seconds_from_last_slow_end_to_kill": 18.74,
+  "anon_slope_last5s_mib_per_s": 67.8,
+  "anon_at_last_slow_end": 1172.8,
+  "file_at_kill_mib": 0.0,
+  "next_slow_decl_in_passing_runs": {
+   "full-p2-r1 cap4500": {
+    "name": "span_range_crysComparison_pull_eq_top",
+    "dur_s": 27.025,
+    "gap_from_prev_end_s": 27.612
+   },
+   "s2a-p2 cap4500": {
+    "name": "span_range_crysComparison_pull_eq_top",
+    "dur_s": 29.248,
+    "gap_from_prev_end_s": 29.794
+   },
+   "s2b-p2 cap4500": {
+    "name": "span_range_crysComparison_pull_eq_top",
+    "dur_s": 30.246,
+    "gap_from_prev_end_s": 30.906
+   },
+   "lad-p2 cap3584": {
+    "name": "span_range_crysComparison_pull_eq_top",
+    "dur_s": 30.186,
+    "gap_from_prev_end_s": 30.752
+   },
+   "lad-p2 cap3072 (host loaded)": {
+    "name": "span_range_crysComparison_pull_eq_top",
+    "dur_s": 59.549,
+    "gap_from_prev_end_s": 60.578
+   },
+   "clean-p2 cap3072": {
+    "name": "span_range_crysComparison_pull_eq_top",
+    "dur_s": 25.372,
+    "gap_from_prev_end_s": 25.957
+   }
+  }
+ },
+ {
+  "label": "prefix-1G p2 cap4500",
+  "wall_s": 299.48,
+  "exit": 0,
+  "signal": null,
+  "cg_peak_anon_mib": 479,
+  "pass1_end_s": 33.687,
+  "replay_end_s": 298.801,
+  "postcheck_end_s": 299.332,
+  "delta_max_s": 0.14800000000002456,
+  "n_slow": 15,
+  "peak_t": 263.63,
+  "peak_anon_mib": 479.0,
+  "last_sample_t": 299.28,
+  "last_sample_anon": 382.0,
+  "anon_at_pass1_end": 144.1,
+  "min_anon_first30s_pass2": 101.4,
+  "peak_anon_pass1": 200.1,
+  "peak_in_decl": "groupCohomologyIsoExt",
+  "top_by_max": [
+   {
+    "name": "groupCohomologyIsoExt",
+    "dur_s": 1.685,
+    "end_s": 263.727,
+    "start_s": 262.042,
+    "pre": 408.9,
+    "max": 479.0,
+    "rise": 70.1,
+    "post": 422.7,
+    "t_of_max": 263.63
+   },
+   {
+    "name": "groupCohomologyIso",
+    "dur_s": 0.786,
+    "end_s": 264.514,
+    "start_s": 263.728,
+    "pre": 479.0,
+    "max": 479.0,
+    "rise": 0.0,
+    "post": 373.3,
+    "t_of_max": 263.84
+   },
+   {
+    "name": "Rep.barResolution.extIso",
+    "dur_s": 0.808,
+    "end_s": 262.04,
+    "start_s": 261.232,
+    "pre": 371.4,
+    "max": 420.9,
+    "rise": 49.5,
+    "post": 432.6,
+    "t_of_max": 262.09
+   },
+   {
+    "name": "albert_brauer_hasse_noether",
+    "dur_s": 0.448,
+    "end_s": 291.134,
+    "start_s": 290.68600000000004,
+    "pre": 372.5,
+    "max": 420.3,
+    "rise": 47.8,
+    "post": 390.8,
+    "t_of_max": 291.19
+   },
+   {
+    "name": "IsHeckeOfType.exists_analyticAt_one_eulerProd",
+    "dur_s": 0.453,
+    "end_s": 289.744,
+    "start_s": 289.29100000000005,
+    "pre": 384.2,
+    "max": 416.4,
+    "rise": 32.2,
+    "post": 380.0,
+    "t_of_max": 289.76
+   },
+   {
+    "name": "IsPlaceOver.localArtin_adeleNorm",
+    "dur_s": 0.38,
+    "end_s": 267.65,
+    "start_s": 267.27,
+    "pre": 382.4,
+    "max": 409.4,
+    "rise": 27.0,
+    "post": 367.1,
+    "t_of_max": 267.63
+   },
+   {
+    "name": "exists_abs_sub_thetaSum_le",
+    "dur_s": 0.456,
+    "end_s": 287.116,
+    "start_s": 286.65999999999997,
+    "pre": 373.5,
+    "max": 407.3,
+    "rise": 33.8,
+    "post": 370.1,
+    "t_of_max": 287.09
+   },
+   {
+    "name": "IsPlaceOver.localArtin_tame_symbol",
+    "dur_s": 0.371,
+    "end_s": 270.067,
+    "start_s": 269.696,
+    "pre": 402.4,
+    "max": 406.0,
+    "rise": 3.7,
+    "post": 372.6,
+    "t_of_max": 269.89
+   },
+   {
+    "name": "exists_eq_principalIdele_mul_norm",
+    "dur_s": 0.314,
+    "end_s": 294.201,
+    "start_s": 293.887,
+    "pre": 373.8,
+    "max": 401.7,
+    "rise": 28.0,
+    "post": 404.3,
+    "t_of_max": 294.27
+   },
+   {
+    "name": "cupProduct._proof_10",
+    "dur_s": 0.611,
+    "end_s": 269.308,
+    "start_s": 268.697,
+    "pre": 366.6,
+    "max": 400.5,
+    "rise": 33.9,
+    "post": 365.6,
+    "t_of_max": 269.38
+   },
+   {
+    "name": "QZChar.cyclicClass_spec",
+    "dur_s": 0.442,
+    "end_s": 221.99,
+    "start_s": 221.548,
+    "pre": 353.2,
+    "max": 392.6,
+    "rise": 39.4,
+    "post": 347.9,
+    "t_of_max": 222.04
+   },
+   {
+    "name": "artin_reciprocity",
+    "dur_s": 0.252,
+    "end_s": 291.485,
+    "start_s": 291.233,
+    "pre": 415.4,
+    "max": 389.0,
+    "rise": -26.4,
+    "post": 378.2,
+    "t_of_max": 291.5
+   }
+  ],
+  "top_by_rise": [
+   {
+    "name": "isPolar_primeError._proof_1_18",
+    "dur_s": 0.771,
+    "end_s": 148.544,
+    "start_s": 147.77300000000002,
+    "pre": 289.2,
+    "max": 377.4,
+    "rise": 88.2,
+    "post": 308.3,
+    "t_of_max": 148.56
+   },
+   {
+    "name": "groupCohomologyIsoExt",
+    "dur_s": 1.685,
+    "end_s": 263.727,
+    "start_s": 262.042,
+    "pre": 408.9,
+    "max": 479.0,
+    "rise": 70.1,
+    "post": 422.7,
+    "t_of_max": 263.63
+   },
+   {
+    "name": "Rep.barResolution.extIso",
+    "dur_s": 0.808,
+    "end_s": 262.04,
+    "start_s": 261.232,
+    "pre": 371.4,
+    "max": 420.9,
+    "rise": 49.5,
+    "post": 432.6,
+    "t_of_max": 262.09
+   },
+   {
+    "name": "albert_brauer_hasse_noether",
+    "dur_s": 0.448,
+    "end_s": 291.134,
+    "start_s": 290.68600000000004,
+    "pre": 372.5,
+    "max": 420.3,
+    "rise": 47.8,
+    "post": 390.8,
+    "t_of_max": 291.19
+   },
+   {
+    "name": "QZChar.cyclicClass_spec",
+    "dur_s": 0.442,
+    "end_s": 221.99,
+    "start_s": 221.548,
+    "pre": 353.2,
+    "max": 392.6,
+    "rise": 39.4,
+    "post": 347.9,
+    "t_of_max": 222.04
+   },
+   {
+    "name": "cupProduct._proof_10",
+    "dur_s": 0.611,
+    "end_s": 269.308,
+    "start_s": 268.697,
+    "pre": 366.6,
+    "max": 400.5,
+    "rise": 33.9,
+    "post": 365.6,
+    "t_of_max": 269.38
+   },
+   {
+    "name": "exists_abs_sub_thetaSum_le",
+    "dur_s": 0.456,
+    "end_s": 287.116,
+    "start_s": 286.65999999999997,
+    "pre": 373.5,
+    "max": 407.3,
+    "rise": 33.8,
+    "post": 370.1,
+    "t_of_max": 287.09
+   },
+   {
+    "name": "IsHeckeOfType.exists_analyticAt_one_eulerProd",
+    "dur_s": 0.453,
+    "end_s": 289.744,
+    "start_s": 289.29100000000005,
+    "pre": 384.2,
+    "max": 416.4,
+    "rise": 32.2,
+    "post": 380.0,
+    "t_of_max": 289.76
+   },
+   {
+    "name": "exists_eq_principalIdele_mul_norm",
+    "dur_s": 0.314,
+    "end_s": 294.201,
+    "start_s": 293.887,
+    "pre": 373.8,
+    "max": 401.7,
+    "rise": 28.0,
+    "post": 404.3,
+    "t_of_max": 294.27
+   },
+   {
+    "name": "Algebra.IsInvariant.exists_smul_of_under_eq_of_profinite",
+    "dur_s": 0.282,
+    "end_s": 213.795,
+    "start_s": 213.51299999999998,
+    "pre": 331.3,
+    "max": 359.2,
+    "rise": 27.9,
+    "post": 340.1,
+    "t_of_max": 213.79
+   },
+   {
+    "name": "IsPlaceOver.localArtin_adeleNorm",
+    "dur_s": 0.38,
+    "end_s": 267.65,
+    "start_s": 267.27,
+    "pre": 382.4,
+    "max": 409.4,
+    "rise": 27.0,
+    "post": 367.1,
+    "t_of_max": 267.63
+   },
+   {
+    "name": "Algebra.instFiniteResidueFieldOfQuasiFiniteAt",
+    "dur_s": 0.436,
+    "end_s": 235.445,
+    "start_s": 235.009,
+    "pre": 361.9,
+    "max": 386.0,
+    "rise": 24.1,
+    "post": 348.2,
+    "t_of_max": 235.44
+   }
+  ],
+  "floor_60s": [
+   [
+    64,
+    186.5
+   ],
+   [
+    124,
+    261.1
+   ],
+   [
+    184,
+    308.4
+   ],
+   [
+    244,
+    342.0
+   ]
+  ],
+  "floor_before_peak_decl": 275.2,
+  "anon_at_peak_decl_start": 408.9,
+  "peak_decl": {
+   "name": "groupCohomologyIsoExt",
+   "dur_s": 1.685,
+   "end_s": 263.727,
+   "start_s": 262.042
+  }
+ },
+ {
+  "label": "prefix-2G p2 cap4500",
+  "wall_s": 746.06,
+  "exit": 0,
+  "signal": null,
+  "cg_peak_anon_mib": 1500,
+  "pass1_end_s": 65.718,
+  "replay_end_s": 745.172,
+  "postcheck_end_s": 745.979,
+  "delta_max_s": 0.0809999999999036,
+  "n_slow": 173,
+  "peak_t": 524.54,
+  "peak_anon_mib": 1500.1,
+  "last_sample_t": 745.85,
+  "last_sample_anon": 395.6,
+  "anon_at_pass1_end": 231.4,
+  "min_anon_first30s_pass2": 176.3,
+  "peak_anon_pass1": 341.3,
+  "peak_in_decl": "Space.isAutomorphic_realConv",
+  "top_by_max": [
+   {
+    "name": "Space.isAutomorphic_realConv",
+    "dur_s": 28.999,
+    "end_s": 526.016,
+    "start_s": 497.01699999999994,
+    "pre": 538.8,
+    "max": 1500.1,
+    "rise": 961.3,
+    "post": 585.9,
+    "t_of_max": 524.54
+   },
+   {
+    "name": "IsMatch.swap._proof_1_2",
+    "dur_s": 0.562,
+    "end_s": 526.915,
+    "start_s": 526.353,
+    "pre": 1479.9,
+    "max": 1480.6,
+    "rise": 0.7,
+    "post": 586.6,
+    "t_of_max": 526.6
+   },
+   {
+    "name": "Data.hasGap_gridParam._proof_1_6",
+    "dur_s": 6.749,
+    "end_s": 455.285,
+    "start_s": 448.536,
+    "pre": 550.0,
+    "max": 1152.9,
+    "rise": 603.0,
+    "post": 558.7,
+    "t_of_max": 454.71
+   },
+   {
+    "name": "Data.isHCParam_Y._proof_1_12",
+    "dur_s": 0.516,
+    "end_s": 456.456,
+    "start_s": 455.94,
+    "pre": 1127.9,
+    "max": 1134.6,
+    "rise": 6.6,
+    "post": 549.3,
+    "t_of_max": 456.15
+   },
+   {
+    "name": "Data.isHCParam_Y._proof_1_11",
+    "dur_s": 0.366,
+    "end_s": 455.83,
+    "start_s": 455.464,
+    "pre": 1125.2,
+    "max": 1133.4,
+    "rise": 8.2,
+    "post": 579.6,
+    "t_of_max": 455.84
+   },
+   {
+    "name": "Data.exists_isSteep._proof_1_14",
+    "dur_s": 5.161,
+    "end_s": 599.585,
+    "start_s": 594.4240000000001,
+    "pre": 553.5,
+    "max": 1012.5,
+    "rise": 459.0,
+    "post": 605.1,
+    "t_of_max": 599.24
+   },
+   {
+    "name": "Data.exists_isSteep._proof_1_18",
+    "dur_s": 0.658,
+    "end_s": 600.764,
+    "start_s": 600.106,
+    "pre": 995.1,
+    "max": 992.5,
+    "rise": -2.5,
+    "post": 643.3,
+    "t_of_max": 600.37
+   },
+   {
+    "name": "Data.paramsCorrespond_grid._proof_1_28",
+    "dur_s": 3.39,
+    "end_s": 563.923,
+    "start_s": 560.533,
+    "pre": 548.8,
+    "max": 879.2,
+    "rise": 330.4,
+    "post": 644.5,
+    "t_of_max": 563.68
+   },
+   {
+    "name": "Data.instIsAdmissibleEFilling",
+    "dur_s": 0.468,
+    "end_s": 731.734,
+    "start_s": 731.2660000000001,
+    "pre": 848.4,
+    "max": 850.5,
+    "rise": 2.1,
+    "post": 614.2,
+    "t_of_max": 731.56
+   },
+   {
+    "name": "Data.instIsAdmissibleEFilling._proof_31",
+    "dur_s": 2.818,
+    "end_s": 731.05,
+    "start_s": 728.232,
+    "pre": 570.1,
+    "max": 848.4,
+    "rise": 278.4,
+    "post": 614.2,
+    "t_of_max": 730.74
+   },
+   {
+    "name": "Data.hasGap_gridParam._proof_1_4",
+    "dur_s": 2.447,
+    "end_s": 447.002,
+    "start_s": 444.555,
+    "pre": 532.3,
+    "max": 759.5,
+    "rise": 227.2,
+    "post": 549.4,
+    "t_of_max": 446.8
+   },
+   {
+    "name": "Data.exists_besselSystem",
+    "dur_s": 5.65,
+    "end_s": 659.583,
+    "start_s": 653.933,
+    "pre": 579.2,
+    "max": 734.3,
+    "rise": 155.1,
+    "post": 567.3,
+    "t_of_max": 659.49
+   }
+  ],
+  "top_by_rise": [
+   {
+    "name": "Space.isAutomorphic_realConv",
+    "dur_s": 28.999,
+    "end_s": 526.016,
+    "start_s": 497.01699999999994,
+    "pre": 538.8,
+    "max": 1500.1,
+    "rise": 961.3,
+    "post": 585.9,
+    "t_of_max": 524.54
+   },
+   {
+    "name": "Data.hasGap_gridParam._proof_1_6",
+    "dur_s": 6.749,
+    "end_s": 455.285,
+    "start_s": 448.536,
+    "pre": 550.0,
+    "max": 1152.9,
+    "rise": 603.0,
+    "post": 558.7,
+    "t_of_max": 454.71
+   },
+   {
+    "name": "Data.exists_isSteep._proof_1_14",
+    "dur_s": 5.161,
+    "end_s": 599.585,
+    "start_s": 594.4240000000001,
+    "pre": 553.5,
+    "max": 1012.5,
+    "rise": 459.0,
+    "post": 605.1,
+    "t_of_max": 599.24
+   },
+   {
+    "name": "Data.paramsCorrespond_grid._proof_1_28",
+    "dur_s": 3.39,
+    "end_s": 563.923,
+    "start_s": 560.533,
+    "pre": 548.8,
+    "max": 879.2,
+    "rise": 330.4,
+    "post": 644.5,
+    "t_of_max": 563.68
+   },
+   {
+    "name": "Data.instIsAdmissibleEFilling._proof_31",
+    "dur_s": 2.818,
+    "end_s": 731.05,
+    "start_s": 728.232,
+    "pre": 570.1,
+    "max": 848.4,
+    "rise": 278.4,
+    "post": 614.2,
+    "t_of_max": 730.74
+   },
+   {
+    "name": "Data.hasGap_gridParam._proof_1_4",
+    "dur_s": 2.447,
+    "end_s": 447.002,
+    "start_s": 444.555,
+    "pre": 532.3,
+    "max": 759.5,
+    "rise": 227.2,
+    "post": 549.4,
+    "t_of_max": 446.8
+   },
+   {
+    "name": "IsMatch.sign_mul_lowestKType_sub_nonneg._proof_1_9",
+    "dur_s": 2.422,
+    "end_s": 543.619,
+    "start_s": 541.197,
+    "pre": 559.0,
+    "max": 727.5,
+    "rise": 168.5,
+    "post": 584.2,
+    "t_of_max": 543.48
+   },
+   {
+    "name": "IsMatch.lowestKType_sub_vacuumWeight_eq_neg._proof_1_2",
+    "dur_s": 2.162,
+    "end_s": 557.402,
+    "start_s": 555.24,
+    "pre": 559.0,
+    "max": 722.5,
+    "rise": 163.5,
+    "post": 620.0,
+    "t_of_max": 557.3
+   },
+   {
+    "name": "Data.exists_besselSystem",
+    "dur_s": 5.65,
+    "end_s": 659.583,
+    "start_s": 653.933,
+    "pre": 579.2,
+    "max": 734.3,
+    "rise": 155.1,
+    "post": 567.3,
+    "t_of_max": 659.49
+   },
+   {
+    "name": "Data.abs_gridParam_le._proof_1_5",
+    "dur_s": 1.393,
+    "end_s": 583.304,
+    "start_s": 581.911,
+    "pre": 550.6,
+    "max": 693.8,
+    "rise": 143.2,
+    "post": 541.1,
+    "t_of_max": 583.22
+   },
+   {
+    "name": "IsMatch.unique._proof_1_15",
+    "dur_s": 1.418,
+    "end_s": 545.675,
+    "start_s": 544.257,
+    "pre": 553.2,
+    "max": 683.2,
+    "rise": 130.1,
+    "post": 580.3,
+    "t_of_max": 545.64
+   },
+   {
+    "name": "g₂_g₃_eq_eisenstein._proof_1_86",
+    "dur_s": 0.987,
+    "end_s": 359.475,
+    "start_s": 358.488,
+    "pre": 534.4,
+    "max": 640.4,
+    "rise": 106.0,
+    "post": 487.9,
+    "t_of_max": 359.45
+   }
+  ],
+  "floor_60s": [
+   [
+    96,
+    265.2
+   ],
+   [
+    156,
+    350.5
+   ],
+   [
+    216,
+    401.8
+   ],
+   [
+    276,
+    439.1
+   ],
+   [
+    336,
+    476.6
+   ],
+   [
+    396,
+    497.7
+   ],
+   [
+    456,
+    533.2
+   ],
+   [
+    516,
+    536.1
+   ],
+   [
+    576,
+    541.1
+   ],
+   [
+    636,
+    551.9
+   ],
+   [
+    696,
+    395.6
+   ]
+  ],
+  "floor_before_peak_decl": 491.6,
+  "anon_at_peak_decl_start": 538.8,
+  "peak_decl": {
+   "name": "Space.isAutomorphic_realConv",
+   "dur_s": 28.999,
+   "end_s": 526.016,
+   "start_s": 497.01699999999994
+  }
+ },
+ {
+  "overlay_since_hasCrysComparison_chart": {
+   "full-p2-r1 cap4500": {
+    "chart_end_s": 1649.412,
+    "first_t_since_chart_end_at_or_above_mib": {
+     "1500": 5.41,
+     "2000": 10.51,
+     "2554": 18.16,
+     "2790": 21.93,
+     "3000": 24.68
+    },
+    "last_sample_since_chart_end_s": 984.13,
+    "min_anon_0_to_3s_after_chart_end": 1003.4
+   },
+   "s2a-p2 cap4500": {
+    "chart_end_s": 1681.638,
+    "first_t_since_chart_end_at_or_above_mib": {
+     "1500": 5.43,
+     "2000": 10.53,
+     "2554": 18.91,
+     "2790": 22.69,
+     "3000": 26.07
+    },
+    "last_sample_since_chart_end_s": 1138.43,
+    "min_anon_0_to_3s_after_chart_end": 1001.9
+   },
+   "s2b-p2 cap4500": {
+    "chart_end_s": 1750.057,
+    "first_t_since_chart_end_at_or_above_mib": {
+     "1500": 5.46,
+     "2000": 11.4,
+     "2554": 20.09,
+     "2790": 24.28,
+     "3000": 27.66
+    },
+    "last_sample_since_chart_end_s": 950.99,
+    "min_anon_0_to_3s_after_chart_end": 1041.7
+   },
+   "lad-p2 cap3584": {
+    "chart_end_s": 1808.652,
+    "first_t_since_chart_end_at_or_above_mib": {
+     "1500": 5.95,
+     "2000": 10.86,
+     "2554": 20.06,
+     "2790": 24.46,
+     "3000": 28.03
+    },
+    "last_sample_since_chart_end_s": 1001.59,
+    "min_anon_0_to_3s_after_chart_end": 1023.4
+   },
+   "lad-p2 cap3072 (host loaded)": {
+    "chart_end_s": 2428.328,
+    "first_t_since_chart_end_at_or_above_mib": {
+     "1500": 6.95,
+     "2000": 12.37,
+     "2554": 33.54,
+     "2790": 51.16,
+     "3000": 57.76
+    },
+    "last_sample_since_chart_end_s": 1101.17,
+    "min_anon_0_to_3s_after_chart_end": 999.4
+   },
+   "clean-p2 cap3072": {
+    "chart_end_s": 1666.747,
+    "first_t_since_chart_end_at_or_above_mib": {
+     "1500": 5.56,
+     "2000": 10.28,
+     "2554": 17.66,
+     "2790": 20.82,
+     "3000": 23.48
+    },
+    "last_sample_since_chart_end_s": 918.34,
+    "min_anon_0_to_3s_after_chart_end": 1014.7
+   },
+   "lad-p2 cap2800 OOM": {
+    "chart_end_s": 1719.473,
+    "first_t_since_chart_end_at_or_above_mib": {
+     "1500": 5.73,
+     "2000": 10.45,
+     "2554": 17.61,
+     "2790": 20.88,
+     "3000": null
+    },
+    "last_sample_since_chart_end_s": 20.88,
+    "min_anon_0_to_3s_after_chart_end": 1055.8
+   },
+   "lad-p2 cap2560 OOM": {
+    "chart_end_s": 1715.757,
+    "first_t_since_chart_end_at_or_above_mib": {
+     "1500": 6.13,
+     "2000": 11.17,
+     "2554": null,
+     "2790": null,
+     "3000": null
+    },
+    "last_sample_since_chart_end_s": 18.74,
+    "min_anon_0_to_3s_after_chart_end": 1011.2
+   }
+  },
+  "onepass_2G_rises": {
+   "prefix-2G base cap4500": {
+    "peak_anon_mib": 3075.6,
+    "largest_40s_rises_after_parse": [
+     {
+      "rise": 2094,
+      "t": 48,
+      "anon": 2495,
+      "low": 401
+     },
+     {
+      "rise": 194,
+      "t": 412,
+      "anon": 2770,
+      "low": 2576
+     },
+     {
+      "rise": 143,
+      "t": 604,
+      "anon": 2722,
+      "low": 2579
+     },
+     {
+      "rise": 117,
+      "t": 505,
+      "anon": 2694,
+      "low": 2577
+     }
+    ]
+   },
+   "prefix-2G idt cap4500": {
+    "peak_anon_mib": 2370.4,
+    "largest_40s_rises_after_parse": [
+     {
+      "rise": 974,
+      "t": 433,
+      "anon": 2370,
+      "low": 1396
+     },
+     {
+      "rise": 671,
+      "t": 66,
+      "anon": 1365,
+      "low": 695
+     },
+     {
+      "rise": 601,
+      "t": 357,
+      "anon": 1992,
+      "low": 1391
+     },
+     {
+      "rise": 443,
+      "t": 513,
+      "anon": 1844,
+      "low": 1402
+     }
+    ]
+   },
+   "prefix-2G p1 cap4500": {
+    "peak_anon_mib": 1740.8,
+    "largest_40s_rises_after_parse": [
+     {
+      "rise": 657,
+      "t": 66,
+      "anon": 1358,
+      "low": 701
+     },
+     {
+      "rise": 321,
+      "t": 470,
+      "anon": 1672,
+      "low": 1351
+     },
+     {
+      "rise": 119,
+      "t": 387,
+      "anon": 1479,
+      "low": 1360
+     },
+     {
+      "rise": 44,
+      "t": 558,
+      "anon": 1375,
+      "low": 1331
+     }
+    ]
+   },
+   "prefix-2G p2 cap4500": {
+    "peak_anon_mib": 1500.1,
+    "largest_40s_rises_after_parse": [
+     {
+      "rise": 963,
+      "t": 526,
+      "anon": 1500,
+      "low": 537
+     },
+     {
+      "rise": 647,
+      "t": 455,
+      "anon": 1153,
+      "low": 506
+     },
+     {
+      "rise": 471,
+      "t": 599,
+      "anon": 1012,
+      "low": 541
+     },
+     {
+      "rise": 290,
+      "t": 732,
+      "anon": 851,
+      "low": 560
+     }
+    ]
+   }
+  }
+ }
+]

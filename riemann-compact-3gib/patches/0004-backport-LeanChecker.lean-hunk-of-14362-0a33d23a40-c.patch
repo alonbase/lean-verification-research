@@ -1,0 +1,32 @@
+From 08c25d131d0c8afe1aca18ee3f47592d42062029 Mon Sep 17 00:00:00 2001
+From: Sebastian Ullrich <sebasti@nullri.ch>
+Date: Fri, 23 Oct 2026 19:50:02 +0000
+Subject: [PATCH 04/10] backport: LeanChecker.lean hunk of #14362 (0a33d23a40),
+ context for #16690 only
+
+This is the `src/LeanChecker.lean` hunk of upstream commit 0a33d23a40
+(#14362, "perf: store per-module constant prefix trees in oleans") by
+Sebastian Ullrich, applied on its own to v4.36.0 so that the cherry-pick of
+#16690 applies. The hunk is unchanged, and the author line and author date
+are those of the upstream commit. The rest of #14362 is not included.
+---
+ src/LeanChecker.lean | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/src/LeanChecker.lean b/src/LeanChecker.lean
+index 34222ac280..e0b4ec0e1b 100644
+--- a/src/LeanChecker.lean
++++ b/src/LeanChecker.lean
+@@ -45,7 +45,8 @@ unsafe def replayFromImports (module : Name) : IO Unit := do
+ 
+ unsafe def replayFromFresh (module : Name) : IO Unit := do
+   Lean.withImportModules #[{module}] {} fun env => do
+-    discard <| (← mkEmptyEnvironment).toKernelEnv.replay env.constants.map₁
++    let imported := env.constants.map₁.foldl (fun m n c => m.insert n c) ({} : Std.HashMap Name ConstantInfo)
++    discard <| (← mkEmptyEnvironment).toKernelEnv.replay imported
+ 
+ /-- Read the name of the main module from the `lake-manifest`. -/
+ -- This has been copied from `ImportGraph.getCurrentModule` in the
+-- 
+2.43.0
+

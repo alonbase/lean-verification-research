@@ -1,0 +1,132 @@
+From 8ca0d403fe21a1ddbf7934a9465031140a74aae7 Mon Sep 17 00:00:00 2001
+From: Joachim Breitner <mail@joachim-breitner.de>
+Date: Mon, 23 Nov 2026 14:38:47 +0000
+Subject: [PATCH 07/10] fix: make theorems opaque to the kernel as well
+ (#14896)
+
+This PR completes #12973: theorems are now opaque to the kernel as well,
+which until now would still delta-reduce them. The value of a theorem no
+longer affects whether a declaration type-checks, so conflicting theorem
+declarations of the same type can no longer make type checking depend on
+import order.
+
+The `Lean`-side `ConstantInfo.hasValue` was already adjusted in #12973,
+but the kernel consults the C++ `constant_info::has_value`, which was
+missed. That is what `type_checker::is_delta` looks at, so the kernel's
+`whnf` still unfolded theorems even though the elaborator refused to.
+
+`has_constructor` in `src/library/util.cpp` switches to an explicit
+`is_constructor` check, so it no longer piggybacks on `has_value`.
+
+This is part of the kernel renovation #14977.
+
+---------
+
+Co-authored-by: Claude Opus 5 (1M context) <noreply@anthropic.com>
+(cherry picked from commit 6e59fcc2eb43c19c154564ecdf870fed0a715679)
+---
+ src/kernel/declaration.h         |  5 ++-
+ stage0/src/stdlib_flags.h        |  2 +-
+ tests/elab/thmsOpaqueKernel.lean | 61 ++++++++++++++++++++++++++++++++
+ 3 files changed, 66 insertions(+), 2 deletions(-)
+ create mode 100644 tests/elab/thmsOpaqueKernel.lean
+
+diff --git a/src/kernel/declaration.h b/src/kernel/declaration.h
+index 2734893e60..8529525595 100644
+--- a/src/kernel/declaration.h
++++ b/src/kernel/declaration.h
+@@ -444,8 +444,11 @@ public:
+     names const & get_lparams() const { return to_constant_val().get_lparams(); }
+     unsigned get_num_lparams() const { return length(get_lparams()); }
+     expr const & get_type() const { return to_constant_val().get_type(); }
++    /** \brief Only definitions have values for the purpose of reduction and
++        type checking. Theorems used to be like that; now they are treated like
++        opaque declarations. */
+     bool has_value(bool allow_opaque = false) const {
+-        return is_theorem() || is_definition() || (allow_opaque && is_opaque());
++        return is_definition() || (allow_opaque && (is_theorem() || is_opaque()));
+     }
+     reducibility_hints const & get_hints() const;
+ 
+diff --git a/stage0/src/stdlib_flags.h b/stage0/src/stdlib_flags.h
+index 3baec9ac0f..d96a46b866 100644
+--- a/stage0/src/stdlib_flags.h
++++ b/stage0/src/stdlib_flags.h
+@@ -1,6 +1,6 @@
+ #include "util/options.h"
+ 
+-// [ ] Check box to force CI to test stage 2 and run update-stage0 on PR merge
++// [x] Check box to force CI to test stage 2 and run update-stage0 on PR merge
+ // (any other change to this file will do the same; ALL changes should be made to the stage0/ copy)
+ 
+ namespace lean {
+diff --git a/tests/elab/thmsOpaqueKernel.lean b/tests/elab/thmsOpaqueKernel.lean
+new file mode 100644
+index 0000000000..688ae787f5
+--- /dev/null
++++ b/tests/elab/thmsOpaqueKernel.lean
+@@ -0,0 +1,61 @@
++import Lean.Elab.Command
++
++/-!
++# Theorems are opaque to the kernel as well
++
++Follow-up to #12973: the kernel used to still delta-reduce theorems, while the elaborator does not.
++-/
++
++open Lean
++
++theorem thmTrue : True := True.intro
++def defTrue : True := True.intro
++
++def kernelWhnf (n : Name) : MetaM Expr := do
++  ofExceptKernelException <| Kernel.whnf (← getEnv) {} (mkConst n)
++
++/-- info: thmTrue -/
++#guard_msgs in
++run_meta logInfo (← kernelWhnf ``thmTrue)
++
++/-- info: True.intro -/
++#guard_msgs in
++run_meta logInfo (← kernelWhnf ``defTrue)
++
++/-!
++The kernel also agrees with the elaborator on recursor applications whose major premise is a
++theorem. `Q` large-eliminates, but is neither K-like nor a structure, so reducing `Q.rec` would
++require unfolding `qZero`.
++-/
++
++inductive Q : Nat → Prop
++  | mk : True → Q 0
++
++theorem qZero : Q 0 := .mk trivial
++
++noncomputable def qVal : Nat := Q.rec (motive := fun _ _ => Nat) (fun _ => 37) qZero
++
++/--
++error: Type mismatch
++  Eq.refl qVal
++has type
++  qVal = qVal
++but is expected to have type
++  qVal = 37
++-/
++#guard_msgs in
++example : qVal = 37 := Eq.refl qVal
++
++/--
++error: (kernel) declaration type mismatch, 'kernelReduces' has type
++  qVal = qVal
++but it is expected to have type
++  qVal = 37
++-/
++#guard_msgs in
++run_meta
++  addDecl (.thmDecl {
++    name := `kernelReduces, levelParams := [],
++    type := mkApp3 (mkConst ``Eq [1]) (mkConst ``Nat) (mkConst ``qVal) (mkNatLit 37),
++    value := mkApp2 (mkConst ``Eq.refl [1]) (mkConst ``Nat) (mkConst ``qVal),
++    all := [`kernelReduces] })
+-- 
+2.43.0
+

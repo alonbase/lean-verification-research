@@ -1,0 +1,302 @@
+From edbf21c78a06147dfa97c460adc0d1474e5722df Mon Sep 17 00:00:00 2001
+From: Sebastian Ullrich <sebasti@nullri.ch>
+Date: Mon, 23 Nov 2026 10:45:24 +0000
+Subject: [PATCH 05/10] chore: reduce `leanchecker` to `--from-export` (#16690)
+
+This PR removes the `.olean` replay modes of `leanchecker` (the default
+mode, `--fresh` and `--verbose`), leaving only `leanchecker [--silent]
+--from-export FILE` as used by `lake check` and `lake compare`. To check
+a module with the kernel, export it with `leanexport` first or use `lake
+check`.
+
+`LeanChecker` no longer imports `Lake`. The tests and the `leanchecker
+--fresh Init` benchmark covering the removed modes are deleted.
+
+Co-authored-by: Claude Fable 5.2 <noreply@anthropic.com>
+(cherry picked from commit 7443c0b045c77806bc339aee58fc3a408926b9df)
+---
+ src/LeanChecker.lean                          | 122 +-----------------
+ tests/lint.py                                 |   4 -
+ tests/misc_bench/leanchecker --fresh Init.sh  |   2 -
+ .../AddFalse.lean.out.expected                |   6 -
+ .../AddFalseConstructor.lean.out.expected     |   2 -
+ .../LeanCheckerTests/PrivateConflictC.lean    |   8 --
+ .../PrivateConflictC.lean.fresh               |   0
+ .../PrivateConflictC.lean.out.expected        |   1 -
+ .../ReplaceAxiom.lean.out.expected            |  13 --
+ tests/pkg/leanchecker/run_test.sh             |  18 ---
+ 10 files changed, 7 insertions(+), 169 deletions(-)
+ delete mode 100644 tests/misc_bench/leanchecker --fresh Init.sh
+ delete mode 100644 tests/pkg/leanchecker/LeanCheckerTests/AddFalse.lean.out.expected
+ delete mode 100644 tests/pkg/leanchecker/LeanCheckerTests/AddFalseConstructor.lean.out.expected
+ delete mode 100644 tests/pkg/leanchecker/LeanCheckerTests/PrivateConflictC.lean
+ delete mode 100644 tests/pkg/leanchecker/LeanCheckerTests/PrivateConflictC.lean.fresh
+ delete mode 100644 tests/pkg/leanchecker/LeanCheckerTests/PrivateConflictC.lean.out.expected
+ delete mode 100644 tests/pkg/leanchecker/LeanCheckerTests/ReplaceAxiom.lean.out.expected
+
+diff --git a/src/LeanChecker.lean b/src/LeanChecker.lean
+index e0b4ec0e1b..4118acb5ed 100644
+--- a/src/LeanChecker.lean
++++ b/src/LeanChecker.lean
+@@ -3,9 +3,7 @@ Copyright (c) 2023 Kim Morrison. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: Kim Morrison, Sebastian Ullrich
+ -/
+-import Lean.CoreM
+ import Lean.Replay
+-import Lake.Load.Manifest
+ import LeanExport.Parse
+ 
+ open Lean
+@@ -14,55 +12,6 @@ def println (msg : String) (silent : Bool) : IO Unit :=
+   unless silent do
+     IO.println msg
+ 
+-unsafe def replayFromImports (module : Name) : IO Unit := do
+-  let mFile ← findOLean module
+-  unless (← mFile.pathExists) do
+-    throw <| IO.userError s!"object file '{mFile}' of module {module} does not exist"
+-  -- Load all module data parts (exported, server, private)
+-  let mut fnames := #[mFile]
+-  let sFile := OLeanLevel.server.adjustFileName mFile
+-  if (← sFile.pathExists) then
+-    fnames := fnames.push sFile
+-    let pFile := OLeanLevel.private.adjustFileName mFile
+-    if (← pFile.pathExists) then
+-      fnames := fnames.push pFile
+-  let parts ← readModuleDataParts fnames
+-  if h : parts.size = 0 then throw <| IO.userError "failed to read module data" else
+-  let (mod, _) := parts[0]
+-  let (_, s) ← importModulesCore mod.imports |>.run
+-  let env ← finalizeImport s mod.imports {} 0 false false (isModule := true)
+-  let mut newConstants := {}
+-  -- Collect constants from last ("most private") part, which subsumes all prior ones
+-  let lastPart := parts[parts.size-1].1
+-  unless lastPart.constNames.size == lastPart.constants.size do
+-    throw <| IO.userError s!"module {module} has {lastPart.constNames.size} constant names but {lastPart.constants.size} constants"
+-  for name in lastPart.constNames, ci in lastPart.constants do
+-    if newConstants.contains name then
+-      throw <| IO.userError s!"module {module} declares '{name}' more than once"
+-    newConstants := newConstants.insert name ci
+-  discard <| env.toKernelEnv.replay newConstants
+-  env.freeRegions
+-
+-unsafe def replayFromFresh (module : Name) : IO Unit := do
+-  Lean.withImportModules #[{module}] {} fun env => do
+-    let imported := env.constants.map₁.foldl (fun m n c => m.insert n c) ({} : Std.HashMap Name ConstantInfo)
+-    discard <| (← mkEmptyEnvironment).toKernelEnv.replay imported
+-
+-/-- Read the name of the main module from the `lake-manifest`. -/
+--- This has been copied from `ImportGraph.getCurrentModule` in the
+--- https://github.com/leanprover-community/import-graph repository.
+-def getCurrentModule : IO Name := do
+-  match (← Lake.Manifest.load? ⟨"lake-manifest.json"⟩) with
+-  | none =>
+-    -- TODO: should this be caught?
+-    pure .anonymous
+-  | some manifest =>
+-    -- TODO: This assumes that the `package` and the default `lean_lib`
+-    -- have the same name up to capitalisation.
+-    -- Would be better to read the `.defaultTargets` from the
+-    -- `← getRootPackage` from `Lake`, but I can't make that work with the monads involved.
+-    return manifest.name.capitalize
+-
+ def checkExport (args : List String) (silent : Bool) : IO UInt32 := do
+   let [exportFile] := args |
+     throw <| IO.userError s!"Exactly one export file expected but got: {args}"
+@@ -95,70 +44,13 @@ def checkExport (args : List String) (silent : Bool) : IO UInt32 := do
+       println s!"Quotient post-check rejects the solution: {e}" silent
+       return 1
+ 
+-unsafe def checkOlean (args : List String) (fresh verbose silent : Bool) : IO UInt32 := do
+-  initSearchPath (← findSysroot)
+-  let targets ← do
+-    match args with
+-    | [] => pure [← getCurrentModule]
+-    | args => args.mapM fun arg => do
+-      let mod := arg.toName
+-      if mod.isAnonymous then
+-        throw <| IO.userError s!"Could not resolve module: {arg}"
+-      else
+-        pure mod
+-  let mut targetModules := []
+-  let sp ← searchPathRef.get
+-  for target in targets do
+-    let mut found := false
+-    for path in (← SearchPath.findAllWithExt sp "olean") do
+-      if let some m := (← searchModuleNameOfFileName path sp) then
+-        if !fresh && target.isPrefixOf m || target == m then
+-          targetModules := targetModules.insert m
+-          found := true
+-    if not found then
+-      throw <| IO.userError s!"Could not find any oleans for: {target}"
+-  if fresh then
+-    if targetModules.length != 1 then
+-      throw <| IO.userError s!"--fresh flag is only valid when specifying a single module:\n\
+-        {targetModules}"
+-    for m in targetModules do
+-      if verbose then println s!"replaying {m} with --fresh" silent
+-      replayFromFresh m
+-  else
+-    let mut tasks := #[]
+-    for m in targetModules do
+-      tasks := tasks.push (m, ← IO.asTask (replayFromImports m))
+-    for (m, t) in tasks do
+-      if verbose then println s!"replaying {m}" silent
+-      if let .error e := t.get then
+-        IO.eprintln s!"leanchecker found a problem in {m}"
+-        throw e
+-  return 0
+-
+ /--
+-Run as e.g. `leanchecker` to check everything in the current project.
+-or e.g. `leanchecker Mathlib.Data.Nat` to check everything with module name
+-starting with `Mathlib.Data.Nat`.
+-
+-This will replay all the new declarations from the target file into the `Environment`
+-as it was at the beginning of the file, using the kernel to check them.
+-
+-You can also use `leanchecker --fresh Mathlib.Data.Nat.Prime.Basic`
+-to replay all the constants (both imported and defined in that file) into a fresh environment.
+-This can only be used on a single file.
+-
+-This is not an external verifier, simply a tool to detect "environment hacking".
++Run as `leanchecker --from-export FILE` to replay all declarations of the given `leanexport` output
++into a fresh environment, using the kernel to check them. `--silent` suppresses all output but the
++exit code.
+ -/
+-unsafe def main (args : List String) : IO UInt32 := do
+-  -- Contributor's note: lean4lean is intended to have a CLI interface matching leanchecker,
+-  -- so if you want to make a change here please either make a sibling PR to
+-  -- https://github.com/digama0/lean4lean or ping @digama0 (Mario Carneiro) to go fix it.
++def main (args : List String) : IO UInt32 := do
+   let (flags, args) := args.partition fun s => s.startsWith "-"
+-  let loadExport := "--from-export" ∈ flags
+-  let silent := "--silent" ∈ flags
+-  if loadExport then
+-    checkExport args silent
+-  else
+-    let verbose := "-v" ∈ flags || "--verbose" ∈ flags
+-    let fresh := "--fresh" ∈ flags
+-    checkOlean args fresh verbose silent
++  unless "--from-export" ∈ flags do
++    throw <| IO.userError "usage: leanchecker [--silent] --from-export FILE"
++  checkExport args ("--silent" ∈ flags)
+diff --git a/tests/lint.py b/tests/lint.py
+index b8562c11aa..841fd08baa 100755
+--- a/tests/lint.py
++++ b/tests/lint.py
+@@ -156,10 +156,6 @@ for pattern, drop in (
+             basefile = basefile.with_suffix("")
+         if basefile in TRACKED_SET:
+             continue
+-        if basefile == Path(
+-            "tests/pkg/leanchecker/LeanCheckerTests/PrivateConflictC.lean.fresh"
+-        ):
+-            continue
+         nag("missing base", file)
+ 
+ 
+diff --git a/tests/misc_bench/leanchecker --fresh Init.sh b/tests/misc_bench/leanchecker --fresh Init.sh
+deleted file mode 100644
+index d7189ffa64..0000000000
+--- a/tests/misc_bench/leanchecker --fresh Init.sh	
++++ /dev/null
+@@ -1,2 +0,0 @@
+-"$TEST_DIR/measure.py" -t "$TOPIC" -d -o "$OUT" -- \
+-  leanchecker --fresh Init
+diff --git a/tests/pkg/leanchecker/LeanCheckerTests/AddFalse.lean.out.expected b/tests/pkg/leanchecker/LeanCheckerTests/AddFalse.lean.out.expected
+deleted file mode 100644
+index 4def4bd9bb..0000000000
+--- a/tests/pkg/leanchecker/LeanCheckerTests/AddFalse.lean.out.expected
++++ /dev/null
+@@ -1,6 +0,0 @@
+-leanchecker found a problem in LeanCheckerTests.AddFalse
+-uncaught exception: while replaying declaration 'false':
+-(kernel) declaration type mismatch, 'false' has type
+-  Prop
+-but it is expected to have type
+-  False
+diff --git a/tests/pkg/leanchecker/LeanCheckerTests/AddFalseConstructor.lean.out.expected b/tests/pkg/leanchecker/LeanCheckerTests/AddFalseConstructor.lean.out.expected
+deleted file mode 100644
+index 1f52e229a4..0000000000
+--- a/tests/pkg/leanchecker/LeanCheckerTests/AddFalseConstructor.lean.out.expected
++++ /dev/null
+@@ -1,2 +0,0 @@
+-leanchecker found a problem in LeanCheckerTests.AddFalseConstructor
+-uncaught exception: No such constructor False.intro
+diff --git a/tests/pkg/leanchecker/LeanCheckerTests/PrivateConflictC.lean b/tests/pkg/leanchecker/LeanCheckerTests/PrivateConflictC.lean
+deleted file mode 100644
+index b530704efe..0000000000
+--- a/tests/pkg/leanchecker/LeanCheckerTests/PrivateConflictC.lean
++++ /dev/null
+@@ -1,8 +0,0 @@
+-module
+-
+-prelude
+-public import Init.Core
+-import LeanCheckerTests.PrivateConflictA2
+-import LeanCheckerTests.PrivateConflictB2
+-
+-public theorem all  : True ∧ True := .intro thm1' thm2'
+diff --git a/tests/pkg/leanchecker/LeanCheckerTests/PrivateConflictC.lean.fresh b/tests/pkg/leanchecker/LeanCheckerTests/PrivateConflictC.lean.fresh
+deleted file mode 100644
+index e69de29bb2..0000000000
+diff --git a/tests/pkg/leanchecker/LeanCheckerTests/PrivateConflictC.lean.out.expected b/tests/pkg/leanchecker/LeanCheckerTests/PrivateConflictC.lean.out.expected
+deleted file mode 100644
+index fff271355c..0000000000
+--- a/tests/pkg/leanchecker/LeanCheckerTests/PrivateConflictC.lean.out.expected
++++ /dev/null
+@@ -1 +0,0 @@
+-uncaught exception: import LeanCheckerTests.PrivateConflictB failed, environment already contains 'foo' from LeanCheckerTests.PrivateConflictA
+diff --git a/tests/pkg/leanchecker/LeanCheckerTests/ReplaceAxiom.lean.out.expected b/tests/pkg/leanchecker/LeanCheckerTests/ReplaceAxiom.lean.out.expected
+deleted file mode 100644
+index 8f355adf53..0000000000
+--- a/tests/pkg/leanchecker/LeanCheckerTests/ReplaceAxiom.lean.out.expected
++++ /dev/null
+@@ -1,13 +0,0 @@
+-leanchecker found a problem in LeanCheckerTests.ReplaceAxiom
+-uncaught exception: while replaying declaration 'efsq':
+-(kernel) application type mismatch
+-  False.elim @propext
+-argument has type
+-  ∀ {a b : Prop}, Iff a b → Eq a b
+-but function has type
+-  False →
+-    ∀ (x y z n : Nat),
+-      instLTNat.lt 0 x →
+-        instLTNat.lt 0 y →
+-          instLTNat.lt 0 z →
+-            instLTNat.lt 2 n → Ne (instHAdd.hAdd (instHPow.hPow x n) (instHPow.hPow y n)) (instHPow.hPow z n)
+diff --git a/tests/pkg/leanchecker/run_test.sh b/tests/pkg/leanchecker/run_test.sh
+index 0a43516642..4b0411093b 100644
+--- a/tests/pkg/leanchecker/run_test.sh
++++ b/tests/pkg/leanchecker/run_test.sh
+@@ -3,24 +3,6 @@ lake build
+ 
+ for f in LeanCheckerTests/*.lean; do
+     module="LeanCheckerTests.$(basename "$f" .lean)"
+-    # Check for --fresh mode test
+-    if [[ -f "$f.fresh" ]]; then
+-        capture_only "$f" \
+-          lake env leanchecker --fresh "$module"
+-        check_out_file
+-        check_exit_is_fail
+-    # Check for normal mode test
+-    elif [[ -f "$f.out.expected" ]]; then
+-        # Expect failure with specific output
+-        capture_only "$f" \
+-          lake env leanchecker "$module"
+-        check_out_file
+-        check_exit_is_fail
+-    else
+-        # No expected output files - expect success (exit 0)
+-        run lake env leanchecker "$module"
+-    fi
+-
+     if [[ -f "$f.export" ]]; then
+         export_file="$TMP_DIR/$module.jsonl"
+         export_err="$TMP_DIR/$module.err"
+-- 
+2.43.0
+

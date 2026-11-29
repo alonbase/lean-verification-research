@@ -1,0 +1,18 @@
+{
+ "url": "https://math.mit.edu/~drew/shortgrh/compact-solution.ndjson.zst",
+ "t0": "2026-11-28T13:05:14Z",
+ "zstandard_version": "0.23.0",
+ "zst_bytes": 664051500,
+ "zst_sha256": "d558294b0c2c659b76118cc8af8aa24c42464a22e1c0180440fa46997a4518c3",
+ "zst_ok": true,
+ "zst_hash_s": 0.6,
+ "window_size": 4194304,
+ "content_size": 5172274528,
+ "has_checksum": true,
+ "needs_long_window": false,
+ "out_bytes": 5172274528,
+ "out_sha256": "ab7b4223b9bd748a1aa68bdb63afb6d6264121fc834aadba7ba3d3796c32115b",
+ "decompress_s": 36.2,
+ "out_ok": true,
+ "out_path": "$DATA\\compact-solution.ndjson"
+}

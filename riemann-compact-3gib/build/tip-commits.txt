@@ -1,0 +1,17 @@
+TIP 41009f630f7e9878f893a85d2cae57d05e8fd03a
+v4.36.0 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9
+41009f630f7e9878f893a85d2cae57d05e8fd03a research(P2): opt-in two-pass streaming export reader for leanchecker --two-pass (local prototype)
+14d1d5c01105d6587e04cee8e0adfcd2b262a4da research(P1): opt-in release of checked proof bodies in leanchecker replay (local prototype)
+8a584b3af014fa589f642f4858c585bf7e47feff perf: reduce memory of the LeanExport reader
+436a65e71345102984f5467da60c59d1b08fb5c2 fix: make theorems opaque to the kernel as well (#14896)
+6ec9648a99333c70d779f37d13a99de28c5d3648 fix: reject malformed inductive entries in `Kernel.Environment.replay` (#16717)
+cbdefa3c0a0e7586cf2b095bb0d6e0f8160695e5 chore: reduce `leanchecker` to `--from-export` (#16690)
+94e48fd4f8c60dbdf9ad699a7a4c7a1053ff899f backport: LeanChecker.lean hunk of #14362 (0a33d23a40), context for #16690 only
+0c8c43908a7013915c98f350c15ad224fac2109f fix: reject replay map entries stored under a different name (#16677)
+ea675e9dca929b5a1be79dedd53be8e74750c986 fix: replay type dependencies of all mutual inductive members in `Kernel.Environment.replay` (#16138)
+415fe3dacb14d0eb6822efdff3c9d8cc2278303e fix: replay `String.ofList` and `Char.ofNat` first in `Kernel.Environment.replay` (#15853)
+
+ src/Lean/Replay.lean      |  91 ++++++++---
+ src/LeanChecker.lean      | 272 ++++++++++++++++---------------
+ src/LeanExport/Parse.lean | 402 ++++++++++++++++++++++++++++++++++++++++++++--
+ 3 files changed, 604 insertions(+), 161 deletions(-)

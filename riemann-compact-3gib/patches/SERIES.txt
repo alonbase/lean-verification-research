@@ -1,0 +1,70 @@
+Commits of the series, oldest first, with author and committer as recorded on the local ref
+repro/p2-3072-series. That ref holds message-only copies of the measured series v4.36.0..41009f630f:
+every commit has exactly the tree of its original (checked when the ref was made, and again in
+TREE_CHECK.txt). 0001-0003 are the original commit objects. 0005-0007 (upstream) are re-parented with
+message, author and committer unchanged. 0004: author set to the upstream author of 0a33d23a40, as its
+message says. 0008: an AI co-author trailer removed. 0010: a local script path removed from the
+message. 0004 and 0008-0010 have committer AlonM. git format-patch keeps the author and date but not the
+committer, so applying the series reproduces the source tree, not the commit hashes.
+
+range v4.36.0..repro/p2-3072-series: base 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, tip 1ae04aad3a5fa917900c11cd2446d31010589bd6, tip tree 24cd152689ea64f2ba858a322ee9e9fa233adad1, = tree of the measured source commit 41009f630f: 24cd152689ea64f2ba858a322ee9e9fa233adad1
+
+415fe3dacb14d0eb6822efdff3c9d8cc2278303e
+  subject:   fix: replay `String.ofList` and `Char.ofNat` first in `Kernel.Environment.replay` (#15853)
+  author:    Joachim Breitner <mail@joachim-breitner.de> Thu Oct 22 07:37:01 2026 +0000
+  committer: research <research@invalid> Sat Nov 28 16:53:03 2026 +0200
+  trailers:  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+
+ea675e9dca929b5a1be79dedd53be8e74750c986
+  subject:   fix: replay type dependencies of all mutual inductive members in `Kernel.Environment.replay` (#16138)
+  author:    Joachim Breitner <mail@joachim-breitner.de> Sat Oct 31 10:02:44 2026 +0000
+  committer: research <research@invalid> Sat Nov 28 16:53:04 2026 +0200
+  trailers:  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+
+0c8c43908a7013915c98f350c15ad224fac2109f
+  subject:   fix: reject replay map entries stored under a different name (#16677)
+  author:    Joachim Breitner <mail@joachim-breitner.de> Sun Nov 22 22:29:30 2026 +0000
+  committer: research <research@invalid> Sat Nov 28 16:53:05 2026 +0200
+  trailers:  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+
+08c25d131d0c8afe1aca18ee3f47592d42062029
+  subject:   backport: LeanChecker.lean hunk of #14362 (0a33d23a40), context for #16690 only
+  author:    Sebastian Ullrich <sebasti@nullri.ch> Fri Oct 23 19:50:02 2026 +0000
+  committer: AlonM <39011515+alonbase@users.noreply.github.com> Sat Nov 28 16:53:05 2026 +0200
+  trailers:  
+
+edbf21c78a06147dfa97c460adc0d1474e5722df
+  subject:   chore: reduce `leanchecker` to `--from-export` (#16690)
+  author:    Sebastian Ullrich <sebasti@nullri.ch> Mon Nov 23 10:45:24 2026 +0000
+  committer: research <research@invalid> Sat Nov 28 16:53:06 2026 +0200
+  trailers:  Co-authored-by: Claude Fable 5.2 <noreply@anthropic.com>
+
+7146c2701a34c3f6b56cd78654ff96632d9b05b8
+  subject:   fix: reject malformed inductive entries in `Kernel.Environment.replay` (#16717)
+  author:    Joachim Breitner <mail@joachim-breitner.de> Tue Nov 24 17:59:14 2026 +0000
+  committer: research <research@invalid> Sat Nov 28 16:53:06 2026 +0200
+  trailers:  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+
+8ca0d403fe21a1ddbf7934a9465031140a74aae7
+  subject:   fix: make theorems opaque to the kernel as well (#14896)
+  author:    Joachim Breitner <mail@joachim-breitner.de> Mon Nov 23 14:38:47 2026 +0000
+  committer: research <research@invalid> Sat Nov 28 16:53:07 2026 +0200
+  trailers:  Co-authored-by: Claude Opus 5 (1M context) <noreply@anthropic.com>
+
+7379f1027c8e89c1c37afbe23c41790d149dd3a8
+  subject:   perf: reduce memory of the LeanExport reader
+  author:    AlonM <39011515+alonbase@users.noreply.github.com> Thu Nov 26 15:11:30 2026 +0200
+  committer: AlonM <39011515+alonbase@users.noreply.github.com> Sat Nov 28 17:56:03 2026 +0200
+  trailers:  
+
+7793420d7914fa470550e50f7dc327bdc828a3a0
+  subject:   research(P1): opt-in release of checked proof bodies in leanchecker replay (local prototype)
+  author:    AlonM <39011515+alonbase@users.noreply.github.com> Fri Nov 27 18:24:20 2026 +0200
+  committer: AlonM <39011515+alonbase@users.noreply.github.com> Sat Nov 28 17:56:05 2026 +0200
+  trailers:  
+
+1ae04aad3a5fa917900c11cd2446d31010589bd6
+  subject:   research(P2): opt-in two-pass streaming export reader for leanchecker --two-pass (local prototype)
+  author:    AlonM <39011515+alonbase@users.noreply.github.com> Sat Nov 28 01:15:13 2026 +0200
+  committer: AlonM <39011515+alonbase@users.noreply.github.com> Sat Nov 28 17:56:05 2026 +0200
+  trailers:  

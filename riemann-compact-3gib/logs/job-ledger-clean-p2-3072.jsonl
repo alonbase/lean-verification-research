@@ -1,0 +1,1 @@
+{"name": "rc-clean-p2-3072", "unit": "rl-job-rc-clean-p2-3072-1795939303024.service", "start": "2026-11-29T08:01:43Z", "end": "2026-11-29T08:45:37Z", "reason": "ok", "exit": "0", "mem_budget": "3300M", "mem_peak_MB": "3300", "timeout_s": "9000", "disk_declared_G": "4", "disk_growth_G": "0", "guest_free_G": "521", "D_free_G": "841", "C_free_G": "433"}

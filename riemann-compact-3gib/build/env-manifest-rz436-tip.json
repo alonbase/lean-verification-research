@@ -1,0 +1,22 @@
+{
+ "name": "rz436-tip",
+ "kind": "prototype",
+ "base": "$WORK/envs/rz436-b0",
+ "tree": "$WORK/lean4-rz436",
+ "commit": "41009f630f7e9878f893a85d2cae57d05e8fd03a",
+ "branch": "research/rz436-tip",
+ "dirty_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "generators": {
+  "$WS/riemann-compact/scripts/build_backport.sh": "e2745c28f0d9eec17ef4174f1fcefe0b8ff741e98d0e2a1e0712513730449b77"
+ },
+ "key_files_sha256": {
+  "bin/lean": "e3e5913dbfcb3fec9bbc7b629c29f74e17a256caf7896cea544cb9b973b8cdf6",
+  "bin/leanchecker": "8a30d1f78cd3eabf2be11098e41f20dbd7b8290283f76666161343efe2617a20",
+  "bin/lake": "7e0627111d36baaa70695056214674b0195c20c649ea2953303a30f15d87a0fe",
+  "lib/lean/libleanshared.so": "9cde28e5ed02d6b4d791054d4aa575786b8ccee6f782fe47c9b8dddd82b57ade"
+ },
+ "note": "rz436-b0 + IdTable 8308b7ae2c + P1 e52a658cdc + P2 d00fad791f; riemann-compact idt/p1/p2",
+ "build_log": "$WORK/build_lean4-rz436_1795881365.log",
+ "rl_unit": "rl-job-rz436-build-1795877519270.service",
+ "created_utc": "2026-11-28T16:05:52Z"
+}

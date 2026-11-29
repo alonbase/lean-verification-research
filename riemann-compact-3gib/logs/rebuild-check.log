@@ -1,0 +1,85 @@
+
+=== 2026-11-29T19:59:46Z package manifest
+manifest OK
+
+=== 2026-11-29T19:59:46Z 1. verify_series.sh
+v4.36.0 = 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9
+applied 0001-fix-replay-String.ofList-and-Char.ofNat-first-in-Ker.patch
+applied 0002-fix-replay-type-dependencies-of-all-mutual-inductive.patch
+applied 0003-fix-reject-replay-map-entries-stored-under-a-differe.patch
+applied 0004-backport-LeanChecker.lean-hunk-of-14362-0a33d23a40-c.patch
+applied 0005-chore-reduce-leanchecker-to-from-export-16690.patch
+applied 0006-fix-reject-malformed-inductive-entries-in-Kernel.Env.patch
+applied 0007-fix-make-theorems-opaque-to-the-kernel-as-well-14896.patch
+applied 0008-perf-reduce-memory-of-the-LeanExport-reader.patch
+applied 0009-research-P1-opt-in-release-of-checked-proof-bodies-i.patch
+applied 0010-research-P2-opt-in-two-pass-streaming-export-reader-.patch
+patches applied: 10
+tree after the series: 24cd152689ea64f2ba858a322ee9e9fa233adad1
+expected tree:         24cd152689ea64f2ba858a322ee9e9fa233adad1
+41009f630f^{tree} in this clone: 24cd152689ea64f2ba858a322ee9e9fa233adad1
+TREE MATCH
+
+=== 2026-11-29T19:59:56Z 2. worktree + git am
+  49598e32a0 AlonM | research(P2): opt-in two-pass streaming export reader for leanchecker --two-pass (local prototype)
+  2aa7529dc2 AlonM | research(P1): opt-in release of checked proof bodies in leanchecker replay (local prototype)
+  59c725fded AlonM | perf: reduce memory of the LeanExport reader
+  c32afa0844 Joachim Breitner | fix: make theorems opaque to the kernel as well (#14896)
+  7017a7f071 Joachim Breitner | fix: reject malformed inductive entries in `Kernel.Environment.replay` (#16717)
+  0eaf49f07f Sebastian Ullrich | chore: reduce `leanchecker` to `--from-export` (#16690)
+  1ec336f4c3 Sebastian Ullrich | backport: LeanChecker.lean hunk of #14362 (0a33d23a40), context for #16690 only
+  8cab84dbb2 Joachim Breitner | fix: reject replay map entries stored under a different name (#16677)
+  dfc00a6a97 Joachim Breitner | fix: replay type dependencies of all mutual inductive members in `Kernel.Environment.replay` (#16138)
+  86992eb6f7 Joachim Breitner | fix: replay `String.ofList` and `Char.ofNat` first in `Kernel.Environment.replay` (#15853)
+HEAD^{tree} = 24cd152689ea64f2ba858a322ee9e9fa233adad1
+expected    = 24cd152689ea64f2ba858a322ee9e9fa233adad1
+SOURCE TREE MATCH
+tree clean
+
+=== 2026-11-29T20:00:29Z 3. offline configure + build
+-- Build targets    : shared;static;object;tests
+-- 
+-- Configuring done (5.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: $WORK/lean4-repro/build/release
+-- Detecting C compile features
+-- Detecting C compile features - done
+cc: error: unrecognized command-line option ‘--print-target-triple’
+cc: fatal error: no input files
+compilation terminated.
+-- No build type selected, default to Release
+-- 64-bit machine detected
+-- Found PkgConfig: /usr/bin/pkg-config (found version "1.8.1") 
+-- Found GMP: $WORK/prefix/usr/include/x86_64-linux-gnu (found suitable version "6.3.0", minimum required is "6.3.0") 
+-- Checking for one of the modules 'libuv'
+--
+-- Detecting C compile features
+-- Detecting C compile features - done
+cc: error: unrecognized command-line option ‘--print-target-triple’
+cc: fatal error: no input files
+compilation terminated.
+-- No build type selected, default to Release
+-- 64-bit machine detected
+-- Found PkgConfig: /usr/bin/pkg-config (found version "1.8.1") 
+-- Found GMP: $WORK/prefix/usr/include/x86_64-linux-gnu (found suitable version "6.3.0", minimum required is "6.3.0") 
+-- Checking for one of the modules 'libuv'
+BUILD_EXIT=0 seconds=1959
+BUILD OK
+build log: $WORK/build_lean4-repro_1795982438.log
+
+=== 2026-11-29T20:33:17Z binary hashes (rebuild; not claimed equal to the measured build)
+8a30d1f78cd3eabf2be11098e41f20dbd7b8290283f76666161343efe2617a20  $WORK/lean4-repro/build/release/stage1/bin/leanchecker
+b59c9c738fe9ebec4cb1e8e520bede7c689dbdbe2140d0730a2e656bd03c4c9d  $WORK/lean4-repro/build/release/stage1/lib/lean/libleanshared.so
+measured build: leanchecker 8a30d1f78cd3eabf…, libleanshared 9cde28e5ed02d6b4…
+
+=== 2026-11-29T20:33:17Z 4. smoke test
+--- compact-prefix-20M: exit=0 wall=4s sha_before=987c40914c01 sha_after=987c40914c01 same=yes
+stdout: Lean default kernel accepts the solution
+leanchecker two-pass: streaming (5704 declaration lines, 357368 expressions, last-use table 1429472 bytes, live-keyed id table)
+PHASE p2 step_ms=1909 blocks=5704 decls=5704 exprs=357368 lastuse_bytes=1429472 table=live peak_live=13195 release_ops=746163 live_at_end=0
+--- compact-prefix-1024M: exit=0 wall=316s sha_before=898d2a6abd71 sha_after=898d2a6abd71 same=yes
+stdout: Lean default kernel accepts the solution
+leanchecker two-pass: streaming (110110 declaration lines, 18938821 expressions, last-use table 75755284 bytes, live-keyed id table)
+PHASE p2 step_ms=236098 blocks=110110 decls=110110 exprs=18938821 lastuse_bytes=75755284 table=live peak_live=380338 release_ops=41236669 live_at_end=0
+
+REPRO_BUILD_DONE

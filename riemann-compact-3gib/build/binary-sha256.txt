@@ -1,0 +1,3 @@
+8a30d1f78cd3eabf2be11098e41f20dbd7b8290283f76666161343efe2617a20  $WORK/envs/rz436-tip/bin/leanchecker
+9cde28e5ed02d6b4d791054d4aa575786b8ccee6f782fe47c9b8dddd82b57ade  $WORK/envs/rz436-tip/lib/lean/libleanshared.so
+$WORK/envs/rz436-tip/PROTOTYPE_DO_NOT_PUBLISH

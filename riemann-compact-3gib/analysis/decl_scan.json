@@ -1,0 +1,30 @@
+{
+ "file_bytes": 5172274528,
+ "lines": 94888225,
+ "names": 1356766,
+ "exprs": 93313601,
+ "decl_lines": 204583,
+ "lastuse_bytes": 373254404,
+ "bad_forward_refs": 0,
+ "peak_live": 1337501,
+ "peak_live_at_decl": 139238,
+ "peak_live_decl_name": "IntegralPlace.exists_isLatticeLevel",
+ "live_at_end": 0,
+ "lastuse_distance_hist": {
+  "0-0": 89268737,
+  "1-1": 176650,
+  "2-15": 443026,
+  "16-255": 524233,
+  "256-65535": 2051710,
+  "65536-inf": 849245
+ },
+ "scan_s": 174.7,
+ "total_s": 204.3,
+ "expect": {
+  "exprs": 93313601,
+  "decl_lines": 204583,
+  "peak_live": 1337501,
+  "lastuse_bytes": 373254404
+ },
+ "validated": true
+}

@@ -1,0 +1,90 @@
+From 415fe3dacb14d0eb6822efdff3c9d8cc2278303e Mon Sep 17 00:00:00 2001
+From: Joachim Breitner <mail@joachim-breitner.de>
+Date: Thu, 22 Oct 2026 07:37:01 +0000
+Subject: [PATCH 01/10] fix: replay `String.ofList` and `Char.ofNat` first in
+ `Kernel.Environment.replay` (#15853)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+This PR makes `Kernel.Environment.replay` add `String.ofList` and
+`Char.ofNat` (if present) before any other constant. The kernel unfolds
+string literals to `String.ofList [Char.ofNat n, …]`, but these
+constants are not syntactic dependencies of a declaration that reduces a
+string literal. So replay, which orders declarations only by their
+syntactic dependencies, could check such a declaration first and wrongly
+reject it, for example
+```lean
+theorem t1 : "abc" ++ "def" = "abcdef" := by decide
+```
+(reported via comparator, where both `leanchecker --from-export` and
+lean4lean reject it).
+
+Exports without these constants still replay as before.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+(cherry picked from commit 94e0a0e4f6f4c3fa207aa7738fdd198067b4b3de)
+---
+ src/Lean/Replay.lean                                   |  6 ++++++
+ tests/pkg/leanchecker/LeanCheckerTests/StringLit.lean  | 10 ++++++++++
+ .../leanchecker/LeanCheckerTests/StringLit.lean.export |  3 +++
+ .../StringLit.lean.export.out.expected                 |  1 +
+ 4 files changed, 20 insertions(+)
+ create mode 100644 tests/pkg/leanchecker/LeanCheckerTests/StringLit.lean
+ create mode 100644 tests/pkg/leanchecker/LeanCheckerTests/StringLit.lean.export
+ create mode 100644 tests/pkg/leanchecker/LeanCheckerTests/StringLit.lean.export.out.expected
+
+diff --git a/src/Lean/Replay.lean b/src/Lean/Replay.lean
+index 0f93e850f8..dd7790e835 100644
+--- a/src/Lean/Replay.lean
++++ b/src/Lean/Replay.lean
+@@ -183,6 +183,12 @@ public def replay (newConstants : Std.HashMap Name ConstantInfo) (env : Kernel.E
+       remaining := remaining.insert n
+   let (_, s) ← StateRefT'.run (s := { env, remaining }) do
+     ReaderT.run (r := { newConstants }) do
++      -- The kernel unfolds string literals to `String.ofList [Char.ofNat n, ...]`
++      -- (see `string_lit_to_constructor`), so these constants are needed to check any declaration
++      -- that reduces a string literal, but `getUsedConstants` does not report them.
++      -- Replay them (if present) before anything else.
++      replayConstant ``String.ofList
++      replayConstant ``Char.ofNat
+       for n in remaining do
+         replayConstant n
+       checkPostponedConstructors
+diff --git a/tests/pkg/leanchecker/LeanCheckerTests/StringLit.lean b/tests/pkg/leanchecker/LeanCheckerTests/StringLit.lean
+new file mode 100644
+index 0000000000..4a8db83530
+--- /dev/null
++++ b/tests/pkg/leanchecker/LeanCheckerTests/StringLit.lean
+@@ -0,0 +1,10 @@
++-- Test: string literal reduction needs `String.ofList` and `Char.ofNat`
++--
++-- The kernel unfolds string literals to `String.ofList [Char.ofNat n, ...]`, but `t1` does not
++-- refer to these constants syntactically. `replay` must still add them before checking `t1`.
++
++theorem t1 : "abc" ++ "def" = "abcdef" := by decide
++
++theorem triv : True :=
++  have _h : "abc" ++ "def" = "abcdef" := t1
++  True.intro
+diff --git a/tests/pkg/leanchecker/LeanCheckerTests/StringLit.lean.export b/tests/pkg/leanchecker/LeanCheckerTests/StringLit.lean.export
+new file mode 100644
+index 0000000000..743cbbd37b
+--- /dev/null
++++ b/tests/pkg/leanchecker/LeanCheckerTests/StringLit.lean.export
+@@ -0,0 +1,3 @@
++triv
++String.ofList
++Char.ofNat
+diff --git a/tests/pkg/leanchecker/LeanCheckerTests/StringLit.lean.export.out.expected b/tests/pkg/leanchecker/LeanCheckerTests/StringLit.lean.export.out.expected
+new file mode 100644
+index 0000000000..2f573b7a4e
+--- /dev/null
++++ b/tests/pkg/leanchecker/LeanCheckerTests/StringLit.lean.export.out.expected
+@@ -0,0 +1 @@
++Lean default kernel accepts the solution
+-- 
+2.43.0
+

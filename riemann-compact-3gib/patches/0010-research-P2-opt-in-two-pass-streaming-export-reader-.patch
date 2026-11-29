@@ -1,0 +1,631 @@
+From 1ae04aad3a5fa917900c11cd2446d31010589bd6 Mon Sep 17 00:00:00 2001
+From: AlonM <39011515+alonbase@users.noreply.github.com>
+Date: Sat, 28 Nov 2026 01:15:13 +0200
+Subject: [PATCH 10/10] research(P2): opt-in two-pass streaming export reader
+ for leanchecker --two-pass (local prototype)
+
+Default behaviour unchanged.
+
+(cherry picked from commit d00fad791fd3636014b4df381be46d18020fd93d)
+---
+ src/LeanChecker.lean      | 177 ++++++++++++++-----
+ src/LeanExport/Parse.lean | 358 +++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 492 insertions(+), 43 deletions(-)
+
+diff --git a/src/LeanChecker.lean b/src/LeanChecker.lean
+index 4948eaf30c..2a7f4759e1 100644
+--- a/src/LeanChecker.lean
++++ b/src/LeanChecker.lean
+@@ -15,47 +15,146 @@ def println (msg : String) (silent : Bool) : IO Unit :=
+ def phase (on : Bool) (t0 : Nat) (what : String) : IO Unit := do
+   if on then IO.eprintln s!"PHASE {what} ms={((← IO.monoNanosNow) - t0) / 1000000}"
+ 
+-def checkExport (args : List String) (silent dropProofs : Bool) : IO UInt32 := do
+-  let [exportFile] := args |
+-    throw <| IO.userError s!"Exactly one export file expected but got: {args}"
+-  let phases := (← IO.getEnv "LEANCHECKER_PHASES") == some "1"
+-  let t0 ← IO.monoNanosNow
+-  IO.FS.withFile exportFile .read fun handle => do
+-    let exportEnv ← LeanExport.parseStream (.ofHandle handle)
+-    phase phases t0 "parse_end"
+-    let env ← Lean.mkEmptyEnvironment
+-    let mut kernelEnv := env.toKernelEnv
+-    let origConstMap := exportEnv.constMap
+-    -- Lean's kernel interprets just the addition of `Quot as adding all of these so adding them
+-    -- multiple times leads to errors.
+-    let quotTargets := [`Quot.mk, `Quot.lift, `Quot.ind]
+-    let verifyTargets := `Quot :: quotTargets
+-    -- The quotient post-check needs only these infos; extracting them first leaves the parsed map
+-    -- with no other owner during replay (P1).
+-    let quotInfos := verifyTargets.filterMap fun t => (origConstMap[t]?).map (t, ·)
+-    let kernelConstMap := quotTargets.foldl (init := origConstMap) (·.erase ·)
+-    try
+-      let (kenv, releaseNs, released) ← kernelEnv.replayWithStats kernelConstMap (dropProofs := dropProofs)
+-      kernelEnv := kenv
+-      phase phases t0 "replay_end"
+-      if phases then IO.eprintln s!"PHASE release_ms={releaseNs / 1000000} released_theorems={released}"
+-      println "Lean default kernel accepts the solution" silent
+-    catch e =>
+-      println s!"Lean default kernel rejects the solution: {e}" silent
+-      return 1
++-- Lean's kernel interprets just the addition of `Quot as adding all of these so adding them
++-- multiple times leads to errors.
++def quotTargets : List Name := [`Quot.mk, `Quot.lift, `Quot.ind]
++def verifyTargets : List Name := `Quot :: quotTargets
++
++def quotPostCheck (kernelEnv : Kernel.Environment) (quotInfos : List (Name × ConstantInfo))
++    (silent phases : Bool) (t0 : Nat) : IO UInt32 := do
++  try
++    for (quotTarget, info) in quotInfos do
++      do
++        let some info' := kernelEnv.find? quotTarget |
++          throw <| .userError s!"Could not find quotient constant in final kernel env: {quotTarget}"
++        if info != info' then
++          throw <| IO.userError s!"Quotient constant mismatch on: {quotTarget}"
++    phase phases t0 "postcheck_end"
++    return 0
++  catch e =>
++    println s!"Quotient post-check rejects the solution: {e}" silent
++    return 1
+ 
++/-- The one-pass reader, then replay of the whole constant map (P1: optionally releasing proofs). -/
++def checkOnePass (handle : IO.FS.Handle) (silent dropProofs phases : Bool) (t0 : Nat) : IO UInt32 := do
++  let exportEnv ← LeanExport.parseStream (.ofHandle handle)
++  phase phases t0 "parse_end"
++  let env ← Lean.mkEmptyEnvironment
++  let mut kernelEnv := env.toKernelEnv
++  let origConstMap := exportEnv.constMap
++  -- The quotient post-check needs only these infos; extracting them first leaves the parsed map
++  -- with no other owner during replay (P1).
++  let quotInfos := verifyTargets.filterMap fun t => (origConstMap[t]?).map (t, ·)
++  let kernelConstMap := quotTargets.foldl (init := origConstMap) (·.erase ·)
++  try
++    let (kenv, releaseNs, released) ← kernelEnv.replayWithStats kernelConstMap (dropProofs := dropProofs)
++    kernelEnv := kenv
++    phase phases t0 "replay_end"
++    if phases then IO.eprintln s!"PHASE release_ms={releaseNs / 1000000} released_theorems={released}"
++    println "Lean default kernel accepts the solution" silent
++  catch e =>
++    println s!"Lean default kernel rejects the solution: {e}" silent
++    return 1
++  quotPostCheck kernelEnv quotInfos silent phases t0
++
++/--
++P2 pass 2 (`--two-pass`, research prototype): stream the file a second time through the same handle,
++replaying each declaration line as soon as it is parsed (theorem proofs released as in P1), then
++compare the content with pass 1 before accepting.
++-/
++def checkStreaming (exportFile : String) (handle : IO.FS.Handle) (hints : LeanExport.TwoPassHints)
++    (silent phases : Bool) (t0 : Nat) : IO UInt32 := do
++  let log (msg : String) : IO Unit := unless silent do IO.eprintln s!"leanchecker two-pass: {msg}"
++  phase phases t0 "pass1_end"
++  let mut hints := hints
++  if let some src ← IO.getEnv "LEANCHECKER_P2_TEST_REWRITE" then
++    log s!"TEST HOOK: overwriting the input with {src} between the passes"
++    IO.FS.writeBinFile exportFile (← IO.FS.readBinFile src)
++  if let some i ← IO.getEnv "LEANCHECKER_P2_TEST_LIE" then
++    log s!"TEST HOOK: pass 1 now claims that expression {i} is last used by declaration line #0"
++    hints := hints.withLastUse i.toNat! 0
++  let dense := (← IO.getEnv "LEANCHECKER_P2_TABLE") == some "dense"
++  handle.rewind
++  log s!"streaming ({hints.decls} declaration lines, {hints.exprs} expressions, last-use table {hints.lastUse.size} bytes, {if dense then "dense" else "live-keyed"} id table)"
++  let env ← Lean.mkEmptyEnvironment
++  let envRef ← IO.mkRef (some env.toKernelEnv)
++  let quotRef ← IO.mkRef ([] : List (Name × ConstantInfo))
++  let kernelErr ← IO.mkRef (none : Option IO.Error)
++  -- step ns, release ns, released theorems, declaration lines replayed
++  let statRef ← IO.mkRef ((0, 0, 0, 0) : Nat × Nat × Nat × Nat)
++  let step (block : Std.HashMap Name ConstantInfo) : IO Unit := do
++    let t1 ← IO.monoNanosNow
++    for t in verifyTargets do
++      if let some ci := block[t]? then quotRef.modify ((t, ci) :: ·)
++    let block := quotTargets.foldl (init := block) (·.erase ·)
++    let first := block.keys.head?
++    -- take the environment out of the reference so that it stays unshared while it is extended
++    let some kenv ← envRef.modifyGet (fun e => (e, none)) |
++      throw <| .userError "two-pass: internal error (environment missing)"
+     try
+-      for (quotTarget, info) in quotInfos do
+-        do
+-          let some info' := kernelEnv.find? quotTarget |
+-            throw <| .userError s!"Could not find quotient constant in final kernel env: {quotTarget}"
+-          if info != info' then
+-            throw <| IO.userError s!"Quotient constant mismatch on: {quotTarget}"
+-      phase phases t0 "postcheck_end"
+-      return 0
++      let (kenv, releaseNs, released) ← kenv.replayWithStats block (dropProofs := true)
++      envRef.set (some kenv)
++      let t2 ← IO.monoNanosNow
++      statRef.modify fun (a, b, c, d) => (a + (t2 - t1), b + releaseNs, c + released, d + 1)
++      -- declarations whose replay takes >= 250 ms (to locate kernel-transient memory peaks)
++      if phases && t2 - t1 ≥ 250000000 then
++        IO.eprintln s!"PHASE slow_decl ms={(t2 - t1) / 1000000} end_ms={(t2 - t0) / 1000000} name={first}"
+     catch e =>
+-      println s!"Quotient post-check rejects the solution: {e}" silent
++      kernelErr.set (some e)
++      throw e
++  let mut stats : Option LeanExport.TwoPassStats := none
++  try
++    stats := some (← LeanExport.twoPassStream (.ofHandle handle) hints dense step)
++  catch e =>
++    if let some ke ← kernelErr.get then
++      println s!"Lean default kernel rejects the solution: {ke}" silent
+       return 1
++    throw e
++  phase phases t0 "replay_end"
++  let (stepNs, releaseNs, released, blocks) ← statRef.get
++  if phases then
++    IO.eprintln s!"PHASE release_ms={releaseNs / 1000000} released_theorems={released}"
++    if let some st := stats then
++      IO.eprintln s!"PHASE p2 step_ms={stepNs / 1000000} blocks={blocks} decls={hints.decls} exprs={hints.exprs} lastuse_bytes={hints.lastUse.size} table={if dense then "dense" else "live"} peak_live={st.peakLive} release_ops={st.releaseOps} live_at_end={st.liveAtEnd}"
++  println "Lean default kernel accepts the solution" silent
++  let some kernelEnv ← envRef.get | throw <| .userError "two-pass: internal error (environment missing)"
++  let quot ← quotRef.get
++  let quotInfos := verifyTargets.filterMap fun t => (quot.lookup t).map (t, ·)
++  quotPostCheck kernelEnv quotInfos silent phases t0
++
++/--
++P2 (`--two-pass`): stream regular files in two passes; fall back to the one-pass reader for other
++inputs and for files whose pass 1 finds anything it cannot prove streamable. The path taken is
++logged on stderr (prefix `leanchecker two-pass:`) unless `--silent`.
++-/
++def checkTwoPass (exportFile : String) (silent dropProofs phases : Bool) (t0 : Nat) : IO UInt32 := do
++  let log (msg : String) : IO Unit := unless silent do IO.eprintln s!"leanchecker two-pass: {msg}"
++  let mut regular := false
++  try
++    regular := (← System.FilePath.metadata exportFile).type == .file
++  catch _ =>
++    pure ()
++  IO.FS.withFile exportFile .read fun handle => do
++    if !regular then
++      log "fallback to the one-pass reader: the input is not a regular file"
++      checkOnePass handle silent dropProofs phases t0
++    else
++      match ← LeanExport.twoPassScan (.ofHandle handle) with
++      | .error reason =>
++        log s!"fallback to the one-pass reader: {reason}"
++        handle.rewind
++        checkOnePass handle silent dropProofs phases t0
++      | .ok hints => checkStreaming exportFile handle hints silent phases t0
++
++def checkExport (args : List String) (silent dropProofs twoPass : Bool) : IO UInt32 := do
++  let [exportFile] := args |
++    throw <| IO.userError s!"Exactly one export file expected but got: {args}"
++  let phases := (← IO.getEnv "LEANCHECKER_PHASES") == some "1"
++  let t0 ← IO.monoNanosNow
++  if twoPass then
++    checkTwoPass exportFile silent dropProofs phases t0
++  else
++    IO.FS.withFile exportFile .read fun handle => checkOnePass handle silent dropProofs phases t0
+ 
+ /--
+ Run as `leanchecker --from-export FILE` to replay all declarations of the given `leanexport` output
+@@ -65,5 +164,5 @@ exit code.
+ def main (args : List String) : IO UInt32 := do
+   let (flags, args) := args.partition fun s => s.startsWith "-"
+   unless "--from-export" ∈ flags do
+-    throw <| IO.userError "usage: leanchecker [--silent] [--drop-proofs] --from-export FILE"
+-  checkExport args ("--silent" ∈ flags) ("--drop-proofs" ∈ flags)
++    throw <| IO.userError "usage: leanchecker [--silent] [--drop-proofs] [--two-pass] --from-export FILE"
++  checkExport args ("--silent" ∈ flags) ("--drop-proofs" ∈ flags) ("--two-pass" ∈ flags)
+diff --git a/src/LeanExport/Parse.lean b/src/LeanExport/Parse.lean
+index efc2b4e531..d2ba4653f9 100644
+--- a/src/LeanExport/Parse.lean
++++ b/src/LeanExport/Parse.lean
+@@ -7,6 +7,7 @@ module
+ 
+ prelude
+ public import Std.Data.HashMap
++import Std.Data.HashSet
+ public import Lean.Declaration
+ import Init.Data.Array.GetLit
+ import Init.Data.String.Search
+@@ -64,6 +65,12 @@ def insert (t : IdTable α) (i : Nat) (x : α) : IdTable α :=
+   match t with
+   | ⟨dense, sparse⟩ => if i == dense.size then ⟨dense.push x, sparse⟩ else ⟨dense, sparse.insert i x⟩
+ 
++/-- P2: overwrites the bound index `i`. -/
++@[inline]
++def set (t : IdTable α) (i : Nat) (x : α) : IdTable α :=
++  match t with
++  | ⟨dense, sparse⟩ => if i < dense.size then ⟨dense.set! i x, sparse⟩ else ⟨dense, sparse.insert i x⟩
++
+ end IdTable
+ 
+ structure State where
+@@ -74,6 +81,35 @@ structure State where
+   recursorRuleMap : Std.HashMap Nat Lean.RecursorRule := {}
+   constMap : Std.HashMap Lean.Name Lean.ConstantInfo := {}
+   constOrder : Array Lean.Name := #[]
++  /-- P2 (`leanchecker --two-pass`): 0 = the one-pass reader (the fields below stay unused),
++  1 = pass 1 (scan), 2 = pass 2 (stream). -/
++  mode : UInt8 := 0
++  /-- Pass 2: a dense id table with fail-closed stubs in released slots, instead of the live-keyed map. -/
++  denseTable : Bool := false
++  /-- Pass 2 (live-keyed table): the bound expressions whose last use has not passed yet. -/
++  live : Std.HashMap Nat Lean.Expr := {}
++  /-- Both passes: the number of expression ids bound so far; ids must be exactly `0, 1, 2, …`. -/
++  nextExpr : Nat := 0
++  /-- `UInt32` (little-endian) per expression id: the index of the declaration line at or after the
++  id's last textual reference. Written by pass 1, read by pass 2. -/
++  lastUse : ByteArray := .empty
++  /-- Both passes: the index of the current (or next) declaration line. -/
++  curDecl : Nat := 0
++  /-- Pass 2: ids last used by the current declaration line, released after it is replayed. -/
++  freeQ : Array Nat := #[]
++  /-- Pass 2: names of the declarations already handed to the caller (duplicate check). -/
++  seen : Std.HashSet Lean.Name := {}
++  /-- Pass 1: declaration name ↦ index of its declaration line. -/
++  declared : Std.HashMap Lean.Name Nat := {}
++  /-- Pass 1: constants referenced since the last declaration line and not declared yet. -/
++  pendingConsts : Array Lean.Name := #[]
++  firstNat : Option Nat := none
++  firstStr : Option Nat := none
++  lines : Nat := 0
++  bytes : Nat := 0
++  digest : UInt64 := 7
++  peakLive : Nat := 0
++  releaseOps : Nat := 0
+ 
+ abbrev M := StateT State <| IO
+ 
+@@ -106,16 +142,74 @@ def addLevel (uidx : Nat) (l : Lean.Level) : M Unit := do
+     fail s!"Level index {uidx} bound twice"
+   modify fun s => { s with levelMap := s.levelMap.insert uidx l }
+ 
++/-! P2 helpers: 4-byte little-endian entries of `State.lastUse`. -/
++
++@[inline] def getU32 (a : ByteArray) (i : Nat) : Nat :=
++  let j := 4 * i
++  (a.get! j).toNat ||| ((a.get! (j + 1)).toNat <<< 8) ||| ((a.get! (j + 2)).toNat <<< 16) |||
++    ((a.get! (j + 3)).toNat <<< 24)
++
++@[inline] def setU32 (a : ByteArray) (i v : Nat) : ByteArray :=
++  let j := 4 * i
++  let a := a.set! j v.toUInt8
++  let a := a.set! (j + 1) (v >>> 8).toUInt8
++  let a := a.set! (j + 2) (v >>> 16).toUInt8
++  a.set! (j + 3) (v >>> 24).toUInt8
++
++@[inline] def pushU32 (a : ByteArray) (v : Nat) : ByteArray :=
++  (((a.push v.toUInt8).push (v >>> 8).toUInt8).push (v >>> 16).toUInt8).push (v >>> 24).toUInt8
++
++/-- P2 pass 2: the value left in a released slot of the dense table (fail-closed: no such constant). -/
++def releasedExpr : Lean.Expr := .const `_leanchecker.releasedExpr []
++
++/-- P2 pass 2: look up an expression. A use after the last use recorded by pass 1 is an error, so a
++wrong pass 1 can only cause a rejection. -/
++def getExprTP (eidx : Nat) : M Lean.Expr := do
++  unless eidx < (← get).nextExpr do fail s!"Expr not found {eidx}"
++  let lu := getU32 (← get).lastUse eidx
++  let cur := (← get).curDecl
++  if lu < cur then
++    fail s!"two-pass: expression {eidx} is used after its recorded last use (declaration line #{lu}, now #{cur}); its slot was released"
++  if lu == cur then
++    modify fun s => { s with freeQ := s.freeQ.push eidx }
++  if (← get).denseTable then
++    let some e := (← get).exprMap.get? eidx | fail s!"Expr not found {eidx}"
++    return e
++  let some e := (← get).live[eidx]? | fail s!"Expr not found {eidx}"
++  return e
++
++/-- P2 pass 2: bind an expression. Ids must follow pass 1's sequence; an id below the next expected
++one was bound before (possibly released since) and is rejected as in the one-pass reader. -/
++def addExprTP (eidx : Nat) (e : Lean.Expr) : M Unit := do
++  let n := (← get).nextExpr
++  if eidx < n then
++    fail s!"Expr index {eidx} bound twice"
++  unless eidx == n && 4 * eidx < (← get).lastUse.size do
++    fail s!"two-pass: expression id {eidx} does not match pass 1 (expected {n})"
++  if getU32 (← get).lastUse eidx ≤ (← get).curDecl then
++    modify fun s => { s with freeQ := s.freeQ.push eidx }
++  if (← get).denseTable then
++    modify fun s => { s with exprMap := s.exprMap.insert eidx e, nextExpr := n + 1 }
++  else
++    modify fun s => { s with live := s.live.insert eidx e, nextExpr := n + 1 }
++    modify fun s => { s with peakLive := max s.peakLive s.live.size }
++
+ @[inline]
+ def getExpr (eidx : Nat) : M Lean.Expr := do
++  if (← get).mode == 2 then
++    let e ← getExprTP eidx
++    return e
+   let some e := (← get).exprMap.get? eidx | fail s!"Expr not found {eidx}"
+   return e
+ 
+ @[inline]
+ def addExpr (eidx : Nat) (e : Lean.Expr) : M Unit := do
+-  if (← get).exprMap.contains eidx then
+-    fail s!"Expr index {eidx} bound twice"
+-  modify fun s => { s with exprMap := s.exprMap.insert eidx e }
++  if (← get).mode == 2 then
++    addExprTP eidx e
++  else
++    if (← get).exprMap.contains eidx then
++      fail s!"Expr index {eidx} bound twice"
++    modify fun s => { s with exprMap := s.exprMap.insert eidx e }
+ 
+ @[inline]
+ def getRecursorRule (ridx : Nat) : M Lean.RecursorRule := do
+@@ -130,7 +224,7 @@ def addRecursorRule (ridx : Nat) (r : Lean.RecursorRule) : M Unit := do
+ 
+ @[inline]
+ def addConst (name : Lean.Name) (d : Lean.ConstantInfo) : M Unit := do
+-  if (← get).constMap.contains name then
++  if (← get).constMap.contains name || (← get).seen.contains name then
+     fail s!"Duplicate declaration: {name}"
+   modify fun s => {
+     s with
+@@ -547,6 +641,212 @@ def parseFile : M Unit := do
+   parseMdata
+   parseItems
+ 
++/-! ## P2: opt-in two-pass (streaming) reader for `leanchecker --two-pass` (research prototype)
++
++Pass 1 (`scanLines`) reads the file without building any `Expr` or `ConstantInfo` (only names). For
++every expression id it records the index of the declaration line at or after the id's last textual
++reference, and it checks conditions under which replaying each declaration line immediately, in
++file order, gives the verdict of the one-pass reader. Anything else throws; the caller then falls
++back to the one-pass reader. Pass 1 is a hint: nothing it records is trusted by pass 2.
++
++Pass 2 (`streamItems`) parses the file again with the ordinary functions, hands each declaration
++line's constants to the caller, and then releases the id slots whose recorded last use has passed.
++-/
++
++def quotNames : Array Name := #[`Quot, `Quot.mk, `Quot.lift, `Quot.ind]
++
++/-- Pass 1: `n` must be an expression id bound on an earlier line; record its use. -/
++def useExpr1 (n : Nat) : M Unit := do
++  unless n < (← get).nextExpr do
++    fail s!"expression {n} is referenced before it is bound"
++  modify fun s => { s with lastUse := setU32 s.lastUse n s.curDecl }
++
++/-- Pass 1: a reference to the constant `n` (a `const` or `proj` node). It must be declared on an
++earlier line, or by the next declaration line (checked there). -/
++def useConst1 (n : Name) : M Unit := do
++  if (n == `Quot.mk || n == `Quot.lift || n == `Quot.ind) && !(← get).declared.contains `Quot then
++    fail s!"'{n}' is referenced before 'Quot' is declared"
++  unless (← get).declared.contains n do
++    modify fun s => { s with pendingConsts := s.pendingConsts.push n }
++
++def natField (o : Std.TreeMap.Raw String Json) (k : String) : M Nat := do
++  let some (.num (i : Nat)) := o[k]? | fail s!"field '{k}' is missing or not a natural number"
++  return i
++
++def natsField (o : Std.TreeMap.Raw String Json) (k : String) : M (Array Nat) := do
++  let some (.arr a) := o[k]? | fail s!"field '{k}' is missing or not an array"
++  a.mapM fun j => do
++    let .num (i : Nat) := j | fail s!"field '{k}' has an entry that is not a natural number"
++    return i
++
++def objsField (o : Std.TreeMap.Raw String Json) (k : String) :
++    M (Array (Std.TreeMap.Raw String Json)) := do
++  let some (.arr a) := o[k]? | fail s!"field '{k}' is missing or not an array"
++  a.mapM fun j => do
++    let .obj x := j | fail s!"field '{k}' has an entry that is not an object"
++    return x
++
++def scanExpr (idx : Nat) (kind : String) (data : Json) : M Unit := do
++  unless idx == (← get).nextExpr do
++    fail s!"expression ids are not dense and in order (got {idx}, expected {(← get).nextExpr})"
++  unless (← get).curDecl < 4294967295 do
++    fail "too many declaration lines"
++  match kind, data with
++  | "bvar", _ => pure ()
++  | "sort", _ => pure ()
++  | "natVal", _ =>
++    if (← get).firstNat.isNone then
++      modify fun s => { s with firstNat := some s.curDecl }
++  | "strVal", _ =>
++    if (← get).firstStr.isNone then
++      modify fun s => { s with firstStr := some s.curDecl }
++  | "const", .obj o =>
++    useConst1 (← getName (← natField o "name"))
++  | "app", .obj o =>
++    useExpr1 (← natField o "fn")
++    useExpr1 (← natField o "arg")
++  | "lam", .obj o =>
++    useExpr1 (← natField o "type")
++    useExpr1 (← natField o "body")
++  | "forallE", .obj o =>
++    useExpr1 (← natField o "type")
++    useExpr1 (← natField o "body")
++  | "letE", .obj o =>
++    useExpr1 (← natField o "type")
++    useExpr1 (← natField o "value")
++    useExpr1 (← natField o "body")
++  | "proj", .obj o =>
++    useConst1 (← getName (← natField o "typeName"))
++    useExpr1 (← natField o "struct")
++  | "mdata", .obj o =>
++    useExpr1 (← natField o "expr")
++  | _, _ => fail s!"unexpected expression line of kind '{kind}'"
++  modify fun s => { s with lastUse := pushU32 s.lastUse s.curDecl, nextExpr := s.nextExpr + 1 }
++
++def scanDecl (kind : String) (data : Std.TreeMap.Raw String Json) : M Unit := do
++  let mut names : Array Name := #[]
++  let mut exprs : Array Nat := #[]
++  match kind with
++  | "axiom" | "quot" =>
++    names := #[(← getName (← natField data "name"))]
++    exprs := #[(← natField data "type")]
++  | "def" | "thm" | "opaque" =>
++    names := #[(← getName (← natField data "name"))]
++    exprs := #[(← natField data "type"), (← natField data "value")]
++  | "inductive" =>
++    let types ← objsField data "types"
++    let ctors ← objsField data "ctors"
++    let recs ← objsField data "recs"
++    let tn ← types.mapM fun t => do getName (← natField t "name")
++    let cn ← ctors.mapM fun c => do getName (← natField c "name")
++    let rn ← recs.mapM fun r => do getName (← natField r "name")
++    for t in types do
++      exprs := exprs.push (← natField t "type")
++      for a in (← natsField t "all") do
++        unless tn.contains (← getName a) do
++          fail s!"inductive line: the 'all' field names a type outside the line"
++      for c in (← natsField t "ctors") do
++        unless cn.contains (← getName c) do
++          fail s!"inductive line: a type lists a constructor outside the line"
++    for c in ctors do
++      exprs := exprs.push (← natField c "type")
++    for r in recs do
++      exprs := exprs.push (← natField r "type")
++      for a in (← natsField r "all") do
++        let n ← getName a
++        unless tn.contains n || (← get).declared.contains n do
++          fail s!"inductive line: recursor 'all' names '{n}', neither in the line nor declared earlier"
++      for rule in (← objsField r "rules") do
++        exprs := exprs.push (← natField rule "rhs")
++    names := tn ++ cn ++ rn
++  | _ => fail s!"unknown declaration kind '{kind}'"
++  if kind == "quot" && !quotNames.contains names[0]! then
++    fail s!"quot declaration with an unexpected name '{names[0]!}'"
++  for e in exprs do
++    useExpr1 e
++  -- an `inductive` line with no members declares nothing; it is not a declaration line
++  if names.isEmpty then return
++  for n in (← get).pendingConsts do
++    unless names.contains n do
++      fail s!"constant '{n}' is referenced before its declaration (a forward reference, or undeclared)"
++  for n in names do
++    if (← get).declared.contains n then
++      fail s!"duplicate declaration '{n}'"
++    modify fun s => { s with declared := s.declared.insert n s.curDecl }
++  modify fun s => { s with pendingConsts := #[], curDecl := s.curDecl + 1 }
++
++def scanItem (line : String) : M Unit := do
++  let obj ← parseJsonObj line
++  let kv := obj.toList
++  let kv := match kv with
++    | [x, y@("in", _)] => [y,x]
++    | [x, y@("ie", _)] => [y,x]
++    | [x, y@("il", _)] => [y,x]
++    | _ => kv
++  match kv with
++  | [("in", .num (idx : Nat)), ("str", data)] => addName idx <| ← parseNameStr data
++  | [("in", .num (idx : Nat)), ("num", data)] => addName idx <| ← parseNameNum data
++  | [("il", .num _), _] => pure ()
++  | [("ie", .num (idx : Nat)), (kind, data)] => scanExpr idx kind data
++  | [(kind, .obj data)] => scanDecl kind data
++  | _ => fail s!"unknown export object with keys {obj.keys}"
++
++/-- Both passes: line count, byte count and a 64-bit digest of every line read. -/
++@[inline] def noteLine (line : String) : M Unit :=
++  modify fun s => { s with
++    lines := s.lines + 1, bytes := s.bytes + line.utf8ByteSize, digest := mixHash s.digest (hash line) }
++
++partial def scanLines : M Unit := do
++  let line ← (← get).stream.getLine
++  unless line.isEmpty do
++    noteLine line
++    -- the first line is the metadata header, which the one-pass reader skips unread
++    if (← get).lines > 1 then
++      scanItem line
++    scanLines
++
++/-- Pass 1, at the end: the constants the kernel uses without a `const` node must come early enough. -/
++def scanFinish : M Unit := do
++  let s ← get
++  let before (n : Name) (first : Option Nat) (what : String) : M Unit := do
++    if let (some j, some k) := (s.declared[n]?, first) then
++      unless j < k do
++        fail s!"'{n}' is declared after the first {what} literal"
++  before `Nat s.firstNat "natural-number"
++  for n in [`Nat, `String, `String.ofList, `Char.ofNat] do
++    before n s.firstStr "string"
++  if let (some e, some q) := (s.declared[`Eq]?, s.declared[`Quot]?) then
++    unless e < q do
++      fail "'Eq' is declared after 'Quot'"
++
++/-- Pass 2: release the slots of the ids last used by the declaration line just replayed. -/
++def releaseQueued : M Unit := do
++  let q := (← get).freeQ
++  modify fun s => { s with freeQ := #[], releaseOps := s.releaseOps + q.size }
++  if (← get).denseTable then
++    for i in q do
++      modify fun s => { s with exprMap := s.exprMap.set i releasedExpr }
++  else
++    for i in q do
++      modify fun s => { s with live := s.live.erase i }
++
++partial def streamItems (expect : Nat) (step : Std.HashMap Name ConstantInfo → IO Unit) : M Unit := do
++  let line ← (← get).stream.getLine
++  unless line.isEmpty do
++    noteLine line
++    unless (← get).lines ≤ expect do
++      fail "two-pass: the file has more lines than in pass 1"
++    if (← get).lines > 1 then
++      parseItem line
++      unless (← get).constMap.isEmpty do
++        let block := (← get).constMap
++        modify fun s => { s with constMap := {}, constOrder := #[] }
++        modify fun s => { s with seen := block.fold (fun acc n _ => acc.insert n) s.seen }
++        step block
++        releaseQueued
++        modify fun s => { s with curDecl := s.curDecl + 1 }
++    streamItems expect step
++
+ end Parse
+ 
+ public def parseStream (stream : IO.FS.Stream) : IO ExportedEnv := do
+@@ -557,6 +857,56 @@ public def parseStream (stream : IO.FS.Stream) : IO ExportedEnv := do
+     constOrder,
+   }
+ 
++/-- P2: what pass 1 hands to pass 2. Untrusted by pass 2 (see `twoPassStream`). -/
++public structure TwoPassHints where
++  /-- `UInt32` LE per expression id: index of the declaration line at or after its last reference. -/
++  lastUse : ByteArray
++  exprs : Nat
++  decls : Nat
++  lines : Nat
++  bytes : Nat
++  digest : UInt64
++
++public structure TwoPassStats where
++  peakLive : Nat
++  releaseOps : Nat
++  liveAtEnd : Nat
++
++/-- Test hook: pretend pass 1 recorded `v` as the last use of expression `i`. -/
++public def TwoPassHints.withLastUse (h : TwoPassHints) (i v : Nat) : TwoPassHints :=
++  { h with lastUse := Parse.setU32 h.lastUse i v }
++
++/--
++P2 pass 1 over `stream` (a regular file). `.error reason` means the file must be read by the
++one-pass reader (`parseStream`) instead.
++-/
++public def twoPassScan (stream : IO.FS.Stream) : IO (Except String TwoPassHints) := do
++  try
++    let (_, s) ← StateT.run (Parse.scanLines *> Parse.scanFinish) ({ stream, mode := 1 } : Parse.State)
++    -- exact-size copy: drops the capacity slack of the pushes
++    let lastUse := s.lastUse.extract 0 s.lastUse.size
++    return .ok { lastUse, exprs := s.nextExpr, decls := s.curDecl, lines := s.lines, bytes := s.bytes,
++                 digest := s.digest }
++  catch e =>
++    return .error (toString e)
++
++/--
++P2 pass 2 over `stream` (the same file, rewound). Calls `step` with the constants of each declaration
++line, in file order, then releases the id slots last used by that line. `hints` are untrusted: a use
++after the recorded last use, a rebinding, an id sequence or a file content (lines, bytes, digest)
++that differs from pass 1 is an error, so a wrong pass 1 can only cause a rejection.
++-/
++public def twoPassStream (stream : IO.FS.Stream) (hints : TwoPassHints) (dense : Bool)
++    (step : Std.HashMap Lean.Name Lean.ConstantInfo → IO Unit) : IO TwoPassStats := do
++  let init : Parse.State := {
++    stream, mode := 2, denseTable := dense, lastUse := hints.lastUse,
++    exprMap := { dense := if dense then Array.emptyWithCapacity hints.exprs else #[] } }
++  let (_, s) ← StateT.run (Parse.streamItems hints.lines step) init
++  unless s.lines == hints.lines && s.bytes == hints.bytes && s.digest == hints.digest &&
++      s.nextExpr == hints.exprs && s.curDecl == hints.decls do
++    throw <| .userError s!"two-pass: the file changed between the passes (pass 1: {hints.lines} lines, {hints.bytes} bytes, digest {hints.digest}, {hints.exprs} expressions, {hints.decls} declaration lines; pass 2: {s.lines}, {s.bytes}, {s.digest}, {s.nextExpr}, {s.curDecl})"
++  return { peakLive := s.peakLive, releaseOps := s.releaseOps, liveAtEnd := s.live.size }
++
+ -- We cannot turn pure Strings into Streams?
+ -- def parse (input : String) : Except String ExportedEnv := do
+ --   parseStream (IO.FS.Stream.ofString input)
+-- 
+2.43.0
+

@@ -1,0 +1,206 @@
+From 7793420d7914fa470550e50f7dc327bdc828a3a0 Mon Sep 17 00:00:00 2001
+From: AlonM <39011515+alonbase@users.noreply.github.com>
+Date: Fri, 27 Nov 2026 18:24:20 +0200
+Subject: [PATCH 09/10] research(P1): opt-in release of checked proof bodies in
+ leanchecker replay (local prototype)
+
+(cherry picked from commit e52a658cdcc693349834ac08974509f22d8e8917)
+---
+ src/Lean/Replay.lean | 50 +++++++++++++++++++++++++++++++++-----------
+ src/LeanChecker.lean | 27 +++++++++++++++++-------
+ 2 files changed, 58 insertions(+), 19 deletions(-)
+
+diff --git a/src/Lean/Replay.lean b/src/Lean/Replay.lean
+index 6222aeb82a..f1b54d1987 100644
+--- a/src/Lean/Replay.lean
++++ b/src/Lean/Replay.lean
+@@ -31,10 +31,13 @@ namespace Lean.Kernel.Environment
+ namespace Replay
+ 
+ structure Context where
+-  newConstants : Std.HashMap Name ConstantInfo
++  dropProofs : Bool := false
+ 
+ structure State where
+   env : Kernel.Environment
++  newConstants : Std.HashMap Name ConstantInfo
++  releaseNs : Nat := 0
++  released : Nat := 0
+   remaining : NameSet := {}
+   pending : NameSet := {}
+   postponedConstructors : NameSet := {}
+@@ -73,7 +76,7 @@ and add it to the environment.
+ -/
+ partial def replayConstant (name : Name) : M Unit := do
+   if ← isTodo name then
+-    let some ci := (← read).newConstants[name]? | unreachable!
++    let some ci := (← get).newConstants[name]? | unreachable!
+     replayConstants ci.getUsedConstantsAsSet
+     -- Check that this name is still pending: a mutual block may have taken care of it.
+     if (← get).pending.contains name then
+@@ -94,7 +97,22 @@ partial def replayConstant (name : Name) : M Unit := do
+               info.all == info'.all
+             then
+               return
+-          addDecl (Declaration.thmDecl    info)
++          if (← read).dropProofs then
++            -- P1: check the full theorem, discard that environment, and keep only its statement.
++            let env0 := (← get).env
++            match env0.addDeclCore 0 0 (Declaration.thmDecl info) (cancelTk? := none) with
++            | .error ex => throwKernelException ex
++            | .ok _ => pure ()
++            let t0 ← IO.monoNanosNow
++            match env0.addDeclWithoutChecking
++                (Declaration.thmDecl { info with value := .const `_leanchecker.droppedProof [] }) with
++            | .error ex => throwKernelException ex
++            | .ok env1 => modify fun s => { s with env := env1 }
++            modify fun s => { s with newConstants := s.newConstants.erase name }
++            let t1 ← IO.monoNanosNow
++            modify fun s => { s with releaseNs := s.releaseNs + (t1 - t0), released := s.released + 1 }
++          else
++            addDecl (Declaration.thmDecl    info)
+         | .axiomInfo  info =>
+           addDecl (Declaration.axiomDecl  info)
+         | .opaqueInfo info =>
+@@ -106,7 +124,7 @@ partial def replayConstant (name : Name) : M Unit := do
+           unless info.all.contains name do
+             throw <| .userError s!"inductive type '{name}' is not listed in its own `all` field"
+           let all ← info.all.mapM fun n => do
+-            let some (ConstantInfo.inductInfo val) := (← read).newConstants[n]?
++            let some (ConstantInfo.inductInfo val) := (← get).newConstants[n]?
+               | throw <| .userError s!"'{n}', listed in the `all` field of '{name}', is not a stored inductive type"
+             pure val
+           for o in all do
+@@ -114,7 +132,7 @@ partial def replayConstant (name : Name) : M Unit := do
+               { s with remaining := s.remaining.erase o.name, pending := s.pending.erase o.name }
+           let ctorInfo ← all.mapM fun val => do
+             pure (val, ← val.ctors.mapM fun n => do
+-              let some ci@(ConstantInfo.ctorInfo _) := (← read).newConstants[n]?
++              let some ci@(ConstantInfo.ctorInfo _) := (← get).newConstants[n]?
+                 | throw <| .userError s!"'{n}', listed as a constructor of '{val.name}', is not a stored constructor"
+               pure ci)
+           -- Make sure we are really finished with the other types and the constructors.
+@@ -161,7 +179,7 @@ when we replayed the inductives.
+ -/
+ def checkPostponedConstructors : M Unit := do
+   for ctor in (← get).postponedConstructors do
+-    match (← get).env.find? ctor, (← read).newConstants[ctor]? with
++    match (← get).env.find? ctor, (← get).newConstants[ctor]? with
+     | some (.ctorInfo info), some (.ctorInfo info') =>
+       if ! (info == info') then throw <| IO.userError s!"Invalid constructor {ctor}"
+     | _, _ => throw <| IO.userError s!"No such constructor {ctor}"
+@@ -172,7 +190,7 @@ when we replayed the inductives.
+ -/
+ def checkPostponedRecursors : M Unit := do
+   for ctor in (← get).postponedRecursors do
+-    match (← get).env.find? ctor, (← read).newConstants[ctor]? with
++    match (← get).env.find? ctor, (← get).newConstants[ctor]? with
+     | some (.recInfo info), some (.recInfo info') =>
+       if ! (info == info') then throw <| IO.userError s!"Invalid recursor {ctor}"
+     | _, _ => throw <| IO.userError s!"No such recursor {ctor}"
+@@ -188,8 +206,8 @@ Throws a `IO.userError` if the kernel rejects a constant,
+ or if there are malformed inductive types, recursors or constructors,
+ or if a key of `newConstants` differs from the name of the constant stored under it.
+ -/
+-public def replay (newConstants : Std.HashMap Name ConstantInfo) (env : Kernel.Environment) :
+-    IO Kernel.Environment := do
++public def replayWithStats (newConstants : Std.HashMap Name ConstantInfo) (env : Kernel.Environment)
++    (dropProofs : Bool := false) : IO (Kernel.Environment × Nat × Nat) := do
+   let mut remaining : NameSet := ∅
+   for (n, ci) in newConstants.toList do
+     -- Constructors and recursors are checked by their own name after replay, so an entry
+@@ -200,8 +218,8 @@ public def replay (newConstants : Std.HashMap Name ConstantInfo) (env : Kernel.E
+     -- Later we may want to handle partial constants.
+     if !ci.isUnsafe && !ci.isPartial then
+       remaining := remaining.insert n
+-  let (_, s) ← StateRefT'.run (s := { env, remaining }) do
+-    ReaderT.run (r := { newConstants }) do
++  let (_, s) ← StateRefT'.run (s := { env, remaining, newConstants }) do
++    ReaderT.run (r := { dropProofs }) do
+       -- The kernel unfolds string literals to `String.ofList [Char.ofNat n, ...]`
+       -- (see `string_lit_to_constructor`), so these constants are needed to check any declaration
+       -- that reduces a string literal, but `getUsedConstants` does not report them.
+@@ -212,7 +230,15 @@ public def replay (newConstants : Std.HashMap Name ConstantInfo) (env : Kernel.E
+         replayConstant n
+       checkPostponedConstructors
+       checkPostponedRecursors
+-  return s.env
++  return (s.env, s.releaseNs, s.released)
++
++/--
++"Replay" some constants into a `Kernel.Environment`, sending them to the kernel for checking
++(`replayWithStats` with `dropProofs := false`; see its documentation above for the error cases).
++-/
++public def replay (newConstants : Std.HashMap Name ConstantInfo) (env : Kernel.Environment) :
++    IO Kernel.Environment :=
++  return (← replayWithStats newConstants env).1
+ 
+ end Kernel.Environment
+ 
+diff --git a/src/LeanChecker.lean b/src/LeanChecker.lean
+index 4118acb5ed..4948eaf30c 100644
+--- a/src/LeanChecker.lean
++++ b/src/LeanChecker.lean
+@@ -12,33 +12,46 @@ def println (msg : String) (silent : Bool) : IO Unit :=
+   unless silent do
+     IO.println msg
+ 
+-def checkExport (args : List String) (silent : Bool) : IO UInt32 := do
++def phase (on : Bool) (t0 : Nat) (what : String) : IO Unit := do
++  if on then IO.eprintln s!"PHASE {what} ms={((← IO.monoNanosNow) - t0) / 1000000}"
++
++def checkExport (args : List String) (silent dropProofs : Bool) : IO UInt32 := do
+   let [exportFile] := args |
+     throw <| IO.userError s!"Exactly one export file expected but got: {args}"
++  let phases := (← IO.getEnv "LEANCHECKER_PHASES") == some "1"
++  let t0 ← IO.monoNanosNow
+   IO.FS.withFile exportFile .read fun handle => do
+     let exportEnv ← LeanExport.parseStream (.ofHandle handle)
++    phase phases t0 "parse_end"
+     let env ← Lean.mkEmptyEnvironment
+     let mut kernelEnv := env.toKernelEnv
+     let origConstMap := exportEnv.constMap
+     -- Lean's kernel interprets just the addition of `Quot as adding all of these so adding them
+     -- multiple times leads to errors.
+     let quotTargets := [`Quot.mk, `Quot.lift, `Quot.ind]
++    let verifyTargets := `Quot :: quotTargets
++    -- The quotient post-check needs only these infos; extracting them first leaves the parsed map
++    -- with no other owner during replay (P1).
++    let quotInfos := verifyTargets.filterMap fun t => (origConstMap[t]?).map (t, ·)
+     let kernelConstMap := quotTargets.foldl (init := origConstMap) (·.erase ·)
+     try
+-      kernelEnv ← kernelEnv.replay kernelConstMap
++      let (kenv, releaseNs, released) ← kernelEnv.replayWithStats kernelConstMap (dropProofs := dropProofs)
++      kernelEnv := kenv
++      phase phases t0 "replay_end"
++      if phases then IO.eprintln s!"PHASE release_ms={releaseNs / 1000000} released_theorems={released}"
+       println "Lean default kernel accepts the solution" silent
+     catch e =>
+       println s!"Lean default kernel rejects the solution: {e}" silent
+       return 1
+ 
+     try
+-      let verifyTargets := `Quot :: quotTargets
+-      for quotTarget in verifyTargets do
+-        if let some info := origConstMap[quotTarget]? then
++      for (quotTarget, info) in quotInfos do
++        do
+           let some info' := kernelEnv.find? quotTarget |
+             throw <| .userError s!"Could not find quotient constant in final kernel env: {quotTarget}"
+           if info != info' then
+             throw <| IO.userError s!"Quotient constant mismatch on: {quotTarget}"
++      phase phases t0 "postcheck_end"
+       return 0
+     catch e =>
+       println s!"Quotient post-check rejects the solution: {e}" silent
+@@ -52,5 +65,5 @@ exit code.
+ def main (args : List String) : IO UInt32 := do
+   let (flags, args) := args.partition fun s => s.startsWith "-"
+   unless "--from-export" ∈ flags do
+-    throw <| IO.userError "usage: leanchecker [--silent] --from-export FILE"
+-  checkExport args ("--silent" ∈ flags)
++    throw <| IO.userError "usage: leanchecker [--silent] [--drop-proofs] --from-export FILE"
++  checkExport args ("--silent" ∈ flags) ("--drop-proofs" ∈ flags)
+-- 
+2.43.0
+

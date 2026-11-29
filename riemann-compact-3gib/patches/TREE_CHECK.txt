@@ -1,0 +1,19 @@
+Output of scripts/verify_series.sh on the local lean4 clone that holds the prototype commit
+(the clone path is not recorded):
+
+v4.36.0 = 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9
+applied 0001-fix-replay-String.ofList-and-Char.ofNat-first-in-Ker.patch
+applied 0002-fix-replay-type-dependencies-of-all-mutual-inductive.patch
+applied 0003-fix-reject-replay-map-entries-stored-under-a-differe.patch
+applied 0004-backport-LeanChecker.lean-hunk-of-14362-0a33d23a40-c.patch
+applied 0005-chore-reduce-leanchecker-to-from-export-16690.patch
+applied 0006-fix-reject-malformed-inductive-entries-in-Kernel.Env.patch
+applied 0007-fix-make-theorems-opaque-to-the-kernel-as-well-14896.patch
+applied 0008-perf-reduce-memory-of-the-LeanExport-reader.patch
+applied 0009-research-P1-opt-in-release-of-checked-proof-bodies-i.patch
+applied 0010-research-P2-opt-in-two-pass-streaming-export-reader-.patch
+patches applied: 10
+tree after the series: 24cd152689ea64f2ba858a322ee9e9fa233adad1
+expected tree:         24cd152689ea64f2ba858a322ee9e9fa233adad1
+41009f630f^{tree} in this clone: 24cd152689ea64f2ba858a322ee9e9fa233adad1
+TREE MATCH
